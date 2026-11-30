@@ -64,10 +64,11 @@ export function parse(html) {
   const table = candidates[0]
   const headers = [...pick(/<thead[^>]*>([\s\S]*?)<\/thead>/, table, '表头').matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map(m => text(m[1]))
   const labels = ['名次', '模型', '上线日期', '评测证据', '缓存价格', '输入价格', '输出价格', 'AIHOT 评分']
-  // 上游曾将“评测证据”改名为“评测覆盖”；仅兼容已核对含义一致的名称。
-  // 未知列、缺列和重复列仍须失败，避免把错误字段当成有效数据发布。
+  // 上游曾将“评测证据”改名为“评测覆盖”（2026-10）、“缓存价格”改名为“缓存命中”（2026-11-25）；
+  // 仅兼容已核对含义一致的名称。未知列、缺列和重复列仍须失败，避免把错误字段当成有效数据发布。
+  const ALIASES = { '评测证据': ['评测证据', '评测覆盖'], '缓存价格': ['缓存价格', '缓存命中'] }
   const columns = labels.map(label => {
-    const aliases = label === '评测证据' ? ['评测证据', '评测覆盖'] : [label]
+    const aliases = ALIASES[label] || [label]
     const matches = headers.flatMap((header, index) => aliases.some(alias => header.startsWith(alias)) ? [index] : [])
     return matches.length === 1 ? matches[0] : -1
   })

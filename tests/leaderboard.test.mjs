@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { parse } from '../scripts/sync-leaderboard.mjs'
 const html = readFileSync(new URL('./fixtures/leaderboard-2026-10-05.html', import.meta.url), 'utf8')
 const currentHtml = readFileSync(new URL('./fixtures/leaderboard-2026-10-26.html', import.meta.url), 'utf8')
+const cacheHitHtml = readFileSync(new URL('./fixtures/leaderboard-2026-11-30.html', import.meta.url), 'utf8')
 test('真实新版原榜的元信息、排名、证据和三种价格', () => {
   const d = parse(html)
   assert.equal(d.models.length, 30)
@@ -37,6 +38,24 @@ test('兼容原榜改名为评测覆盖，保留当前实际页面的全部字�
   assert.equal(d.models[0].outputPrice, '¥133.4')
   assert.equal(d.models[0].score, 73.2)
   assert.equal(d.models[1].provider, 'Google')
+})
+test('兼容原榜把缓存价格改名为缓存命中（2026-11-25 改版），50 行全部字段可解析', () => {
+  const d = parse(cacheHitHtml)
+  assert.equal(d.models.length, 50)
+  assert.equal(d.sourceCount, 13)
+  assert.equal(d.evaluationCount, 41)
+  assert.equal(d.sourceUpdatedAt, '11/30 08:05')
+  assert.equal(d.models[0].name, 'Claude Fable 5.2')
+  assert.equal(d.models[0].provider, 'Anthropic')
+  assert.equal(d.models[0].evidenceCount, 38)
+  assert.equal(d.models[0].evidenceStatus, '覆盖90%')
+  assert.equal(d.models[0].cachePrice, '¥1.33')
+  assert.equal(d.models[0].inputPrice, '¥53.24')
+  assert.equal(d.models[0].outputPrice, '¥266.18')
+  assert.equal(d.models[0].score, 78.3)
+  assert.equal(d.models[49].rank, 50)
+  // 别名只放行含义一致的旧名，改成其他名字仍须拒绝
+  assert.throws(() => parse(cacheHitHtml.replace(/缓存命中/g, '缓存折扣')), /列结构异常/)
 })
 test('兼容已知列名仍拒绝未知列名、缺列、重复列和错误覆盖率', () => {
   assert.throws(() => parse(currentHtml.replace('评测覆盖', '未知字段')), /列结构异常/)
