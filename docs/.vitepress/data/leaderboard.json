@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 41,
-  "sourceUpdatedAt": "11/30 08:05",
-  "syncedAt": "2026-11-30T02:54:49.629Z",
+  "sourceUpdatedAt": "11/30 14:05",
+  "syncedAt": "2026-11-30T12:04:49.792Z",
   "models": [
     {
       "rank": 1,
@@ -62,7 +62,7 @@
     {
       "rank": 5,
       "slug": "gpt-6-2-astra",
-      "name": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
       "provider": "OpenAI",
       "releaseDate": "2026-11-17",
       "evidenceCount": 30,
@@ -127,7 +127,7 @@
     {
       "rank": 10,
       "slug": "gpt-6-2-sol",
-      "name": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
       "provider": "OpenAI",
       "releaseDate": "2026-11-17",
       "evidenceCount": 26,
@@ -156,12 +156,12 @@
       "name": "GPT-6.1 Sol",
       "provider": "OpenAI",
       "releaseDate": "2026-09-29",
-      "evidenceCount": 40,
-      "evidenceStatus": "覆盖97%",
+      "evidenceCount": 39,
+      "evidenceStatus": "覆盖93%",
       "cachePrice": "¥0.67",
       "inputPrice": "¥13.31",
       "outputPrice": "¥66.54",
-      "score": 71.7
+      "score": 71.6
     },
     {
       "rank": 13,
