@@ -20,7 +20,7 @@ Dario Amodei 发布《We Must Pace the Frontier, Part 2》，提出五项 AI 立
 
 字节 Seed 正式发布音频生成模型 Seed Audio 1.5，面向影视、广告、有声书等专业生产场景，已上线即梦、剪映，API 将于本周上线火山引擎。新模型新增视频模态参考并支持 30 多个语种的视频翻配，可独立输出人声、音效、环境声等分轨，单次生成时长从约 2 分钟提升至 6 分钟，时间戳控制扩展到全部音频要素；官方评测显示纯人声分轨可用率超过 96%，各时间戳控制任务可用率均超过 85%。
 
-[阅读原文 →](https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83) · 来源：字节 Seed：Research Feed
+[阅读原文 →](https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83) · 来源：字节 Seed 研究动态
 
 ### 2. Mistral 发布开源多模态嵌入模型 Mistral Multimodal Embed（Clipstral）
 
@@ -96,7 +96,7 @@ Dario Amodei 发布《We Must Pace the Frontier, Part 2》，提出五项 AI 立
 
 OpenAI 发文阐述核心立场，即 AI 应最大化人类赋能、确保人类掌控未来，并呼吁各前沿实验室共同制定超级智能的共享安全标准。文章提出两条原则：对超级智能相对人类智能的水平设可演进的上限，以及跨越能力阈值需先证明具备足够防护措施；OpenAI 认为 perplexity 结合其他评估是建立能力阈值标准的最有希望的基础，并宣布将公开其 perplexity 进展。
 
-[阅读原文 →](https://openai.com/index/people-must-remain-in-control-of-the-future) · 来源：OpenAI：官网动态
+[阅读原文 →](https://openai.com/index/people-must-remain-in-control-of-the-future) · 来源：OpenAI 官网动态
 
 ### 3. Google Antigravity 负责人 Varun Mohan 谈智能体如何重塑软件工程
 
