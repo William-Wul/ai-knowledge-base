@@ -5510,5 +5510,855 @@
       "portfolio"
     ],
     "topic": []
+  },
+  "case-78cda65ecfe0": {
+    "purpose": [
+      "poster",
+      "product-ad"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "gpt-image-2-6-create-an-exceptionally-sophisticated-contemporary-architectural-art-poster-fe-591729dad2d4": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "nature",
+      "architecture"
+    ]
+  },
+  "case-82d0bda32b66": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "nature",
+      "culture"
+    ]
+  },
+  "claude-opus-5-5-grid-effect": {
+    "purpose": [
+      "music"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "book-library": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "architecture",
+      "culture"
+    ]
+  },
+  "gpt-image-2-6-create-a-premium-photorealistic-editorial-magazine-poster-inspired-by-high-end-2df7d8c24fc5": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "nature",
+      "sports"
+    ]
+  },
+  "gpt-image-2-6-create-an-exceptionally-beautiful-ultra-minimalist-bauhaus-inspired-architectu-f6ef48cc497a": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "nature",
+      "architecture"
+    ]
+  },
+  "gpt-image-2-transform-my-uploaded-photo-into-a-standalone-premium-quality-3-4-vertical-des-31723677c34d": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "just-sharon7-gpt-image-2-6-ai-eab939abf101": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "nature",
+      "culture"
+    ]
+  },
+  "maercihh-gpt-image-2-6-ai-7703f1fc1ebf": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "nature",
+      "culture"
+    ]
+  },
+  "maercihh-gpt-image-2-ai-9e62400bd9fe": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "nature"
+    ]
+  },
+  "minimax-h3-0423596c6ec1": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "fantasy"
+    ]
+  },
+  "nano-banana-pro-transform-the-provided-reference-photograph-into-a-sophisticated-premium-edito-426d31368a81": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "animals",
+      "nature"
+    ]
+  },
+  "nano-banana-using-the-uploaded-reference-image-create-a-single-high-resolution-vertical-2-f58410d7ed67": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "nature",
+      "culture"
+    ]
+  },
+  "gpt-image-2-6-premium-indian-mobility-campaign-global-agency-art-direction-794cd0893355": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "fashion",
+      "architecture"
+    ]
+  },
+  "nano-banana-1-a-slightly-wide-angled-eye-level-selfie-captures-a-young-adult-woman-of-li-cd2e6963de2d": {
+    "purpose": [
+      "portrait",
+      "photography"
+    ],
+    "topic": [
+      "nature"
+    ]
+  },
+  "case-29735c7c34eb": {
+    "purpose": [
+      "photography"
+    ],
+    "topic": [
+      "animals"
+    ]
+  },
+  "intelligent-operations": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": []
+  },
+  "character-archive-6fe1cfa8b317": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "fantasy"
+    ]
+  },
+  "3d-jack-portfolio": {
+    "purpose": [
+      "portfolio",
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "case-948d4bf459e7": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "culture"
+    ]
+  },
+  "codex-3d-f1dbeccd1203": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "minimax-most-people-think-an-ai-advert-needs-a-budget-and-a-team-39c2947657ee": {
+    "purpose": [
+      "education"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "wellness-devicex": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": []
+  },
+  "gpt-image-2-5-premium-editorial-poster-instructions-021554cf1149": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "nature"
+    ]
+  },
+  "ai-designer-portfolio": {
+    "purpose": [
+      "portfolio"
+    ],
+    "topic": []
+  },
+  "gpt-image-b3f6caaf87ad": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "nature",
+      "culture"
+    ]
+  },
+  "3d-e0886af73a30": {
+    "purpose": [
+      "utility"
+    ],
+    "topic": [
+      "nature",
+      "technology"
+    ]
+  },
+  "poke-builder": {
+    "purpose": [
+      "utility"
+    ],
+    "topic": [
+      "fantasy"
+    ]
+  },
+  "prompt-68691805a6d5": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "gemini-3-1-prompt-25de2fc771a4": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "digital-experiences": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "immersive-ocean": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "nature"
+    ]
+  },
+  "launchex-about": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": []
+  },
+  "mindloop-landing": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": []
+  },
+  "portal": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": []
+  },
+  "prosthetics-hero": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "rocket-pricing": {
+    "purpose": [
+      "component"
+    ],
+    "topic": []
+  },
+  "saas-software": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "sentinel-ai": {
+    "purpose": [
+      "utility",
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "case-a851782df789": {
+    "purpose": [
+      "product-ad"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "case-6aa3c63f7d5d": {
+    "purpose": [
+      "product-ad"
+    ],
+    "topic": [
+      "sports"
+    ]
+  },
+  "digital-epoch": {
+    "purpose": [
+      "brand-page"
+    ],
+    "topic": [
+      "technology"
+    ]
+  },
+  "case-84386795a4b7": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "nature",
+      "fashion"
+    ]
+  },
+  "claude-fable-5-2-create-a-3d-animated-short-film-for-the-web-3a5e16c5ac79": {
+    "purpose": [
+      "story"
+    ],
+    "topic": [
+      "fantasy",
+      "culture"
+    ]
+  },
+  "case-18401fd311fe": {
+    "purpose": [
+      "product-ad",
+      "portrait"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "gpt-image-2-6-seedance-2-5-e586284b834e": {
+    "purpose": [
+      "story"
+    ],
+    "topic": [
+      "nature",
+      "fantasy"
+    ]
+  },
+  "gpt-image-2-6-transform-the-uploaded-photograph-into-a-3-4-vertical-diptych-poster-divided-h-31cd5f592344": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "nature",
+      "sports"
+    ]
+  },
+  "gpt-image-2-i-just-tried-the-infographicshow-opus-5-5-prompt-the-results-are-mind-blowing-016130da28cc": {
+    "purpose": [
+      "education"
+    ],
+    "topic": [
+      "nature"
+    ]
+  },
+  "gpt-image-2-6-from-the-image-i-uploaded-create-a-premium-artistic-poster-in-a-vertical-3-4-a-f0e20dcd9dca": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "architecture",
+      "culture"
+    ]
+  },
+  "kling-raw-vertical-9-16-video-recorded-on-a-phone-s-front-camera-not-on-screen-one-c48b5ac270e5": {
+    "purpose": [
+      "daily"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "2000-3bd8479db0be": {
+    "purpose": [
+      "photography"
+    ],
+    "topic": [
+      "technology",
+      "culture"
+    ]
+  },
+  "mahiraehan-seedance-2-5-ai-adecfc8190d9": {
+    "purpose": [
+      "story"
+    ],
+    "topic": [
+      "food",
+      "fantasy"
+    ]
+  },
+  "3d-ai-b50b88438b7a": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "technology",
+      "fantasy"
+    ]
+  },
+  "minimax-h3-create-a-photorealistic-cinematic-halloween-fashion-transformation-video-featur-4aaffa026f5a": {
+    "purpose": [
+      "action",
+      "story"
+    ],
+    "topic": [
+      "fashion",
+      "fantasy"
+    ]
+  },
+  "case-7730f07ddd34": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "fantasy"
+    ]
+  },
+  "seedance-2-0-create-an-exactly-15-second-16-9-full-hd-1920-1080-24-fps-photorealistic-ci-cda429bbe9d9": {
+    "purpose": [
+      "music",
+      "story"
+    ],
+    "topic": [
+      "culture"
+    ]
+  },
+  "gpt-image-2-6-create-a-highly-photorealistic-cinematic-vintage-studio-portrait-of-the-same-ad-3c4339630eb2": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "seedance-2-5-cozy-sunrise-breakfast-vlog-on-e4403a512028": {
+    "purpose": [
+      "daily"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "maercihh-gpt-image-2-6-ai-2f1fa85ee15d": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "culture"
+    ]
+  },
+  "seedance-2-5-create-a-30-second-cinematic-winter-jacket-commercial-closely-following-the-or-580ff177e350": {
+    "purpose": [
+      "product-ad"
+    ],
+    "topic": [
+      "fashion",
+      "nature"
+    ]
+  },
+  "woodpunk-24ad0fd1271a": {
+    "purpose": [
+      "poster",
+      "photography"
+    ],
+    "topic": [
+      "technology",
+      "culture"
+    ]
+  },
+  "seedance-2-5-nova-pulse-zenith-88c08b3f5768": {
+    "purpose": [
+      "music",
+      "action"
+    ],
+    "topic": [
+      "technology",
+      "fantasy"
+    ]
+  },
+  "case-1f03fd6e7145": {
+    "purpose": [
+      "photography"
+    ],
+    "topic": [
+      "architecture",
+      "culture"
+    ]
+  },
+  "seedance-2-5-romanticizing-my-morning-until-my-back-starts-cracking-44bd1f0d54be": {
+    "purpose": [
+      "daily"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "gpt-image-2-6-create-an-exceptionally-beautiful-surrealist-architectural-travel-artwork-featu-498cbf9815de": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "nature",
+      "architecture"
+    ]
+  },
+  "seedance-2-5-this-ai-video-looks-straight-out-of-a-fantasy-movie-6c935f731999": {
+    "purpose": [
+      "story",
+      "daily"
+    ],
+    "topic": [
+      "fantasy",
+      "food"
+    ]
+  },
+  "an-expressive-traditional-ink-wash-painting-of-subject-featuring-distinctiv-e91539dceaad": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "culture"
+    ]
+  },
+  "seedance-2-5-what-if-you-could-see-what-da-vinci-never-painted-870128258984": {
+    "purpose": [
+      "music",
+      "story"
+    ],
+    "topic": [
+      "culture"
+    ]
+  },
+  "seedance-shot-structure-15-shots-30-seconds-16-9-4ea0bd13b4c1": {
+    "purpose": [
+      "action"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "seedance-the-goal-isn-t-to-make-ai-look-perfect-1afdf422cbe7": {
+    "purpose": [
+      "daily"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "seedance-things-got-out-of-control-the-moment-scooby-spotted-the-sandwich-cf23bc2cdfd4": {
+    "purpose": [
+      "action"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "seedance-this-ai-video-made-me-question-what-ai-looking-even-means-anymore-c3cc664055dd": {
+    "purpose": [
+      "daily"
+    ],
+    "topic": [
+      "food",
+      "culture"
+    ]
+  },
+  "seedance-title-what-falls-from-the-plum-tree-d602a208ed88": {
+    "purpose": [
+      "story"
+    ],
+    "topic": [
+      "nature",
+      "culture"
+    ]
+  },
+  "seedance-use-the-character-sheet-as-the-visual-reference-4c9544885bba": {
+    "purpose": [
+      "story"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "seedance-use-the-uploaded-image-as-the-exact-visual-reference-for-the-characters-wardro-9c0e5931cab5": {
+    "purpose": [
+      "music",
+      "action"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "seedance-use-the-uploaded-reference-video-as-the-exact-motion-choreography-camera-fra-33097e57d4dc": {
+    "purpose": [
+      "music",
+      "action"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "seedance-walked-past-him-like-the-backflip-was-the-easy-part-of-lunch-b79fce6dfd39": {
+    "purpose": [
+      "action"
+    ],
+    "topic": [
+      "food"
+    ]
+  },
+  "seedance-watch-venice-become-a-sphere-a2018a3e4d6b": {
+    "purpose": [
+      "story"
+    ],
+    "topic": [
+      "architecture",
+      "nature"
+    ]
+  },
+  "seedance-what-if-every-beautiful-moment-disappears-before-we-even-realize-it-was-happeni-e781d14cb692": {
+    "purpose": [
+      "story"
+    ],
+    "topic": [
+      "fashion",
+      "nature"
+    ]
+  },
+  "seedance-woman-a-young-east-asian-woman-around-25-soft-elegant-features-shoulder-len-d36bebfcc8e6": {
+    "purpose": [
+      "story"
+    ],
+    "topic": [
+      "architecture"
+    ]
+  },
+  "ugc-f1f4b662e370": {
+    "purpose": [
+      "product-ad"
+    ],
+    "topic": [
+      "nature",
+      "fashion"
+    ]
+  },
+  "ugc-vlog-b93472084de8": {
+    "purpose": [
+      "daily"
+    ],
+    "topic": []
+  },
+  "vlog-202635541a1c": {
+    "purpose": [
+      "music",
+      "daily"
+    ],
+    "topic": [
+      "culture"
+    ]
+  },
+  "case-72cc7304bfca": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": []
+  },
+  "case-da33c654fd47": {
+    "purpose": [
+      "portrait",
+      "photography"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "gpt-image-create-an-ultra-realistic-luxury-fashion-portrait-using-the-exact-same-face-and-617e3283e0b9": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "fashion",
+      "nature"
+    ]
+  },
+  "nano-banana-pro-1ca0061ba97d": {
+    "purpose": [
+      "portrait",
+      "product-ad"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "case-407fc0599ae5": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "fantasy",
+      "food"
+    ]
+  },
+  "case-c7dde49abdf8": {
+    "purpose": [
+      "product-ad",
+      "portrait"
+    ],
+    "topic": [
+      "sports",
+      "fashion"
+    ]
+  },
+  "case-cd6bc6a1a5cd": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "culture",
+      "fantasy"
+    ]
+  },
+  "2026-14f8e5983887": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "culture"
+    ]
+  },
+  "case-d418af9f6494": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "architecture",
+      "fantasy"
+    ]
+  },
+  "gpt-image-2-6-gif-772e7e8cca4d": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "animals"
+    ]
+  },
+  "case-45ce17868767": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "nature"
+    ]
+  },
+  "case-f6cf682131e4": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "fantasy",
+      "architecture"
+    ]
+  },
+  "gpt-image-high-fashion-full-body-portrait-of-a-beautiful-woman-with-voluminous-long-light-971b59f9958e": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "nature",
+      "fashion"
+    ]
+  },
+  "case-b951d129f0b7": {
+    "purpose": [
+      "poster"
+    ],
+    "topic": [
+      "architecture",
+      "culture"
+    ]
+  },
+  "case-2c5f79636757": {
+    "purpose": [
+      "portrait"
+    ],
+    "topic": [
+      "fashion"
+    ]
+  },
+  "case-8b10d6cb40bc": {
+    "purpose": [
+      "portrait",
+      "photography"
+    ],
+    "topic": [
+      "nature",
+      "fashion"
+    ]
   }
 }

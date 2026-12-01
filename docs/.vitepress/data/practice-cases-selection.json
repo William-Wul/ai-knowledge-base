@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-11-03",
-  "sourceTotal": 2051,
-  "sourceFetched": 2051,
-  "sourceUnavailable": 0,
+  "capturedAt": "2026-12-01",
+  "sourceTotal": 2398,
+  "sourceFetched": 2305,
+  "sourceUnavailable": 93,
   "selectionPolicy": "保留已收录内容与顺序；新增按完整提示词、效果、来源与可复用性筛选，排除重复原文；按本批指定分类与数量增量收录。",
   "cases": [
     {
@@ -4848,6 +4848,706 @@
       "category": "image",
       "editorialScore": 0,
       "sourcePromptSha256": "a55c77ab58b2c5bf4e5e85ac2624bd8cfa901cabdb41a553cc219d2d8e2e8eb6"
+    },
+    {
+      "slug": "case-78cda65ecfe0",
+      "rank": 700,
+      "category": "image",
+      "editorialScore": 96.4,
+      "sourcePromptSha256": "8ca96268227579fcadca4f1c17c2e98664cb3c62686a620d0aee525242191867"
+    },
+    {
+      "slug": "gpt-image-2-6-create-an-exceptionally-sophisticated-contemporary-architectural-art-poster-fe-591729dad2d4",
+      "rank": 701,
+      "category": "image",
+      "editorialScore": 96.1,
+      "sourcePromptSha256": "448db129f405ab29901df018762b2cf3e28f492b5a81852726edfcaca841f684"
+    },
+    {
+      "slug": "case-82d0bda32b66",
+      "rank": 702,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "be54ea141b1aaf12969349d1cd29309afc189d5e07af1bf5a9fdee1be3fd81a5"
+    },
+    {
+      "slug": "claude-opus-5-5-grid-effect",
+      "rank": 703,
+      "category": "video",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "bde5cce189357c63e5363f1235e7ec48435b1ae8a433363b7a35311e08e209f2"
+    },
+    {
+      "slug": "book-library",
+      "rank": 704,
+      "category": "web",
+      "editorialScore": 85.7,
+      "sourcePromptSha256": "fd1c7feeb84cf2ced19cf9545e371f4d4e7372aee2e54b57f8a041c3d2ce839c"
+    },
+    {
+      "slug": "gpt-image-2-6-create-a-premium-photorealistic-editorial-magazine-poster-inspired-by-high-end-2df7d8c24fc5",
+      "rank": 705,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "cfb90ebd9f0aa88b0368d7a8ec51e544e1f2414daa1f3c0a192577a4ec58bafd"
+    },
+    {
+      "slug": "gpt-image-2-6-create-an-exceptionally-beautiful-ultra-minimalist-bauhaus-inspired-architectu-f6ef48cc497a",
+      "rank": 706,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "aab213a5e58c42f7bf39059263596cc95c85b64b6e0d6515b9b9937e36340a3c"
+    },
+    {
+      "slug": "gpt-image-2-transform-my-uploaded-photo-into-a-standalone-premium-quality-3-4-vertical-des-31723677c34d",
+      "rank": 707,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "d4fdd3822df3ae1087acfd6299698dc57d22e8f0da9bec9c7062e740e697dc34"
+    },
+    {
+      "slug": "just-sharon7-gpt-image-2-6-ai-eab939abf101",
+      "rank": 708,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "878361e607f11bf9319fc5f4a8ebc5c3099a9f7dac858ed1345c0d4bd5f61ad0"
+    },
+    {
+      "slug": "maercihh-gpt-image-2-6-ai-7703f1fc1ebf",
+      "rank": 709,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "da33970f806d8c0c52fed8e2a2af0a80e826f3493b7a86aec0eb2cf4f3ef9979"
+    },
+    {
+      "slug": "maercihh-gpt-image-2-ai-9e62400bd9fe",
+      "rank": 710,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "b87299f9da8019e9f34ed4ea08af14d0d3013064d0fa2e816529a9a636abdf69"
+    },
+    {
+      "slug": "minimax-h3-0423596c6ec1",
+      "rank": 711,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "77c1b1effd8db0be1623c7faa16cc03c02b64f89557d2835f6dc187e67b9cd29"
+    },
+    {
+      "slug": "nano-banana-pro-transform-the-provided-reference-photograph-into-a-sophisticated-premium-edito-426d31368a81",
+      "rank": 712,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "f64f0eb754506d77dbb7df83b7e19c888678f207f7c25d86602a999a84f2ece3"
+    },
+    {
+      "slug": "nano-banana-using-the-uploaded-reference-image-create-a-single-high-resolution-vertical-2-f58410d7ed67",
+      "rank": 713,
+      "category": "image",
+      "editorialScore": 89.0,
+      "sourcePromptSha256": "9614ce798eacbcbe56dc5cca6d463f10e6817c4d3171c4856e5d2d5bc2c4807d"
+    },
+    {
+      "slug": "gpt-image-2-6-premium-indian-mobility-campaign-global-agency-art-direction-794cd0893355",
+      "rank": 714,
+      "category": "image",
+      "editorialScore": 85.7,
+      "sourcePromptSha256": "2fb1963be89cd43851923b44acee5601932302694719bcf219a366738013b9e5"
+    },
+    {
+      "slug": "nano-banana-1-a-slightly-wide-angled-eye-level-selfie-captures-a-young-adult-woman-of-li-cd2e6963de2d",
+      "rank": 715,
+      "category": "image",
+      "editorialScore": 85.0,
+      "sourcePromptSha256": "61d9db722c6adf96d8d39fe8131f1a096a4a1e80a023f708c2e8b1680905c255"
+    },
+    {
+      "slug": "case-29735c7c34eb",
+      "rank": 716,
+      "category": "image",
+      "editorialScore": 81.61,
+      "sourcePromptSha256": "876a75d9bd927bda0476898e6045eb42a7664829e772db59835a5d3b014ca615"
+    },
+    {
+      "slug": "intelligent-operations",
+      "rank": 717,
+      "category": "web",
+      "editorialScore": 83.9,
+      "sourcePromptSha256": "5ed2aae2e573c8b4803c67d37b9fff464cb42af9ce2281589496cf846229300c"
+    },
+    {
+      "slug": "character-archive-6fe1cfa8b317",
+      "rank": 718,
+      "category": "image",
+      "editorialScore": 81.01,
+      "sourcePromptSha256": "cfc8644d45ba03853dbfeb2bf47f297ee3816edc63c882f99a91d4202a8dbe36"
+    },
+    {
+      "slug": "3d-jack-portfolio",
+      "rank": 719,
+      "category": "web",
+      "editorialScore": 83.5,
+      "sourcePromptSha256": "480ba19526baf0950139c9bd1be6dd1fae792eb4a5b083d9383602bf9f3876c6"
+    },
+    {
+      "slug": "case-948d4bf459e7",
+      "rank": 720,
+      "category": "image",
+      "editorialScore": 80.76,
+      "sourcePromptSha256": "9eab28f0a06c73037ecb04e20f19fad223587471234c8c70202e964fc92764bd"
+    },
+    {
+      "slug": "codex-3d-f1dbeccd1203",
+      "rank": 721,
+      "category": "web",
+      "editorialScore": 83.5,
+      "sourcePromptSha256": "7845dfbdc93cde00862e81d622af2056bb413e8f4da562dd41d38acbc26a4ded"
+    },
+    {
+      "slug": "minimax-most-people-think-an-ai-advert-needs-a-budget-and-a-team-39c2947657ee",
+      "rank": 722,
+      "category": "image",
+      "editorialScore": 80.76,
+      "sourcePromptSha256": "adc19a18192186c311dba4a701719779565056a0ff7b4cc71fce26987224e67a"
+    },
+    {
+      "slug": "wellness-devicex",
+      "rank": 723,
+      "category": "web",
+      "editorialScore": 83.0,
+      "sourcePromptSha256": "28d94fd3b3e2c3dacfb37998420c7a81b9abe1721d5c2b4830528a6fdf3024fa"
+    },
+    {
+      "slug": "gpt-image-2-5-premium-editorial-poster-instructions-021554cf1149",
+      "rank": 724,
+      "category": "image",
+      "editorialScore": 80.0,
+      "sourcePromptSha256": "abccbef2a0e2f15e3bf720917a1933f424f21fb840decc0c1104839d0087e883"
+    },
+    {
+      "slug": "ai-designer-portfolio",
+      "rank": 725,
+      "category": "web",
+      "editorialScore": 82.8,
+      "sourcePromptSha256": "fb1552ead43495f98fb88a2f373682ba29229afc7686017589149ba0220cb632"
+    },
+    {
+      "slug": "gpt-image-b3f6caaf87ad",
+      "rank": 726,
+      "category": "image",
+      "editorialScore": 80.0,
+      "sourcePromptSha256": "f655f0b3f6d28a18137ffcb797392342246130a91abce4fccd98eb15d662ea6d"
+    },
+    {
+      "slug": "3d-e0886af73a30",
+      "rank": 727,
+      "category": "web",
+      "editorialScore": 82.2,
+      "sourcePromptSha256": "4a1d3a99cd7e35b455333b0e1fbec3478118b0bd18dc3ee82e90cf8a26267dce"
+    },
+    {
+      "slug": "poke-builder",
+      "rank": 728,
+      "category": "web",
+      "editorialScore": 82.2,
+      "sourcePromptSha256": "d036119c1bf1202d29324fb6ec61cec0934f53942cbe682e718ac4eb92a7544b"
+    },
+    {
+      "slug": "prompt-68691805a6d5",
+      "rank": 729,
+      "category": "web",
+      "editorialScore": 80.74,
+      "sourcePromptSha256": "a1c406558c2852759483b7fd62108a80ec75d74628a85c0c1c1e1bd12f1baca5"
+    },
+    {
+      "slug": "gemini-3-1-prompt-25de2fc771a4",
+      "rank": 730,
+      "category": "web",
+      "editorialScore": 80.11,
+      "sourcePromptSha256": "89b83cc9882bd8d5a1616df9301ba0d5252b6afda61f342327aeb0bfff3d5319"
+    },
+    {
+      "slug": "digital-experiences",
+      "rank": 731,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "64e6b632545157840c1db3818255774f616dc1f61fe86c31ef91446684ac759f"
+    },
+    {
+      "slug": "immersive-ocean",
+      "rank": 732,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "6a98189c77fd23768ae75e00b114a4953224a867931729ad8c5adaba63cbc5be"
+    },
+    {
+      "slug": "launchex-about",
+      "rank": 733,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "4621b8cf06cb39a12e0c2cf9825a8267f15a187542aea204551cc9cffdaa189c"
+    },
+    {
+      "slug": "mindloop-landing",
+      "rank": 734,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "e37b73d4812519e3362aa46a9c05e8e4b8361dc55a41afad413789b0e1d3b0bf"
+    },
+    {
+      "slug": "portal",
+      "rank": 735,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "ee44ddcb6d7928da383b2e9dd9e4d7e05a00125970f441ac7301fa4ef7801260"
+    },
+    {
+      "slug": "prosthetics-hero",
+      "rank": 736,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "43dc54544e666fcf232cd251a9caf081cbbde86436f5eeff6d5ecdc484e73948"
+    },
+    {
+      "slug": "rocket-pricing",
+      "rank": 737,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "37b8528fae4ef43dfff9b43c5a8455a296de70a17079c99feb3de13fdf7c9451"
+    },
+    {
+      "slug": "saas-software",
+      "rank": 738,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "dc2d0b83448511268b39ce955990f46888b439028d37d3c80dd993aa4ee1cac8"
+    },
+    {
+      "slug": "sentinel-ai",
+      "rank": 739,
+      "category": "web",
+      "editorialScore": 80,
+      "sourcePromptSha256": "e52bab7ddad4744ce9c3e7058c7af3cab4dc95a53bd6c08964b5df55e00504ea"
+    },
+    {
+      "slug": "case-a851782df789",
+      "rank": 740,
+      "category": "image",
+      "editorialScore": 79.26,
+      "sourcePromptSha256": "43d55004f4c17e53311dcdbda09764518d3b5aa7236d69ad7451781200feb4d3"
+    },
+    {
+      "slug": "case-6aa3c63f7d5d",
+      "rank": 741,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "d2fe30216d077ab7f6ce4241ba4942d88240c70ef9ae869f863aaec64e952497"
+    },
+    {
+      "slug": "digital-epoch",
+      "rank": 742,
+      "category": "web",
+      "editorialScore": 79.9,
+      "sourcePromptSha256": "98a578e9d85ce3e6d4a80b5fc09a94e31a8796088975de98245db90e56bfd3fb"
+    },
+    {
+      "slug": "case-84386795a4b7",
+      "rank": 743,
+      "category": "image",
+      "editorialScore": 78.96,
+      "sourcePromptSha256": "a5f9410dcd2af713a1d84fc4314bf0f8627b3b7d255bbcbf3cddbe36c4560eea"
+    },
+    {
+      "slug": "claude-fable-5-2-create-a-3d-animated-short-film-for-the-web-3a5e16c5ac79",
+      "rank": 744,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "a4f3b4a9c23e2ef729fab4798f4ca195bb11c52a434f80adc140c37465f1526e"
+    },
+    {
+      "slug": "case-18401fd311fe",
+      "rank": 745,
+      "category": "image",
+      "editorialScore": 78.91,
+      "sourcePromptSha256": "0f46e6bd9b118bf8c8b1f21cae52d4b907891db96bcb469c950e46951493f210"
+    },
+    {
+      "slug": "gpt-image-2-6-seedance-2-5-e586284b834e",
+      "rank": 746,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "0a54b6c45553fb87f7200b73532cebdaecf43abed87076e93dd01bca5c23ba77"
+    },
+    {
+      "slug": "gpt-image-2-6-transform-the-uploaded-photograph-into-a-3-4-vertical-diptych-poster-divided-h-31cd5f592344",
+      "rank": 747,
+      "category": "image",
+      "editorialScore": 78.83,
+      "sourcePromptSha256": "c7a7e72d7d67201fd609c85a52da726755209aeec5e17c93717fc42eb10366b4"
+    },
+    {
+      "slug": "gpt-image-2-i-just-tried-the-infographicshow-opus-5-5-prompt-the-results-are-mind-blowing-016130da28cc",
+      "rank": 748,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "dbcfd069e21edbfda1d169f5c0522d3f55f5b5332971a5c1a3cd6540f0fe1b3c"
+    },
+    {
+      "slug": "gpt-image-2-6-from-the-image-i-uploaded-create-a-premium-artistic-poster-in-a-vertical-3-4-a-f0e20dcd9dca",
+      "rank": 749,
+      "category": "image",
+      "editorialScore": 77.72,
+      "sourcePromptSha256": "50a7ddfa2a8df6e03c91e9cf7ed60874f9d27c645277147b20623ccb46289668"
+    },
+    {
+      "slug": "kling-raw-vertical-9-16-video-recorded-on-a-phone-s-front-camera-not-on-screen-one-c48b5ac270e5",
+      "rank": 750,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "3c186c87a4d5d6f6f3f09603730e94260495d667ddc1ab5b7610e37b140d5aa0"
+    },
+    {
+      "slug": "2000-3bd8479db0be",
+      "rank": 751,
+      "category": "image",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "bd987c8fa4b53dde7cb1df812b611db64791585ed7d14bdfe7571f9b365143ae"
+    },
+    {
+      "slug": "mahiraehan-seedance-2-5-ai-adecfc8190d9",
+      "rank": 752,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "fb9e2cef6d10aad95978d9ea443cb56301a867dbe0b62f0a5ae4eb5218403555"
+    },
+    {
+      "slug": "3d-ai-b50b88438b7a",
+      "rank": 753,
+      "category": "image",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "2f9e1cb47db1623f81199080603ad8ea8fd99683a85fc4552c8f849b7afd87b7"
+    },
+    {
+      "slug": "minimax-h3-create-a-photorealistic-cinematic-halloween-fashion-transformation-video-featur-4aaffa026f5a",
+      "rank": 754,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "d7ac31ef0e42b4eb1cb934da9898aee24cf28cd439deab7839e0df61264c6c84"
+    },
+    {
+      "slug": "case-7730f07ddd34",
+      "rank": 755,
+      "category": "image",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "ed109a0b081f4802eba0655721888a78287423558110bd7c9b08541841b8756f"
+    },
+    {
+      "slug": "seedance-2-0-create-an-exactly-15-second-16-9-full-hd-1920-1080-24-fps-photorealistic-ci-cda429bbe9d9",
+      "rank": 756,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "1b2a1b66a93215388b315cb6ff3de01e2661fe43c0806d5ca4a8208424e6bf90"
+    },
+    {
+      "slug": "gpt-image-2-6-create-a-highly-photorealistic-cinematic-vintage-studio-portrait-of-the-same-ad-3c4339630eb2",
+      "rank": 757,
+      "category": "image",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "9926bcc4ddca0887adf8607a8f0f1e7c38468452f7806c0b25c95af854cfeb0b"
+    },
+    {
+      "slug": "seedance-2-5-cozy-sunrise-breakfast-vlog-on-e4403a512028",
+      "rank": 758,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "5a021d00952784ab52b589d4fc4c5891c9aba4fd5bb583150320c7eed538636d"
+    },
+    {
+      "slug": "maercihh-gpt-image-2-6-ai-2f1fa85ee15d",
+      "rank": 759,
+      "category": "image",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "4b2d5174fa62b514c1b175356c22b270ed2ca0257eaa46a017715d2f1b1b5f68"
+    },
+    {
+      "slug": "seedance-2-5-create-a-30-second-cinematic-winter-jacket-commercial-closely-following-the-or-580ff177e350",
+      "rank": 760,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "724902adc07612576994d95d59c4c2872ebdee1c5d1137f815e8a6bdb2fbcbd6"
+    },
+    {
+      "slug": "woodpunk-24ad0fd1271a",
+      "rank": 761,
+      "category": "image",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "22b2c3b257dfa057488d30d94e5400e8db4ed1e98d947a43cb2bde02275826cf"
+    },
+    {
+      "slug": "seedance-2-5-nova-pulse-zenith-88c08b3f5768",
+      "rank": 762,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "c8356640a0c6b871c2f8f0916aa4438cd1fd6691b9016892b80f2b0945d3a3ee"
+    },
+    {
+      "slug": "case-1f03fd6e7145",
+      "rank": 763,
+      "category": "image",
+      "editorialScore": 76.5,
+      "sourcePromptSha256": "68066cb3af7037f36c64c3f782aadea9d0c85a0bbe2a574731cb58b6bae9efe7"
+    },
+    {
+      "slug": "seedance-2-5-romanticizing-my-morning-until-my-back-starts-cracking-44bd1f0d54be",
+      "rank": 764,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "afbc3c550cc1ce56c5227da07e255a6ba5376c95203dfbceb9c60ea03ffb3c72"
+    },
+    {
+      "slug": "gpt-image-2-6-create-an-exceptionally-beautiful-surrealist-architectural-travel-artwork-featu-498cbf9815de",
+      "rank": 765,
+      "category": "image",
+      "editorialScore": 75.99,
+      "sourcePromptSha256": "bf0388e0f38430151b76c68951dedab78094c8bec3e596a2d561b28e41c17636"
+    },
+    {
+      "slug": "seedance-2-5-this-ai-video-looks-straight-out-of-a-fantasy-movie-6c935f731999",
+      "rank": 766,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "108a158267b791b081958de8d984111977a1b85abf88a4cc273b2d512d988faa"
+    },
+    {
+      "slug": "an-expressive-traditional-ink-wash-painting-of-subject-featuring-distinctiv-e91539dceaad",
+      "rank": 767,
+      "category": "image",
+      "editorialScore": 75.96,
+      "sourcePromptSha256": "5c79b0566ff5c1233a9ac1972476397dfeaa104ea52d4bdf7609f50031b3cfe0"
+    },
+    {
+      "slug": "seedance-2-5-what-if-you-could-see-what-da-vinci-never-painted-870128258984",
+      "rank": 768,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "f3077225ed8c782cf39879778ee604f9084f54794aeda142bb5d949290d3e2c9"
+    },
+    {
+      "slug": "seedance-shot-structure-15-shots-30-seconds-16-9-4ea0bd13b4c1",
+      "rank": 769,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "df76a0c43762005fe10a097b8169dd6f02d7b9588a5c4cdf898a2af2fbcb8ad6"
+    },
+    {
+      "slug": "seedance-the-goal-isn-t-to-make-ai-look-perfect-1afdf422cbe7",
+      "rank": 770,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "1e9c6a116de2c7530ccccf9516830750dd58ac6d745c0dc5957260d2fffe5916"
+    },
+    {
+      "slug": "seedance-things-got-out-of-control-the-moment-scooby-spotted-the-sandwich-cf23bc2cdfd4",
+      "rank": 771,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "d327dfa3fa2ae916c82d61824f9c21dd622145f30599409b7054f1fa9b50e1ab"
+    },
+    {
+      "slug": "seedance-this-ai-video-made-me-question-what-ai-looking-even-means-anymore-c3cc664055dd",
+      "rank": 772,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "b75d4a0f84bac7d5dd3dfce0397370acc08e661d21d3f3d2231fa606ed3b5909"
+    },
+    {
+      "slug": "seedance-title-what-falls-from-the-plum-tree-d602a208ed88",
+      "rank": 773,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "7ebefbba083eb0e79d0e721a0a225ed7d1667e6e0e76a203fc898b2acaaaff9b"
+    },
+    {
+      "slug": "seedance-use-the-character-sheet-as-the-visual-reference-4c9544885bba",
+      "rank": 774,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "332612f99ed017a3646a1ab3e7b903a5b38f012d4fe3e6e2f6ffaea87ea64e2e"
+    },
+    {
+      "slug": "seedance-use-the-uploaded-image-as-the-exact-visual-reference-for-the-characters-wardro-9c0e5931cab5",
+      "rank": 775,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "aedda96300967d7269550390a19651f3dc8e7fbbdb491f6795ccd4c0a75581ac"
+    },
+    {
+      "slug": "seedance-use-the-uploaded-reference-video-as-the-exact-motion-choreography-camera-fra-33097e57d4dc",
+      "rank": 776,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "2556f2f22f44907c3697ae327f44f155f5051f29425c9067f9c749e6677a0e82"
+    },
+    {
+      "slug": "seedance-walked-past-him-like-the-backflip-was-the-easy-part-of-lunch-b79fce6dfd39",
+      "rank": 777,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "4e40455f4fe34c59d366ff4e41f2850008bce43397a77b8c11541cb0ac5b4c47"
+    },
+    {
+      "slug": "seedance-watch-venice-become-a-sphere-a2018a3e4d6b",
+      "rank": 778,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "85fe76588b4f9164917db8c34fe1019b23d56f49f1567be12abfb8fb68aa431c"
+    },
+    {
+      "slug": "seedance-what-if-every-beautiful-moment-disappears-before-we-even-realize-it-was-happeni-e781d14cb692",
+      "rank": 779,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "899c96a004559527dc57fdac7efbce99d5c9181f422dbb9f1f9ea7a6a17a5d56"
+    },
+    {
+      "slug": "seedance-woman-a-young-east-asian-woman-around-25-soft-elegant-features-shoulder-len-d36bebfcc8e6",
+      "rank": 780,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "52fe09e338f6d07b3d0f6f31c5f102f3f13d13a20a1810fa40813af5c05072f1"
+    },
+    {
+      "slug": "ugc-f1f4b662e370",
+      "rank": 781,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "3639b420ed6f968db5e96e3e0176adab17bbc98b3da6946569fcf6e9ec27f60c"
+    },
+    {
+      "slug": "ugc-vlog-b93472084de8",
+      "rank": 782,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "1d42daa04bbfb498de2baf8c17c6e5c73e58d84057a35ca473c1f72ce7f0018c"
+    },
+    {
+      "slug": "vlog-202635541a1c",
+      "rank": 783,
+      "category": "video",
+      "editorialScore": 77.0,
+      "sourcePromptSha256": "e1a04da48de8b9d71b52695ec5938596f626855add5f6a4151f4998efd114443"
+    },
+    {
+      "slug": "case-72cc7304bfca",
+      "rank": 784,
+      "category": "image",
+      "editorialScore": 74.99,
+      "sourcePromptSha256": "fe8d368c99110ce4854213903dc23ffaa8307063e3e76bafe56a09f44e40ac5b"
+    },
+    {
+      "slug": "case-da33c654fd47",
+      "rank": 785,
+      "category": "image",
+      "editorialScore": 74.34,
+      "sourcePromptSha256": "e2e3cb90959fe51d9c11c767813c141b220a88485b32c35192f3c6a95bc53ff9"
+    },
+    {
+      "slug": "gpt-image-create-an-ultra-realistic-luxury-fashion-portrait-using-the-exact-same-face-and-617e3283e0b9",
+      "rank": 786,
+      "category": "image",
+      "editorialScore": 74.3,
+      "sourcePromptSha256": "3437add58dc8e9d086f9db7d40f4e1a1dedf833975dfa5a2ac585462a655e688"
+    },
+    {
+      "slug": "nano-banana-pro-1ca0061ba97d",
+      "rank": 787,
+      "category": "image",
+      "editorialScore": 73.91,
+      "sourcePromptSha256": "749e24610a3692927057881693fcdad8b50d86abbc14c60d638316eedac27aaa"
+    },
+    {
+      "slug": "case-407fc0599ae5",
+      "rank": 788,
+      "category": "image",
+      "editorialScore": 72.78,
+      "sourcePromptSha256": "955fd908894af4bc570fcf831ae473575682b528a95855c688f2c2c439740407"
+    },
+    {
+      "slug": "case-c7dde49abdf8",
+      "rank": 789,
+      "category": "image",
+      "editorialScore": 71.27,
+      "sourcePromptSha256": "0fac24291b24e564295ab21bd5741f5565589df2445b1087a9e8b7540e54cd65"
+    },
+    {
+      "slug": "case-cd6bc6a1a5cd",
+      "rank": 790,
+      "category": "image",
+      "editorialScore": 71.13,
+      "sourcePromptSha256": "ed8e5dd9220f071673965639887fbcfa857d4162c785b456539ac14282bb7adb"
+    },
+    {
+      "slug": "2026-14f8e5983887",
+      "rank": 791,
+      "category": "image",
+      "editorialScore": 70.64,
+      "sourcePromptSha256": "40f05771edc5e9373fbb5e57179f65062174e936626c0c67a279e785840c3b2e"
+    },
+    {
+      "slug": "case-d418af9f6494",
+      "rank": 792,
+      "category": "image",
+      "editorialScore": 70.0,
+      "sourcePromptSha256": "f8dc6839a50bfbe0ff1b9a5d16994c5a586cd077749acb881302d462a5e4f245"
+    },
+    {
+      "slug": "gpt-image-2-6-gif-772e7e8cca4d",
+      "rank": 793,
+      "category": "image",
+      "editorialScore": 69.99,
+      "sourcePromptSha256": "ce1dc4762f0118029701f68213203b16717ccf1dfc1a3a8c1d2075a8c8e94de0"
+    },
+    {
+      "slug": "case-45ce17868767",
+      "rank": 794,
+      "category": "image",
+      "editorialScore": 69.9,
+      "sourcePromptSha256": "b6a4f22d3e1733d9d9abcbc015b21012d869094e453fb7b4041efe741a1f05b5"
+    },
+    {
+      "slug": "case-f6cf682131e4",
+      "rank": 795,
+      "category": "image",
+      "editorialScore": 69.88,
+      "sourcePromptSha256": "393640fceb955399d875fd26e19c8bf3e82a28c699a04663d86c7551ca8c9f00"
+    },
+    {
+      "slug": "gpt-image-high-fashion-full-body-portrait-of-a-beautiful-woman-with-voluminous-long-light-971b59f9958e",
+      "rank": 796,
+      "category": "image",
+      "editorialScore": 69.43,
+      "sourcePromptSha256": "ff8dcdc0ca84044af69378f5d06a255c020f7ebf8b978f563b89c4e9d07d625d"
+    },
+    {
+      "slug": "case-b951d129f0b7",
+      "rank": 797,
+      "category": "image",
+      "editorialScore": 68.66,
+      "sourcePromptSha256": "a92f5ec3eb9c894eb6f2db5b651a6b58361601294a08e67ced8368bdb1482e7f"
+    },
+    {
+      "slug": "case-2c5f79636757",
+      "rank": 798,
+      "category": "image",
+      "editorialScore": 68.0,
+      "sourcePromptSha256": "318b06dcb37bd477f14208c2c7e9bdd04dce106b9937ab87bd745f21973d71f4"
+    },
+    {
+      "slug": "case-8b10d6cb40bc",
+      "rank": 799,
+      "category": "image",
+      "editorialScore": 68.0,
+      "sourcePromptSha256": "7be70013f4250bfc8fd4ced7e44e0c268b2ab394d23a41fad0abd889f78a130a"
     }
   ],
   "batches": [
@@ -4883,6 +5583,16 @@
       "date": "2026-11-03",
       "added": 100,
       "total": 699,
+      "categories": {
+        "image": 50,
+        "video": 30,
+        "web": 20
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "added": 100,
+      "total": 799,
       "categories": {
         "image": 50,
         "video": 30,

@@ -8,7 +8,8 @@ today=datetime.date.today().isoformat()
 from pathlib import Path
 from case_terminology import normalize_terms
 root=Path.cwd(); base=root/'docs/.vitepress/data'; selected=json.loads(Path('docs/.vitepress/cache/goodcase/selection-candidates.json').read_text()); curated={d['slug']:d for d in json.loads((base/'practice-cases.json').read_text())}
-titles={'moody-cafe-chiaroscuro-portrait-0d581a45e97d':'咖啡馆黑白光影肖像',
+titles={'poke-builder':'宠物小精灵角色构建器','sentinel-ai':'Sentinel AI 安全产品首页',
+'moody-cafe-chiaroscuro-portrait-0d581a45e97d':'咖啡馆黑白光影肖像',
 'celestial-renewal':'美容品牌的沉浸式首页',
 'daisy-wild':'香水产品的撞色展示页',
 'orbit-flora':'单屏互动海报网页',

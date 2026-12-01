@@ -8,6 +8,8 @@ import {
 
 // 本次扩容前已经发布的 400 条，用 Git 内容做基线，不能被工作区增量覆盖。
 const BASELINE_COMMIT = '92a76b0b6f82bb1e76e50ddfa66a42731b66983b'
+// 699 条案例发布基线：用于验收 2026-12-01 新增的 100 条增量。
+const CATALOG_699_COMMIT = '5447e4223f640cc26715dcf0f253e6b58cc1f08a'
 const baseline = readCatalogAtGitRef(BASELINE_COMMIT)
 const sha = value => createHash('sha256').update(value).digest('hex')
 const catalog = cases => ({ cases, selection: cases.map((item, index) => ({
@@ -46,6 +48,15 @@ test('150 additions preserve the baseline and enforce this batch category alloca
   }), { previous: 400, added: 150, total: 550, categories: { image: 75, video: 45, web: 30 } })
   assert.throws(() => validateCatalogIncrement(baseline, expanded, { expectedAdded: 149 }), /新增案例数量/)
   assert.throws(() => validateCatalogIncrement(baseline, expanded, { expectedCategories: { image: 74, video: 46, web: 30 } }), /新增分类数量/)
+})
+
+test('100 additions preserve the 699-case baseline and enforce the 50/30/20 allocation', () => {
+  const baseline699 = readCatalogAtGitRef(CATALOG_699_COMMIT)
+  const current = loadWorkingCatalog()
+  assert.deepEqual(validateCatalogIncrement(baseline699, current, {
+    expectedAdded: 100,
+    expectedCategories: { image: 50, video: 30, web: 20 },
+  }), { previous: 699, added: 100, total: 799, categories: { image: 50, video: 30, web: 20 } })
 })
 
 test('increment guard rejects edits, removals, reordered legacy cases and duplicate IDs or prompts', () => {
