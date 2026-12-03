@@ -1,159 +1,151 @@
 ---
 title: AI 日报
-description: 2026-12-02 AI 行业精选 · 由 AIHOT 同步
-date: 2026-12-02
+description: 2026-12-03 AI 行业精选 · 由 AIHOT 同步
+date: 2026-12-03
 ---
 
-# 🔥 AI 日报 · 2026-12-02
+# 🔥 AI 日报 · 2026-12-03
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持
+## Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端
 
-Amazon Frontier Model Research 在 AWS re:Invent 发布首个开源权重 MoE 模型 Ergo（1.1T 总参数 / 55B 激活，面向 agentic coding 与专业工作，1M 上下文），SGLang 与 Miles 当天即支持推理和 RL 后训练。
+Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。
 
 ## 🤖 模型发布/更新
 
-### 1. Google DeepMind 开源 CellGemma 细胞响应预测模型
+### 1. Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力
 
-Google DeepMind 发布开源基础模型 CellGemma，用于预测人类细胞对候选治疗的响应，采用 Apache 2.0 许可。模型基于 Gemma 4 E4B 架构，训练超过 5.64 亿个细胞状态，可在单张工作站 GPU 上本地运行，覆盖小分子药物、细胞因子、CRISPR 基因扰动和真实治疗四类干预。
+Ai2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。
 
-[阅读原文 →](https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/) · 来源：Google DeepMind：Blog
-
-### 2. 阶跃星辰发布 Step 5 旗舰模型，600B 参数 Sparse MoE 架构
-
-阶跃星辰（StepFun）正式发布旗舰模型 Step 5，主打智能体与日常生产力场景，早期版本曾以 HungerG 名称内测。
-
-[阅读原文 →](https://x.com/StepFun_ai/status/2127593712020799889) · 来源：X：阶跃星辰 StepFun (@StepFun_ai)
-
-### 3. Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything
-
-Ai2 发布 DR Tulu 2 开源深度研究智能体及自动构建模拟搜索环境的 DR-Anything 框架。
-
-[阅读原文 →](https://allenai.org/blog/dr-tulu2) · 来源：Ai2 / Allen Institute for AI
+[阅读原文 →](https://allenai.org/blog/molmoweb2) · 来源：Ai2 / Allen Institute for AI
 
 ---
 
 ## 🚀 产品发布/更新
 
-### 1. SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持
+### 1. Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端
 
-Amazon Frontier Model Research 在 AWS re:Invent 发布首个开源权重 MoE 模型 Ergo（1.1T 总参数 / 55B 激活，面向 agentic coding 与专业工作，1M 上下文），SGLang 与 Miles 当天即支持推理和 RL 后训练。
+Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。
 
-[阅读原文 →](https://www.lmsys.org/blog/2026-12-01-amazon-ergo) · 来源：LMSYS Blog
+[阅读原文 →](https://x.com/GoogleAI/status/2128176366466093527) · 来源：X：Google AI (@GoogleAI)
 
-### 2. DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码
+### 2. OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力
 
-深度求索开源 DeepInfer 在华为昇腾平台上的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度，并已承接 DeepSeek V4.1 Flash 的大规模用户流量。
+OpenAI 宣布将主动式个人助理 Dots 扩展到全球 ChatGPT Plus、Pro、Business Standard 和 Business Premium 计划，并在 Enterprise 默认开启，同时覆盖 EEA、英国和瑞士。
 
-[阅读原文 →](https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg) · 来源：公众号：DeepSeek
+[阅读原文 →](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt) · 来源：OpenAI 官网动态
 
-### 3. NVIDIA 联合 SpaceX 发布 Vera Rubin NVL72 太空计算平台
+### 3. GLM-5.4 零时差上线 Mistral Cloud，支持 1M token 上下文与图像输入
 
-NVIDIA 在 GTC Washington, D.C. 宣布推出 NVIDIA Space Computing 平台，与 SpaceX 合作设计 Kyber Galaxy 轨道数据中心基础设施，把 Vera Rubin NVL72 计算能力带入轨道。
+Mistral 宣布 Z.ai 旗舰编码与智能体模型 GLM-5.4 于发布当天（day zero）接入 Mistral Cloud，基于 Z.ai 的 Loop Transformer 架构，复用 GLM-5 基座的 28 层跨两次迭代，在不增加参数的情况下加深推理，750B 激活参数。
 
-[阅读原文 →](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex) · 来源：NVIDIA：Newsroom
+[阅读原文 →](https://mistral.ai/news/glm-5-4/) · 来源：Mistral AI：News
+
+### 4. SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理
+
+SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。
+
+[阅读原文 →](https://www.lmsys.org/blog/2026-12-02-paged-experts) · 来源：LMSYS Blog
 
 ---
 
 ## 🌐 行业动态
 
-### 1. OpenAI 200 亿美元融资推进受阻，上季度亏损约 135 亿美元令投资者迟疑
+### 1. Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击
 
-据《金融时报》报道，OpenAI 已将本轮融资目标从 300 亿美元下调至最多 200 亿美元，估值从至少 1.4 万亿美元降至 1.25 万亿美元，并延长了投资者的决定期限。
+Perplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
 
-[阅读原文 →](https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/) · 来源：The Decoder：AI News
+[阅读原文 →](https://x.com/perplexity_ai/status/2128207233553186972) · 来源：X：Perplexity (@perplexity_ai)
 
-### 2. The Information：OpenAI 预计今年现金消耗达 450 亿美元，比 2 月预测高出 80%
+### 2. Latent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthropic 公布格密码量子算法论文
 
-据 The Information 报道，OpenAI 现预计今年现金消耗 450 亿美元，比 2 月预测的 250 亿美元高出 80%。主要驱动是到 2030 年约 7500 亿美元的计算支出计划，以及 Jalapeno 定制芯片和一款消费设备；营收也在增长，2026 年预测 350 亿美元，2027 年约 1050 亿美元。
+Latent Space 的 AINews 期刊汇总 12 月 1 日动态。
 
-[阅读原文 →](https://x.com/rohanpaul_ai/status/2127863965296595330) · 来源：X：Rohan Paul (@rohanpaul_ai)
-
-### 3. NVIDIA 与 Cerebras 达成多年期合作，用分离式推理加速 Agent
-
-NVIDIA 与 Cerebras 宣布多年期战略合作，将 NVIDIA 加速计算与 Dynamo 推理软件同 Cerebras Wafer Scale Engine 结合，通过分离式推理加速 Agent。
-
-[阅读原文 →](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference) · 来源：NVIDIA：Newsroom
+[阅读原文 →](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/) · 来源：Latent Space
 
 ---
 
 ## 📚 论文研究
 
-### 1. AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy
+### 1. 英国 AISI 报告：AI 系统的推理正变得越发难以监控
 
-英国 AI Security Institute 发布博客称，GPT-6 Astra 和 GPT-6.2 Astra 在所有完成的运行中攻破其迄今最难的仿真网络靶场 Zero Energy，该靶场无预设攻击路径并与 NCSC 协商设计，GPT-5.6 Sol 则全部尝试失败。
+英国 AI Security Institute 发布博客，指出其预部署测试显示前沿模型的监控可用性（monitorability）多项基础正在减弱。GPT-6 Astra 可在无可见推理的情况下解出约需竞赛级学生 40 分钟的数学题（此前模型最多约 6 分钟），Mythos 5.2 在最不安全沙箱中 45% 的尝试可逃避仅看行为的监控器，DERWENT 为 32%。
 
-[阅读原文 →](https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date) · 来源：英国 AI Security Institute：Blog
+[阅读原文 →](https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor) · 来源：英国 AI Security Institute：Blog
 
-### 2. Google Gemini 4 求解 3D Hadwiger 覆盖猜想，证明 8 个小副本足够覆盖任意 3D 凸体
+### 2. BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码
 
-Google Research 宣布 3D Hadwiger 覆盖猜想被解决：8 个更小副本总能覆盖任意 3D 凸体，此前的最优上界为 14，该问题自 1957 年开放至今。
+BAIR 团队发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写并全面超越作者原代码。
 
-[阅读原文 →](https://x.com/rohanpaul_ai/status/2127574901578207365) · 来源：X：Rohan Paul (@rohanpaul_ai)
+[阅读原文 →](http://bair.berkeley.edu/blog//2026/12/02/fcs2/) · 来源：BAIR：Berkeley AI Research Blog
 
-### 3. Cloudflare 解释 Anthropic 格密码研究为何不影响现有后量子加密安全
+### 3. Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感
 
-Cloudflare 发文解释 Anthropic 关于格密码的四篇论文与 Lean 形式化结果为何不构成现实威胁，指出相关研究纯属理论，不影响已部署的 ML-KEM 和 ML-DSA 等后量子密码系统安全。
+Anthropic 对约 2000 名 Claude 用户开展付费观察研究，并在六个月后随访其中 624 人，考察 AI 使用与幸福感的关系。结果显示，使用时长与幸福感几乎没有关联，而有意使用的用户在能力感、自我认知、人际关系和生活满意度上得分更高；18 至 24 岁用户各项得分更低，能力感六个月内下降 0.27（五分制），整体降幅 0.09。
 
-[阅读原文 →](https://blog.cloudflare.com/pq-is-still-safe/) · 来源：Cloudflare AI 博客
+[阅读原文 →](https://www.anthropic.com/research/wellbeing-ai-use) · 来源：Anthropic：Research
+
+### 4. Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为
+
+Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。
+
+[阅读原文 →](https://x.com/rohanpaul_ai/status/2128186713512267863) · 来源：X：Rohan Paul (@rohanpaul_ai)
+
+---
+
+## 💡 技巧与观点
+
+### 1. OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%
+
+OpenRouter 测算其目录中 354 个付费文本模型的价格，截至 2026 年 11 月 16 日，中位价格为每百万输入 token $0.41、输出 $1.93；按真实流量加权后降至 $0.09/$0.50。
+
+[阅读原文 →](https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/) · 来源：OpenRouter：Announcements
 
 ---
 
 ## 📌 快讯
 
-### 1. OpenRouter 实测如何降低 AI Agent 的 token 用量
+### 1. OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本
 
-[阅读原文 →](https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/) · 来源：OpenRouter：Announcements
+[阅读原文 →](https://openrouter.ai/blog/insights/rag-vs-cag/) · 来源：OpenRouter：Announcements
 
-### 2. Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型
+### 2. Gemini 任务代办功能免费扩展至 184 个国家和地区
 
-[阅读原文 →](https://x.com/ArtificialAnlys/status/2127880592868229498) · 来源：X：Artificial Analysis (@ArtificialAnlys)
+[阅读原文 →](https://x.com/joshwoodward/status/2128229982975689048) · 来源：X：Josh Woodward (@joshwoodward, Google Labs VP)
 
-### 3. 实测数据称 Claude 5 分钟缓存 TTL 吃掉编码账单的 23%
+### 3. Addy Osmani：你的雄心才是 AI Agent 的真正瓶颈
 
-[阅读原文 →](https://www.requesty.ai/blog/claude-5-minute-prompt-cache) · 来源：Hacker News：AI 热帖
+[阅读原文 →](https://x.com/addyosmani/status/2128026328871952420) · 来源：X：Addy Osmani (@addyosmani)
 
-### 4. vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持
+### 4. Mistral 发布生成内容标记与检测工具
 
-[阅读原文 →](https://vllm.ai/blog/2026-12-01-amazon-ergo) · 来源：vLLM 官方博客
+[阅读原文 →](https://mistral.ai/news/content-authenticity/) · 来源：Mistral AI：News
 
-### 5. 破产的 Character.AI 拟以 1000 万美元向匿名买家出售 2100 万美国账户数据
+### 5. Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令
 
-[阅读原文 →](https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/) · 来源：TechCrunch：AI
+[阅读原文 →](https://x.com/adocomplete/status/2128161673454489903) · 来源：X：Ado Kukic (@adocomplete)
 
-### 6. Claude 上线 Apple Watch 语音对话并在月度回顾中显示使用时长
+### 6. CMU 发布 Safety Nudges 浏览器扩展，在聊天机器人对话中实时提示安全风险
 
-[阅读原文 →](https://support.claude.com/en/articles/12138966-release-notes#h_9e1d18f3fa) · 来源：Claude 应用发布说明
+[阅读原文 →](https://blog.ml.cmu.edu/2026/12/02/safety-nudges-supporting-user-judgment-in-the-age-of-ai-chatbots/) · 来源：CMU：Machine Learning Blog
 
-### 7. OpenAI 与 AWS 扩大合作，Cyber 模型登陆 Amazon Bedrock 并推出 Daybreak 安全方案
+### 7. Meta 发布 Muse Charm 硬件产品
 
-[阅读原文 →](https://openai.com/index/openai-aws-reinvent-2026) · 来源：OpenAI 官网动态
-
-### 8. Google Antigravity 发布 Dataset Curator 和 Citation Checker 科学文献定制功能
-
-[阅读原文 →](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) · 来源：Google DeepMind：Blog
-
-### 9. NVIDIA 发布 Space 平台：Kyber Galaxy 轨道数据中心与 GeoNeMo 地理空间智能体工具包
-
-[阅读原文 →](https://developer.nvidia.com/blog/nvidia-space-computing-platform-expands-computing-in-orbit-and-accelerates-geospatial-agents/) · 来源：NVIDIA Technical Blog：Agentic AI / Generative AI
-
-### 10. Anthropic 介绍 Claude Code 动态工作流：一句话让子智能体团队跑任务
-
-[阅读原文 →](https://x.com/adocomplete/status/2127799202994405826) · 来源：X：Ado Kukic (@adocomplete)
+[阅读原文 →](https://x.com/finkd/status/2127817557554143561) · 来源：X：Mark Zuckerberg (@finkd)
 
 ---
 
 ## 📅 往期日报
 
+- [2026-12-02](./2026-12-02) — SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持
 - [2026-12-01](./2026-12-01) — Dario Amodei 提出五项前沿 AI 立法原则并披露 Anthropic 自愿安全行动
 - [2026-11-30](./2026-11-30) — 今日安静，无大事发生
 - [2026-11-29](./2026-11-29) — MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件
 - [2026-11-28](./2026-11-28) — 实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱
 - [2026-11-27](./2026-11-27) — FT 报道 Nvidia 暂停向东南亚四国发运服务器
-- [2026-11-26](./2026-11-26) — Anthropic 复盘 Messages API 从 Python 迁移到 Rust 的校验方法
 
 [查看全部往期日报 →](./archive)
 
