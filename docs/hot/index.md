@@ -1,151 +1,143 @@
 ---
 title: AI 日报
-description: 2026-12-03 AI 行业精选 · 由 AIHOT 同步
-date: 2026-12-03
+description: 2026-12-04 AI 行业精选 · 由 AIHOT 同步
+date: 2026-12-04
 ---
 
-# 🔥 AI 日报 · 2026-12-03
+# 🔥 AI 日报 · 2026-12-04
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端
+## MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文
 
-Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。
+MiniMax 发布开源权重多模态 MoE 模型 MiniMax-M4，总参数 2.74T，每 token 激活 66B，支持 1M token 上下文窗口，权重即将开放。
 
 ## 🤖 模型发布/更新
 
-### 1. Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力
+### 1. MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文
 
-Ai2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。
+MiniMax 发布开源权重多模态 MoE 模型 MiniMax-M4，总参数 2.74T，每 token 激活 66B，支持 1M token 上下文窗口，权重即将开放。
 
-[阅读原文 →](https://allenai.org/blog/molmoweb2) · 来源：Ai2 / Allen Institute for AI
+[阅读原文 →](https://github.com/MiniMax-AI/MiniMax-M4) · 来源：MiniMax GitHub
 
----
+### 2. Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型
 
-## 🚀 产品发布/更新
+Black Forest Labs 发布 FLUX 3.1 Image，1 MP 生成仅需 3 秒、16 MP 不到 15 秒，第三方 Elo 排名较 FLUX 3 Image 上升 14 位并超过 Nano Banana 2.1。
 
-### 1. Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端
+[阅读原文 →](https://bfl.ai/blog/flux-3-1) · 来源：Black Forest Labs：Blog
 
-Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。
+### 3. Google 发布 MedGemma 2 开源医疗模型，基于 Gemma 4 原生支持工具调用
 
-[阅读原文 →](https://x.com/GoogleAI/status/2128176366466093527) · 来源：X：Google AI (@GoogleAI)
+Google 宣布面向医疗 AI 开发者的开源模型 MedGemma 2 正式可用，基于 Gemma 4，将链式推理与结构化函数调用结合，可作为临床智能体的推理与编排骨干。
 
-### 2. OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力
+[阅读原文 →](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) · 来源：Google Research：Blog
 
-OpenAI 宣布将主动式个人助理 Dots 扩展到全球 ChatGPT Plus、Pro、Business Standard 和 Business Premium 计划，并在 Enterprise 默认开启，同时覆盖 EEA、英国和瑞士。
+### 4. Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言
 
-[阅读原文 →](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt) · 来源：OpenAI 官网动态
+Microsoft 发布语音识别模型 MAI Transcribe 2.5，支持 65 种语言、最多 10,000 个关键词偏置，价格 $0.10 每小时音频，一小时音频可在 6 秒内转写完成。
 
-### 3. GLM-5.4 零时差上线 Mistral Cloud，支持 1M token 上下文与图像输入
+[阅读原文 →](https://microsoft.ai/news/mai-transcribe-2-5/) · 来源：Microsoft AI：官方博客
 
-Mistral 宣布 Z.ai 旗舰编码与智能体模型 GLM-5.4 于发布当天（day zero）接入 Mistral Cloud，基于 Z.ai 的 Loop Transformer 架构，复用 GLM-5 基座的 28 层跨两次迭代，在不增加参数的情况下加深推理，750B 激活参数。
+### 5. 面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型
 
-[阅读原文 →](https://mistral.ai/news/glm-5-4/) · 来源：Mistral AI：News
+面壁智能 OpenBMB 发布开源基础模型 MiniCPM5-15B-A2.5B，面向端侧智能体，总参数 15B、激活参数仅 2.5B。
 
-### 4. SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理
-
-SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。
-
-[阅读原文 →](https://www.lmsys.org/blog/2026-12-02-paged-experts) · 来源：LMSYS Blog
+[阅读原文 →](https://x.com/OpenBMB/status/2128481966773452987) · 来源：X：面壁智能 OpenBMB (@OpenBMB)
 
 ---
 
 ## 🌐 行业动态
 
-### 1. Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击
+### 1. Cognition 完成 30 亿美元融资，估值达 780 亿美元
 
-Perplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
+Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。
 
-[阅读原文 →](https://x.com/perplexity_ai/status/2128207233553186972) · 来源：X：Perplexity (@perplexity_ai)
+[阅读原文 →](https://cognition.com/blog/cognition-at-78b) · 来源：Cognition 模型 / Devin 博客
 
-### 2. Latent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthropic 公布格密码量子算法论文
+### 2. 国内首起 AI 服务提供者涉黄案二审宣判：罪名改为制作、传播淫秽物品牟利罪，刑期不变
 
-Latent Space 的 AINews 期刊汇总 12 月 1 日动态。
+国内首起 AI 服务提供者涉黄获刑案于 12 月 3 日上午在上海市第一中级人民法院二审当庭宣判，两名被告人分别获刑四年、一年半，刑期不变，罪名从一审的制作淫秽物品牟利罪改为制作、传播淫秽物品牟利罪。案涉 AI 伴侣应用 Alien Chat 被查明通过编写、修改系统提示词突破大语言模型道德限制输出淫秽内容，App 注册用户 11.6 万人、付费用户 2.4 万人，收取会员充值费 363 万余元。
 
-[阅读原文 →](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/) · 来源：Latent Space
+[阅读原文 →](https://www.ithome.com/1/036/607.htm) · 来源：IT之家·人工智能
+
+### 3. NSA 要求国家安全系统立即迁移后量子密码，前沿实验室密码学传闻获证实
+
+Latent Space 日报报道 NSA 要求美国国家安全系统的所有者和供应商立即加速迁移到后量子（PQ）密码，理由是前沿 AI 实验室私下披露的当今密码学发现；Cloudflare CEO Matthew Prince 称该警告与 Anthropic CIRG 格密码论文无关。
+
+[阅读原文 →](https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/) · 来源：Latent Space
 
 ---
 
 ## 📚 论文研究
 
-### 1. 英国 AISI 报告：AI 系统的推理正变得越发难以监控
+### 1. Meta 用 AI 改进 AEGIS-128L 密码安全边际分析
 
-英国 AI Security Institute 发布博客，指出其预部署测试显示前沿模型的监控可用性（monitorability）多项基础正在减弱。GPT-6 Astra 可在无可见推理的情况下解出约需竞赛级学生 40 分钟的数学题（此前模型最多约 6 分钟），Mythos 5.2 在最不安全沙箱中 45% 的尝试可逃避仅看行为的监控器，DERWENT 为 32%。
+Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。
 
-[阅读原文 →](https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor) · 来源：英国 AI Security Institute：Blog
+[阅读原文 →](https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/) · 来源：Meta Engineering Blog
 
-### 2. BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码
+### 2. Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现
 
-BAIR 团队发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写并全面超越作者原代码。
+Fireworks AI 宣布 Specialized Intelligence Index 扩展，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，使 Index 达到 87 家伙伴、20 个领域、134 项评测。
 
-[阅读原文 →](http://bair.berkeley.edu/blog//2026/12/02/fcs2/) · 来源：BAIR：Berkeley AI Research Blog
+[阅读原文 →](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/) · 来源：Fireworks AI
 
-### 3. Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感
+### 3. Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟
 
-Anthropic 对约 2000 名 Claude 用户开展付费观察研究，并在六个月后随访其中 624 人，考察 AI 使用与幸福感的关系。结果显示，使用时长与幸福感几乎没有关联，而有意使用的用户在能力感、自我认知、人际关系和生活满意度上得分更高；18 至 24 岁用户各项得分更低，能力感六个月内下降 0.27（五分制），整体降幅 0.09。
+Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。
 
-[阅读原文 →](https://www.anthropic.com/research/wellbeing-ai-use) · 来源：Anthropic：Research
-
-### 4. Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为
-
-Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。
-
-[阅读原文 →](https://x.com/rohanpaul_ai/status/2128186713512267863) · 来源：X：Rohan Paul (@rohanpaul_ai)
+[阅读原文 →](https://machinelearning.apple.com/research/fastframes-video-generation) · 来源：Apple Machine Learning Research
 
 ---
 
 ## 💡 技巧与观点
 
-### 1. OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%
+### 1. Factory 开源 migrate-post-quantum 技能，用 AI Agent 审计并迁移到后量子密码
 
-OpenRouter 测算其目录中 354 个付费文本模型的价格，截至 2026 年 11 月 16 日，中位价格为每百万输入 token $0.41、输出 $1.93；按真实流量加权后降至 $0.09/$0.50。
+Factory 发布开源技能 migrate-post-quantum，指导 AI Agent 盘点系统中使用 RSA、椭圆曲线密码和 Diffie-Hellman 的位置，按紧迫度排序并提交修复 pull request，兼容 Factory Droid 及任何支持 Agent Skills 格式的智能体。
 
-[阅读原文 →](https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/) · 来源：OpenRouter：Announcements
+[阅读原文 →](https://factory.com/news/migrate-post-quantum) · 来源：Factory 研究 / 产品
 
 ---
 
 ## 📌 快讯
 
-### 1. OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本
+### 1. Grok Bot 工程负责人分享仓库智能体文本审计提示词
 
-[阅读原文 →](https://openrouter.ai/blog/insights/rag-vs-cag/) · 来源：OpenRouter：Announcements
+[阅读原文 →](https://x.com/poteto/status/2128595523787431957) · 来源：X：Lauren Tan (@poteto)
 
-### 2. Gemini 任务代办功能免费扩展至 184 个国家和地区
+### 2. Google Labs 推出实验性游戏创作画布 Pillowfort
 
-[阅读原文 →](https://x.com/joshwoodward/status/2128229982975689048) · 来源：X：Josh Woodward (@joshwoodward, Google Labs VP)
+[阅读原文 →](https://x.com/GoogleLabs/status/2128554301614420249) · 来源：X：Google Labs (@GoogleLabs)
 
-### 3. Addy Osmani：你的雄心才是 AI Agent 的真正瓶颈
+### 3. Ai2 发布开源视觉语言模型 Molmo 3，带来 3D 理解与空间定位能力
 
-[阅读原文 →](https://x.com/addyosmani/status/2128026328871952420) · 来源：X：Addy Osmani (@addyosmani)
+[阅读原文 →](https://allenai.org/blog/molmo3) · 来源：Ai2 / Allen Institute for AI
 
-### 4. Mistral 发布生成内容标记与检测工具
+### 4. MiniMax M4 上线 OpenRouter 并支持视频输入
 
-[阅读原文 →](https://mistral.ai/news/content-authenticity/) · 来源：Mistral AI：News
+[阅读原文 →](https://x.com/MiniMax_AI/status/2128587377556013236) · 来源：X：MiniMax (@MiniMax_AI)
 
-### 5. Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令
+### 5. Anthropic 发布 2026 美国中期选举期间 Claude 使用回顾
 
-[阅读原文 →](https://x.com/adocomplete/status/2128161673454489903) · 来源：X：Ado Kukic (@adocomplete)
+[阅读原文 →](https://www.anthropic.com/research/2026-midterms) · 来源：Anthropic：Research
 
-### 6. CMU 发布 Safety Nudges 浏览器扩展，在聊天机器人对话中实时提示安全风险
+### 6. Linear 推出 Documents 文档功能
 
-[阅读原文 →](https://blog.ml.cmu.edu/2026/12/02/safety-nudges-supporting-user-judgment-in-the-age-of-ai-chatbots/) · 来源：CMU：Machine Learning Blog
-
-### 7. Meta 发布 Muse Charm 硬件产品
-
-[阅读原文 →](https://x.com/finkd/status/2127817557554143561) · 来源：X：Mark Zuckerberg (@finkd)
+[阅读原文 →](https://linear.app/now/documents) · 来源：Linear：Now
 
 ---
 
 ## 📅 往期日报
 
+- [2026-12-03](./2026-12-03) — Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端
 - [2026-12-02](./2026-12-02) — SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持
 - [2026-12-01](./2026-12-01) — Dario Amodei 提出五项前沿 AI 立法原则并披露 Anthropic 自愿安全行动
 - [2026-11-30](./2026-11-30) — 今日安静，无大事发生
 - [2026-11-29](./2026-11-29) — MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件
 - [2026-11-28](./2026-11-28) — 实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱
-- [2026-11-27](./2026-11-27) — FT 报道 Nvidia 暂停向东南亚四国发运服务器
 
 [查看全部往期日报 →](./archive)
 
