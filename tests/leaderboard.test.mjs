@@ -57,6 +57,17 @@ test('兼容原榜把缓存价格改名为缓存命中（2026-11-25 改版），
   // 别名只放行含义一致的旧名，改成其他名字仍须拒绝
   assert.throws(() => parse(cacheHitHtml.replace(/缓存命中/g, '缓存折扣')), /列结构异常/)
 })
+test('兼容原榜把月/日改成不补零（2026-12 改版），统一补成两位', () => {
+  for (const [raw, padded] of [['11/30 08:05', '11/30 08:05'], ['12/7 14:07', '12/07 14:07'], ['1/5 09:30', '01/05 09:30']]) {
+    const d = parse(cacheHitHtml.replace('11/30 08:05', raw))
+    assert.equal(d.sourceUpdatedAt, padded)
+    assert.equal(d.models.length, 50)
+  }
+  // 越界日期和残缺时间仍须拒绝，避免把错误数据发布上线
+  assert.throws(() => parse(cacheHitHtml.replace('11/30 08:05', '13/7 14:07')), /更新日期异常/)
+  assert.throws(() => parse(cacheHitHtml.replace('11/30 08:05', '12/32 14:07')), /更新日期异常/)
+  assert.throws(() => parse(cacheHitHtml.replace('11/30 08:05', '12/7 4:07')), /元信息未匹配/)
+})
 test('兼容已知列名仍拒绝未知列名、缺列、重复列和错误覆盖率', () => {
   assert.throws(() => parse(currentHtml.replace('评测覆盖', '未知字段')), /列结构异常/)
   assert.throws(() => parse(currentHtml.replace('缓存价格', '评测覆盖')), /列结构异常/)

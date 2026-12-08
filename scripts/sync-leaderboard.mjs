@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 同步 AIHOT 模型榜（站内称「AI 模型排行榜」）到 docs/.vitepress/data/leaderboard.json
-// 数据源：https://aihot.news/leaderboard（公开页面，前 30 名 SSR 在 HTML 中）
+// 数据源：https://aihot.news/leaderboard（公开页面，综合榜 50 行 SSR 在 HTML 中）
 // 官方 v1 API 暂无榜单端点（2026-08-10 核实），本脚本按公开页面结构解析；
 // 页面改版或网络异常时保留上一份数据，并立即让同步任务失败，避免静默过期。
 // 用法：
@@ -21,7 +21,7 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const PAGE_URL = 'https://aihot.news/leaderboard'
 const RULES_URL = 'https://aihot.news/leaderboard/rules'
 
-// 至少解析出这么多行才认为页面结构没变（正常为 30 行）
+// 至少解析出这么多行才认为页面结构没变（2026-11 起正常为 50 行）
 const MIN_ROWS = 20
 
 function decodeEntities(s) {
@@ -52,11 +52,16 @@ export function parse(html) {
   html = html.replace(/<!--[\s\S]*?-->/g, '')
   const text = (s) => decodeEntities(s.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim()
   const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
-  const meta = text(visible).match(/(\d+)\s*项评测\s*·\s*(\d+)\s*家机构\s*·\s*(\d{2}\/\d{2}\s+\d{2}:\d{2})\s*更新/)
+  const meta = text(visible).match(/(\d+)\s*项评测\s*·\s*(\d+)\s*家机构\s*·\s*(\d{1,2}\/\d{1,2}\s+\d{2}:\d{2})\s*更新/)
   if (!meta) throw new Error('榜单头部元信息未匹配（页面结构可能已改版）')
   const evaluationCount = Number(meta[1])
   const sourceCount = Number(meta[2])
-  const sourceUpdatedAt = meta[3]
+  // 上游 2026-12 起把月/日改成不补零（11/30 → 12/7），这里统一补成两位，
+  // 保持运行快照校验（scripts/check-site-health.mjs）与页面展示的既有格式。
+  const sourceUpdatedAt = meta[3].replace(/^(\d{1,2})\/(\d{1,2})(\s)/, (_, month, day, gap) => `${month.padStart(2, '0')}/${day.padStart(2, '0')}${gap}`)
+  if (!/^(?:0[1-9]|1[0-2])\/(?:0[1-9]|[12]\d|3[01]) (?:[01]\d|2[0-3]):[0-5]\d$/.test(sourceUpdatedAt)) {
+    throw new Error(`榜单更新日期异常：${meta[3]}`)
+  }
   // 按表头含义定位列，不绑定随页面样式变化的 CSS 类名。
   const tables = [...visible.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)].map(m => m[1])
   const candidates = tables.filter(t => /AIHOT\s*评分/.test(text(pick(/<thead[^>]*>([\s\S]*?)<\/thead>/, t, '表头'))))
