@@ -1,85 +1,135 @@
 ---
 title: AI 日报
-description: 2026-12-07 AI 行业精选 · 由 AIHOT 同步
-date: 2026-12-07
+description: 2026-12-08 AI 行业精选 · 由 AIHOT 同步
+date: 2026-12-08
 ---
 
-# 🔥 AI 日报 · 2026-12-07
+# 🔥 AI 日报 · 2026-12-08
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金
+## 英国 AISI 总结 AI 系统影响人类能力的研究发现
 
-Clay 数学研究所称 Anthropic 数学家 Levent Alpöge 经形式化验证的黎曼猜想证明是具有巨大历史意义的时刻，但仅靠形式化验证不足以获得 100 万美元千禧年大奖，还须数学家真正理解证明并获得广泛接受。
+英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。
+
+## 🤖 模型发布/更新
+
+### 1. 蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型
+
+蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。
+
+[阅读原文 →](https://x.com/AntLingAGI/status/2129983905034100982) · 来源：X：蚂蚁百灵 (@AntLingAGI)
+
+---
+
+## 🚀 产品发布/更新
+
+### 1. GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一
+
+GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。
+
+[阅读原文 →](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) · 来源：GitHub Blog
+
+### 2. Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统
+
+Goodfire Research 发布一套针对 Kimi K3.1 Pro 的安全监控器，基于读取模型内部激活的 activation probes，覆盖 misuse、越权操作、reward hacking、prompt injection 等四类行为，性能对标闭源前沿模型的安全防护。
+
+[阅读原文 →](https://www.goodfire.com/research/kimi-k3-1-monitors) · 来源：Goodfire Research
+
+---
 
 ## 🌐 行业动态
 
-### 1. Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金
+### 1. AI与密码学危机始末梳理：OpenAI与Anthropic发布联合声明，比特币跌破42000美元
 
-Clay 数学研究所称 Anthropic 数学家 Levent Alpöge 经形式化验证的黎曼猜想证明是具有巨大历史意义的时刻，但仅靠形式化验证不足以获得 100 万美元千禧年大奖，还须数学家真正理解证明并获得广泛接受。
+作者梳理了近期AI与密码学危机的完整时间线。
 
-[阅读原文 →](https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/) · 来源：The Decoder：AI News
+[阅读原文 →](https://mp.weixin.qq.com/s/u0Ov3dewRsz2dicW7Ts7Dw) · 来源：公众号：数字生命卡兹克
 
-### 2. 消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究
+### 2. Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶
 
-据路透社 12 月 6 日报道，美国国家安全局（NSA）拟对 AI 企业密码学研究推出大范围限制，包括要求从业者持安全许可、限制商用 AI 搜寻加密漏洞、重大发现先交 NSA 审阅。
+TechCrunch 报道，Nvidia CEO 黄仁勋在国会质询时承认与中国政府存在一份非公开协议，该协议因可能涉及出口管制违规而受到新审视。2019 年 Nvidia 以 69 亿美元收购 Mellanox 时，中国反垄断监管方要求其承诺不将关键技术转移到美国。
 
-[阅读原文 →](https://www.ithome.com/1/037/798.htm) · 来源：IT之家·人工智能
+[阅读原文 →](https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/) · 来源：TechCrunch：AI
 
-### 3. Hugging Face CEO Clément Delangue 分享 CBS Face the Nation 采访视频
+### 3. OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录
 
-Hugging Face CEO Clément Delangue 转发自己在 CBS Face the Nation 节目接受 Margaret Brennan 采访的视频。他表示采访时间太短，没能谈到开源 AI 等其他重要话题。引用内容提到 Hugging Face 是一家人工智能公司，正处于被 Nvidia 收购的过程中。
+OpenAI 于周一向联邦法院申请驳回 Tumbler Ridge 校园枪击案引发的诉讼，辩称其没有法律义务向执法部门报告枪手 Van Rootselaar 与 ChatGPT 的互动或其犯罪行为。
 
-[阅读原文 →](https://x.com/ClementDelangue/status/2129624519023469036) · 来源：X：Clément Delangue (@ClementDelangue)
+[阅读原文 →](https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/) · 来源：TechCrunch：AI
 
-### 4. François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全
+### 4. Suno 发布 AI 音乐与人类创作变现原则，将推出 Liner Notes 和 human-authored 徽章
 
-François Chollet 转引 Anthropic 与 OpenAI 关于密码学近期进展的联合声明，称 ECC 已被破解或削弱。他表示 256 bit 及以下强度应视为不安全，用相当有限的算力即可破解，攻击不仅理论可行而且具备现实操作性。
+Suno 公布一套以人类创作为中心的 AI 音乐变现原则，表示认同 YouTube 等流媒体平台将纯 AI 生成曲目排除出变现的计划。具体措施包括推出可选的 Liner Notes 私密只读链接展示歌曲的人类创作投入，对达到最低可验证人类创作量的歌曲提供 human-authored 徽章选项，并继续与 DSP 等平台扩大合作。
 
-[阅读原文 →](https://x.com/fchollet/status/2129285542634570186) · 来源：X：Francois Chollet (@fchollet)
+[阅读原文 →](https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem) · 来源：Suno：Blog
 
-### 5. YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成
+---
 
-Mustafa Suleyman 转引 YouTube CEO Neal Mohan 的公告，YouTube 将停止为 100% AI 生成的曲目支付音乐订阅分成，让收益流向真人创作者。同时推出帮助艺人查找并要求下架模仿其嗓音的 AI 歌曲、在推荐中优先真人音乐并减少低质 AI 曲目。
+## 📚 论文研究
 
-[阅读原文 →](https://x.com/mustafasuleyman/status/2129628585657094295) · 来源：X：Mustafa Suleyman (@mustafasuleyman)
+### 1. 英国 AISI 总结 AI 系统影响人类能力的研究发现
+
+英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。
+
+[阅读原文 →](https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people) · 来源：英国 AI Security Institute：Blog
+
+### 2. Anthropic 随机对照试验：Claude Code 能否加速社会科学研究
+
+Anthropic 发布随机对照试验结果，向 400 名未用过编码智能体的定量社会科学家随机提供两个月 Claude Code，随访六个月。
+
+[阅读原文 →](https://www.anthropic.com/research/social-science-rct) · 来源：Anthropic：Research
 
 ---
 
 ## 💡 技巧与观点
 
-### 1. Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成
+### 1. OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量
 
-Ado Kukic 演示 Claude Code 的 /goal 底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续都附带引导下一轮的理由。
+OpenRouter 基于 Claude Code 真实会话和一项账本编码任务对比 DeepSeek 与 Claude。10 到 49 轮会话的中位成本为 DeepSeek V4.1 Flash 1017 $0.027、Claude Haiku 5.5 $0.043、Sonnet 5.5 $0.53、Opus 5.5 $1.33；五个模型均通过全部 10 个隐藏测试。
 
-[阅读原文 →](https://x.com/adocomplete/status/2129653467438624817) · 来源：X：Ado Kukic (@adocomplete)
+[阅读原文 →](https://openrouter.ai/blog/insights/deepseek-vs-claude/) · 来源：OpenRouter：Announcements
 
-### 2. Anthropic 演示 Advent of Claude 第5天：让 Artifacts 直接调用 Claude
+### 2. Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法
 
-Anthropic 开发者关系员工 Ado Kukic 在 Advent of Claude 2026 第5天的视频中演示，一个 Artifact 可以直接调用 Claude 本身。用户只要要求一个游戏、导师或教练，生成的页面就能回应用户输入并动态调整，全程无需接触 API key，也不需要任何托管。
+Anthropic 的前向部署工程师团队分享企业级智能体从想法到生产的完整方法论，分为五个阶段共 13 步，覆盖用例优先级、发现与设计、构建与评估、上线和持续维护。
 
-[阅读原文 →](https://x.com/adocomplete/status/2129365260142551501) · 来源：X：Ado Kukic (@adocomplete)
+[阅读原文 →](https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents) · 来源：Claude：Blog
+
+### 3. Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单
+
+Lauren Tan 表示 software factory 一词语义已被稀释成空洞行话，呼吁工程师更具体地讨论能真正改善 Agent 效果的技术。
+
+[阅读原文 →](https://x.com/poteto/status/2130046873268334977) · 来源：X：Lauren Tan (@poteto)
 
 ---
 
 ## 📌 快讯
 
-### 1. Anthropic 员工讲解 Claude 聊天内交互式可视化的用法
+### 1. Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率
 
-[阅读原文 →](https://x.com/adocomplete/status/2129687810810724826) · 来源：X：Ado Kukic (@adocomplete)
+[阅读原文 →](https://allenai.org/blog/weather-downscaling) · 来源：Ai2 / Allen Institute for AI
+
+### 2. Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议
+
+[阅读原文 →](https://x.com/adocomplete/status/2129993310014222790) · 来源：X：Ado Kukic (@adocomplete)
+
+### 3. Muse 智能体上线欧盟 27 国
+
+[阅读原文 →](https://x.com/Muse/status/2129940740986098044) · 来源：X：Muse (@Muse)
 
 ---
 
 ## 📅 往期日报
 
+- [2026-12-07](./2026-12-07) — Clay 数学研究所认可 Anthropic 数学家黎曼猜想证明的历史意义，但暂不发放百万美元奖金
 - [2026-12-06](./2026-12-06) — Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点
 - [2026-12-05](./2026-12-05) — 千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文
 - [2026-12-04](./2026-12-04) — MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文
 - [2026-12-03](./2026-12-03) — Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端
 - [2026-12-02](./2026-12-02) — SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持
-- [2026-12-01](./2026-12-01) — Dario Amodei 提出五项前沿 AI 立法原则并披露 Anthropic 自愿安全行动
 
 [查看全部往期日报 →](./archive)
 
