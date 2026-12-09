@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 45,
-  "sourceUpdatedAt": "12/09 09:05",
-  "syncedAt": "2026-12-09T06:04:27.016Z",
+  "sourceUpdatedAt": "12/09 20:07",
+  "syncedAt": "2026-12-09T15:18:12.762Z",
   "models": [
     {
       "rank": 1,
@@ -18,7 +18,7 @@
       "cachePrice": "¥1.33",
       "inputPrice": "¥53.39",
       "outputPrice": "¥266.94",
-      "score": 79.7
+      "score": 79.8
     },
     {
       "rank": 2,
@@ -161,7 +161,7 @@
       "cachePrice": "¥1.33",
       "inputPrice": "¥26.69",
       "outputPrice": "¥133.47",
-      "score": 72
+      "score": 72.1
     },
     {
       "rank": 13,
@@ -286,12 +286,12 @@
       "name": "GLM-5.4",
       "provider": "Z.ai",
       "releaseDate": "2026-11-23",
-      "evidenceCount": 17,
-      "evidenceStatus": "覆盖48%",
+      "evidenceCount": 24,
+      "evidenceStatus": "覆盖65%",
       "cachePrice": "¥2",
       "inputPrice": "¥8",
       "outputPrice": "¥28",
-      "score": 66.9
+      "score": 66.6
     },
     {
       "rank": 23,
@@ -512,7 +512,7 @@
       "cachePrice": "¥0.3",
       "inputPrice": "¥6",
       "outputPrice": "¥18",
-      "score": 62
+      "score": 62.1
     },
     {
       "rank": 40,
@@ -529,19 +529,6 @@
     },
     {
       "rank": 41,
-      "slug": "grok-4-6",
-      "name": "Grok 4.6",
-      "provider": "xAI",
-      "releaseDate": "2026-08-12",
-      "evidenceCount": 32,
-      "evidenceStatus": "覆盖74%",
-      "cachePrice": "¥3.34",
-      "inputPrice": "¥13.35",
-      "outputPrice": "¥40.04",
-      "score": 61.9
-    },
-    {
-      "rank": 42,
       "slug": "deepseek-v-4-1-flash",
       "name": "DeepSeek V4.1 Flash",
       "provider": "DeepSeek",
@@ -551,6 +538,19 @@
       "cachePrice": "¥0.02",
       "inputPrice": "¥1",
       "outputPrice": "¥4",
+      "score": 61.9
+    },
+    {
+      "rank": 42,
+      "slug": "grok-4-6",
+      "name": "Grok 4.6",
+      "provider": "xAI",
+      "releaseDate": "2026-08-12",
+      "evidenceCount": 32,
+      "evidenceStatus": "覆盖74%",
+      "cachePrice": "¥3.34",
+      "inputPrice": "¥13.35",
+      "outputPrice": "¥40.04",
       "score": 61.9
     },
     {
@@ -633,19 +633,6 @@
     },
     {
       "rank": 49,
-      "slug": "gpt-6-luna",
-      "name": "GPT-6 Luna",
-      "provider": "OpenAI",
-      "releaseDate": "2026-09-22",
-      "evidenceCount": 42,
-      "evidenceStatus": "覆盖97%",
-      "cachePrice": "¥0.0667",
-      "inputPrice": "¥0.67",
-      "outputPrice": "¥3.34",
-      "score": 59
-    },
-    {
-      "rank": 50,
       "slug": "hy-4-flash",
       "name": "hy4-flash",
       "provider": "Tencent",
@@ -655,6 +642,19 @@
       "cachePrice": "¥0.02",
       "inputPrice": "¥0.5",
       "outputPrice": "¥2",
+      "score": 59
+    },
+    {
+      "rank": 50,
+      "slug": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "releaseDate": "2026-09-22",
+      "evidenceCount": 42,
+      "evidenceStatus": "覆盖97%",
+      "cachePrice": "¥0.0667",
+      "inputPrice": "¥0.67",
+      "outputPrice": "¥3.34",
       "score": 59
     }
   ]
