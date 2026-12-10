@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 44,
-  "sourceUpdatedAt": "12/10 08:05",
-  "syncedAt": "2026-12-10T01:31:02.861Z",
+  "sourceUpdatedAt": "12/10 14:05",
+  "syncedAt": "2026-12-10T07:52:34.358Z",
   "models": [
     {
       "rank": 1,
@@ -57,7 +57,7 @@
       "cachePrice": "¥1.33",
       "inputPrice": "¥26.7",
       "outputPrice": "¥133.49",
-      "score": 75.5
+      "score": 75.6
     },
     {
       "rank": 5,
@@ -187,7 +187,7 @@
       "cachePrice": "¥0.33",
       "inputPrice": "¥6.67",
       "outputPrice": "¥33.37",
-      "score": 69.2
+      "score": 69.1
     },
     {
       "rank": 15,
@@ -239,7 +239,7 @@
       "cachePrice": "¥1.33",
       "inputPrice": "¥26.7",
       "outputPrice": "¥133.49",
-      "score": 68.4
+      "score": 68.3
     },
     {
       "rank": 19,
@@ -265,7 +265,7 @@
       "cachePrice": "¥1.3",
       "inputPrice": "¥13",
       "outputPrice": "¥68",
-      "score": 68
+      "score": 67.9
     },
     {
       "rank": 21,
@@ -278,7 +278,7 @@
       "cachePrice": "¥3.34",
       "inputPrice": "¥33.37",
       "outputPrice": "¥200.23",
-      "score": 67.6
+      "score": 67.7
     },
     {
       "rank": 22,
@@ -304,7 +304,7 @@
       "cachePrice": "¥1.33",
       "inputPrice": "¥13.35",
       "outputPrice": "¥66.74",
-      "score": 67.1
+      "score": 67
     },
     {
       "rank": 24,
@@ -317,7 +317,7 @@
       "cachePrice": "¥0.3",
       "inputPrice": "¥6",
       "outputPrice": "¥18",
-      "score": 66.6
+      "score": 66.5
     },
     {
       "rank": 25,
@@ -369,7 +369,7 @@
       "cachePrice": "¥0.2",
       "inputPrice": "¥6.67",
       "outputPrice": "¥20.02",
-      "score": 64.7
+      "score": 64.6
     },
     {
       "rank": 29,
@@ -503,19 +503,6 @@
     },
     {
       "rank": 39,
-      "slug": "deepseek-v-4-1-flash",
-      "name": "DeepSeek V4.1 Flash",
-      "provider": "DeepSeek",
-      "releaseDate": "2026-09-10",
-      "evidenceCount": 34,
-      "evidenceStatus": "覆盖93%",
-      "cachePrice": "¥0.02",
-      "inputPrice": "¥1",
-      "outputPrice": "¥4",
-      "score": 62.8
-    },
-    {
-      "rank": 40,
       "slug": "inkling-2-small",
       "name": "Inkling 2 Small",
       "provider": "Thinking Machines Lab",
@@ -525,6 +512,19 @@
       "cachePrice": "¥0.2",
       "inputPrice": "¥2",
       "outputPrice": "¥6.67",
+      "score": 62.7
+    },
+    {
+      "rank": 40,
+      "slug": "deepseek-v-4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "DeepSeek",
+      "releaseDate": "2026-09-10",
+      "evidenceCount": 33,
+      "evidenceStatus": "覆盖90%",
+      "cachePrice": "¥0.02",
+      "inputPrice": "¥1",
+      "outputPrice": "¥4",
       "score": 62.7
     },
     {
@@ -551,7 +551,7 @@
       "cachePrice": "¥3.34",
       "inputPrice": "¥13.35",
       "outputPrice": "¥40.05",
-      "score": 62.2
+      "score": 62.3
     },
     {
       "rank": 43,
@@ -577,7 +577,7 @@
       "cachePrice": "¥0.7",
       "inputPrice": "¥7",
       "outputPrice": "¥20",
-      "score": 61
+      "score": 60.9
     },
     {
       "rank": 45,
@@ -616,7 +616,7 @@
       "cachePrice": "¥0.1",
       "inputPrice": "¥1",
       "outputPrice": "¥4",
-      "score": 60.4
+      "score": 60.3
     },
     {
       "rank": 48,
