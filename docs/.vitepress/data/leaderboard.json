@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 44,
-  "sourceUpdatedAt": "12/11 08:24",
-  "syncedAt": "2026-12-11T04:24:56.711Z",
+  "sourceUpdatedAt": "12/11 14:05",
+  "syncedAt": "2026-12-11T09:24:33.509Z",
   "models": [
     {
       "rank": 1,
@@ -18,7 +18,7 @@
       "cachePrice": "¥1.33",
       "inputPrice": "¥53.38",
       "outputPrice": "¥266.89",
-      "score": 79.6
+      "score": 79.5
     },
     {
       "rank": 2,
@@ -100,19 +100,6 @@
     },
     {
       "rank": 8,
-      "slug": "claude-sonnet-5-5",
-      "name": "Claude Sonnet 5.5",
-      "provider": "Anthropic",
-      "releaseDate": "2026-09-28",
-      "evidenceCount": 44,
-      "evidenceStatus": "覆盖100%",
-      "cachePrice": "¥0.67",
-      "inputPrice": "¥13.34",
-      "outputPrice": "¥66.72",
-      "score": 73.3
-    },
-    {
-      "rank": 9,
       "slug": "claude-fable-5-1",
       "name": "Claude Fable 5.1",
       "provider": "Anthropic",
@@ -122,6 +109,19 @@
       "cachePrice": "¥1.67",
       "inputPrice": "¥66.72",
       "outputPrice": "¥333.61",
+      "score": 73.3
+    },
+    {
+      "rank": 9,
+      "slug": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "releaseDate": "2026-09-28",
+      "evidenceCount": 44,
+      "evidenceStatus": "覆盖100%",
+      "cachePrice": "¥0.67",
+      "inputPrice": "¥13.34",
+      "outputPrice": "¥66.72",
       "score": 73.3
     },
     {
@@ -178,6 +178,19 @@
     },
     {
       "rank": 14,
+      "slug": "minimax-m-4",
+      "name": "MiniMax-M4",
+      "provider": "MiniMax",
+      "releaseDate": "2026-12-03",
+      "evidenceCount": 22,
+      "evidenceStatus": "覆盖69%",
+      "cachePrice": "¥0.3",
+      "inputPrice": "¥5",
+      "outputPrice": "¥20",
+      "score": 69.3
+    },
+    {
+      "rank": 15,
       "slug": "gpt-6-1-terra",
       "name": "GPT-6.1 Terra",
       "provider": "OpenAI",
@@ -190,7 +203,7 @@
       "score": 69.3
     },
     {
-      "rank": 15,
+      "rank": 16,
       "slug": "qwen-4-max",
       "name": "Qwen4 Max",
       "provider": "Alibaba",
@@ -200,20 +213,7 @@
       "cachePrice": "¥0.5",
       "inputPrice": "¥10",
       "outputPrice": "¥30",
-      "score": 69.2
-    },
-    {
-      "rank": 16,
-      "slug": "minimax-m-4",
-      "name": "MiniMax-M4",
-      "provider": "MiniMax",
-      "releaseDate": "2026-12-03",
-      "evidenceCount": 21,
-      "evidenceStatus": "覆盖66%",
-      "cachePrice": "¥0.3",
-      "inputPrice": "¥5",
-      "outputPrice": "¥20",
-      "score": 68.9
+      "score": 69.1
     },
     {
       "rank": 17,
@@ -252,7 +252,7 @@
       "cachePrice": "¥1.33",
       "inputPrice": "¥26.69",
       "outputPrice": "¥133.44",
-      "score": 68.5
+      "score": 68.4
     },
     {
       "rank": 20,
@@ -278,7 +278,7 @@
       "cachePrice": "¥3.34",
       "inputPrice": "¥33.36",
       "outputPrice": "¥200.17",
-      "score": 67.5
+      "score": 67.6
     },
     {
       "rank": 22,
