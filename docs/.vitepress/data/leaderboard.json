@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 44,
-  "sourceUpdatedAt": "12/12 14:05",
-  "syncedAt": "2026-12-12T09:53:07.295Z",
+  "sourceUpdatedAt": "12/12 20:05",
+  "syncedAt": "2026-12-12T17:12:09.868Z",
   "models": [
     {
       "rank": 1,
@@ -13,12 +13,12 @@
       "name": "GPT-6.3 Astra",
       "provider": "OpenAI",
       "releaseDate": "2026-12-11",
-      "evidenceCount": 22,
-      "evidenceStatus": "覆盖59%",
+      "evidenceCount": 23,
+      "evidenceStatus": "覆盖62%",
       "cachePrice": "¥2.67",
       "inputPrice": "¥53.44",
       "outputPrice": "¥267.22",
-      "score": 80.7
+      "score": 80.1
     },
     {
       "rank": 2,
@@ -369,7 +369,7 @@
       "cachePrice": "¥0.2",
       "inputPrice": "¥6.68",
       "outputPrice": "¥20.04",
-      "score": 64.9
+      "score": 64.8
     },
     {
       "rank": 29,
@@ -629,7 +629,7 @@
       "cachePrice": "¥0.1",
       "inputPrice": "¥1",
       "outputPrice": "¥4",
-      "score": 60.5
+      "score": 60.4
     },
     {
       "rank": 49,
