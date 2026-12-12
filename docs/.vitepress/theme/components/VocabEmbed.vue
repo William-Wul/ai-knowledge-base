@@ -51,7 +51,7 @@ function onFrameLoad() {
 // 深链：/vocab-book#Agent → 把 #Agent 交给 iframe，由词汇本自己定位词条
 function passHash() {
   const hash = window.location.hash
-  if (!hash) return
+  if (!hash || hash === '#VPContent') return
   const win = frame.value?.contentWindow
   // replace：只改 iframe 的锚点，不新增历史记录（不影响浏览器"返回"）
   try { if (win) win.location.replace(BASE + hash) } catch (e) { src.value = BASE + hash }
@@ -89,7 +89,7 @@ onMounted(() => {
   window.addEventListener('kb-authenticated', checkAccess)
   window.addEventListener('message', onMessage)
   window.addEventListener('hashchange', passHash)
-  if (window.location.hash) src.value = BASE + window.location.hash
+  if (window.location.hash && window.location.hash !== '#VPContent') src.value = BASE + window.location.hash
 })
 onBeforeUnmount(() => {
   window.removeEventListener('kb-authenticated', checkAccess)

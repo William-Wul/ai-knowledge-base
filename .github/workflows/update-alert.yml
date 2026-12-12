@@ -1,0 +1,34 @@
+name: 网站更新失败提醒
+
+on:
+  workflow_run:
+    workflows: ["每日动态与榜单同步巡检", "部署到 GitHub Pages"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+# 同步与部署分别计数，避免前一个任务成功时关闭后一个任务的故障提醒。
+concurrency:
+  group: update-alert-${{ github.event.workflow_run.workflow_id }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { updateAlert } = await import(process.env.GITHUB_WORKSPACE + '/scripts/update-alert.mjs')
+            core.info(await updateAlert(github, context))

@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { caseSourceName } from '../../caseSources.js'
 import { useOverseasVideoGuard } from './useOverseasVideoGuard.js'
 const props = defineProps({ item: { type: Object, required: true } })
 const item = computed(() => props.item)
@@ -21,6 +22,6 @@ watch(() => item.value.slug, resetMedia)
         </div>
       </div>
     </div>
-    <figcaption>{{ item.mediaNote || (item.mediaType === 'video' ? '来源效果演示，点击播放' : '来源效果展示，点击图片可放大') }} · {{ item.creator }}<template v-if="overseas && !failed"><br><span class="case-media-overseas">海外视频源，国内网络可能无法播放；打不开时可直接看下方的方法和提示词。</span></template></figcaption>
+    <figcaption>{{ item.mediaNote || (item.mediaType === 'video' ? '来源效果演示，点击播放' : '来源效果展示，点击图片可放大') }} · {{ item.creator }} · {{ caseSourceName(item) }} 收录 <a :href="item.sourceUrl" target="_blank" rel="noopener noreferrer">出处 ↗</a><template v-if="overseas && !failed"><br><span class="case-media-overseas">海外视频源，国内网络可能无法播放；打不开时可直接看下方的方法和提示词。</span></template></figcaption>
   </figure>
 </template>

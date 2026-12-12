@@ -5,7 +5,9 @@
 //   npm run sync:hot              全量同步（覆盖现有）
 //   node scripts/sync-aihot.mjs   同上
 
-import { writeFileSync, existsSync, mkdirSync, realpathSync } from 'fs'
+import { writeFileSync, existsSync, mkdirSync, realpathSync, readdirSync } from 'fs'
+import { fetchWithRetry } from './fetch-with-retry.mjs'
+import { validDate, isDailyStale } from '../docs/.vitepress/theme/dataFreshness.js'
 import { join, dirname, resolve } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -27,11 +29,20 @@ const SECTION_EMOJI = {
   '技巧与观点': '💡',
 }
 
-async function fetchJSON(url) {
-  // 30 秒超时：对方接口挂起时及时放弃，避免 CI 干等到任务超时
-  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) })
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
-  return res.json()
+function fetchJSON(url) {
+  return fetchWithRetry(url, 'json', { 'User-Agent': UA, 'Cache-Control': 'no-cache' })
+}
+
+export function selectDailies(list, previous, now = Date.now()) {
+  const all = list?.schemaVersion === 1 && Array.isArray(list.items) ? list.items : []
+  const dates = all.map(d => d?.date)
+  if (!dates.length || !dates.every(validDate) || new Set(dates).size !== dates.length) throw new Error('日报列表为空、日期异常或重复')
+  const keep = [...all].sort((a, b) => b.date.localeCompare(a.date)).slice(0, KEEP_DAYS)
+  const latest = keep[0].date
+  if (Date.parse(latest + 'T00:00:00+08:00') > now) throw new Error('上游日报日期位于未来')
+  if (latest < previous) throw new Error(`上游日报 ${latest} 早于已保存的 ${previous}，拒绝回退`)
+  if (isDailyStale(latest, now)) throw new Error(`上游日报已超过两天未更新，最新一期为 ${latest}`)
+  return keep
 }
 
 // 外部数据写进 Markdown 前转义 HTML 敏感字符，
@@ -187,18 +198,8 @@ async function main() {
 
   console.log('→ 拉取 AIHOT 归档列表 /dailies')
   const list = await fetchJSON(`${API_BASE}/dailies`)
-  const all = list.schemaVersion === 1 && Array.isArray(list.items) ? list.items : []
-  if (!all.length) {
-    console.error('❌ 归档列表为空，停止')
-    process.exit(1)
-  }
-  console.log(`  归档共 ${all.length} 期，本地保留最近 ${KEEP_DAYS} 期`)
-
-  // 日期会用作本地文件名，只接受 YYYY-MM-DD 格式，防止异常数据写到目录之外
-  const valid = all.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date || ''))
-  if (valid.length !== all.length || new Set(valid.map(d => d.date)).size !== valid.length) throw new Error('日报列表日期异常或重复')
-  const sortedDesc = [...valid].sort((a, b) => b.date.localeCompare(a.date))
-  const keep = sortedDesc.slice(0, KEEP_DAYS)
+  const previous = readdirSync(HOT_DIR).filter(name => /^20\d\d-\d\d-\d\d\.md$/.test(name)).sort().at(-1)?.slice(0, 10)
+  const keep = selectDailies(list, previous)
 
   console.log(`→ 拉取保留期详情（${keep.length} 期）`)
   const details = []
@@ -214,24 +215,19 @@ async function main() {
     }
   }
 
-  if (!details.length) {
-    console.error('❌ 没有任何一期拉取成功')
-    process.exit(1)
-  }
-
+  const [latest, ...others] = details
+  const index = indexToMarkdown(latest.detail, others.map(o => o.meta))
   console.log('→ 写入单日详情页')
   for (const { meta, detail } of details) {
     writeFileSync(join(HOT_DIR, `${meta.date}.md`), dailyToMarkdown(detail), 'utf-8')
   }
 
   console.log('→ 写入入口页 hot/index.md（=今日完整内容 + 往期列表）')
-  const [latest, ...others] = details
-  const otherMetas = others.map(o => o.meta)
-  writeFileSync(join(HOT_DIR, 'index.md'), indexToMarkdown(latest.detail, otherMetas), 'utf-8')
+  writeFileSync(join(HOT_DIR, 'index.md'), index, 'utf-8')
 
   console.log(`→ 保留历史日报文件（入口页只展示最近 ${KEEP_DAYS} 期）`)
 
-  console.log(`\n✅ 完成 · 入口页 = ${latest.meta.date} · 往期 ${otherMetas.length} 期`)
+  console.log(`\n✅ 完成 · 入口页 = ${latest.meta.date} · 往期 ${others.length} 期`)
 }
 
 if (process.argv[1] && __filename === realpathSync(resolve(process.argv[1]))) main().catch(err => {

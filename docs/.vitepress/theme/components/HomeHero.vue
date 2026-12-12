@@ -155,7 +155,7 @@
                   <span class="lb-all">查看完整榜单 →</span>
                 </span>
                 <span class="lb-date">原榜更新：{{ lb.sourceUpdatedAt || '日期暂缺' }} · 本站同步：<time :datetime="lb.syncedAt">{{ syncedText }}</time></span>
-                <span v-if="rankingStale" class="data-stale" role="status">榜单超过两天未同步，当前显示历史数据。</span>
+                <span v-if="rankingNotice" class="data-stale" role="status">{{ rankingNotice }}</span>
                 <span class="lb-grid">
                   <span v-for="m in lbTop" :key="m.slug" class="lb-cell">
                     <b class="lb-no" :class="`top-${m.rank}`">No.{{ m.rank }}</b>
@@ -189,7 +189,7 @@ import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { data as daily } from '../../data/hotLatest.data.js'
 import { data as frontier } from '../../data/frontierLatest.data.js'
 import lb from '../../data/leaderboard.json'
-import { formatSyncTime, isDailyStale, isTimestampStale } from '../dataFreshness.js'
+import { formatSyncTime, isDailyStale, rankingWarning } from '../dataFreshness.js'
 
 // 头条固定给最新 AI 前沿专题，日报条目相应减为 5 条，面板总条数保持 6 条不变
 const dailyItems = computed(() => (daily.items || []).slice(0, 5))
@@ -198,7 +198,7 @@ const lbTop = (lb.models || []).slice(0, 10)
 const syncedText = formatSyncTime(lb.syncedAt)
 const clockTime = ref(0)
 const dailyStale = computed(() => clockTime.value > 0 && isDailyStale(daily.date, clockTime.value))
-const rankingStale = computed(() => clockTime.value > 0 && isTimestampStale(lb.syncedAt, clockTime.value))
+const rankingNotice = computed(() => clockTime.value ? rankingWarning(lb, clockTime.value) : '')
 let freshnessTimer
 onMounted(() => {
   const update = () => { clockTime.value = Date.now() }

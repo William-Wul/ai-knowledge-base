@@ -1,4 +1,5 @@
 ---
+lastUpdated: false
 title: 往期 AI 日报
 description: 全部往期 AI 日报，按月份排列
 search: false

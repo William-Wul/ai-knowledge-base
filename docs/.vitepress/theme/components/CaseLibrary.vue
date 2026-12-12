@@ -16,15 +16,22 @@ const previewSlug = ref('')
 const filters = computed(() => ({ purpose: purpose.value, topic: topic.value }))
 const hasFilters = computed(() => !!(query.value || purpose.value || topic.value))
 const results = computed(() => filterCases(cases, props.category, query.value, filters.value))
-const sourceNames = computed(() => [...new Set(filterCases(cases, props.category).map(caseSourceName))].join('、'))
+const inCategory = computed(() => filterCases(cases, props.category))
+const sourceNames = computed(() => [...new Set(inCategory.value.map(caseSourceName))].join('、'))
+// 只有当前范围内搜不到时，才计算放宽筛选后的数量。
+const otherMatches = computed(() => {
+  if (results.value.length || !query.value.trim() || (props.category === 'all' && !purpose.value && !topic.value)) return 0
+  return filterCases(cases, 'all', query.value).length
+})
 const visible = computed(() => results.value.slice(0, limit.value))
 const listPath = computed(() => buildListPath(props.category, query.value, filters.value))
 const filterGroups = computed(() => CASE_TAG_GROUPS.map(group => {
-  const inCategory = filterCases(cases, props.category)
-  const matches = filterCases(cases, props.category, query.value, { ...filters.value, [group.id]: '' })
+  const matches = filters.value[group.id]
+    ? filterCases(cases, props.category, query.value, { ...filters.value, [group.id]: '' })
+    : results.value
   return {
     ...group,
-    tags: group.tags.filter(tag => filters.value[group.id] === tag.id || inCategory.some(item => item.tags[group.id].includes(tag.id)))
+    tags: group.tags.filter(tag => filters.value[group.id] === tag.id || inCategory.value.some(item => item.tags[group.id].includes(tag.id)))
       .map(tag => ({ ...tag, count: matches.filter(item => item.tags[group.id].includes(tag.id)).length })),
   }
 }))
@@ -63,8 +70,14 @@ function setTag(group, id) {
   selected.value = id
   search()
 }
-async function clearFilters() {
-  query.value = ''; purpose.value = ''; topic.value = ''; search()
+function clearQuery() {
+  query.value = ''
+  search()
+  document.querySelector('.case-search input')?.focus()
+}
+async function clearFilters(keepQuery = false) {
+  if (!keepQuery) query.value = ''
+  purpose.value = ''; topic.value = ''; search()
   await nextTick()
   document.querySelector('.case-search input')?.focus()
 }
@@ -142,12 +155,14 @@ onBeforeUnmount(() => { ++restoreRun; window.removeEventListener('popstate', res
       <a v-for="c in [...CASE_CATEGORIES, ...CASE_COLLECTIONS]" :key="c.id" :href="buildListPath(c.id, query, filters)" :aria-current="category === c.id ? 'page' : undefined">{{ c.name }}</a>
     </nav>
     <div class="case-toolbar">
-      <label class="case-search">
+      <div class="case-search" role="search" aria-label="案例库">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input v-model="query" type="search" placeholder="搜索用途、案例或工具" aria-label="搜索案例" @input="search" />
-      </label>
+        <input v-model="query" type="search" placeholder="搜案例、工具、作者或来源" aria-label="搜索案例" aria-describedby="case-search-help" @input="search" />
+        <button v-if="query" type="button" class="case-clear-query" aria-label="清空搜索词" @click="clearQuery">×</button>
+      </div>
       <span class="case-count" role="status">{{ results.length }} 个案例</span>
     </div>
+    <p id="case-search-help">用空格组合关键词，如「旅行 海报」或「产品广告 Seedance」。</p>
     <div class="case-tag-filters" aria-label="按标签筛选案例">
       <div v-for="group in filterGroups" :key="group.id" class="case-filter-row" role="group" :aria-labelledby="`case-filter-label-${group.id}`">
         <span :id="`case-filter-label-${group.id}`" class="case-filter-label">{{ group.name }}</span>
@@ -160,9 +175,9 @@ onBeforeUnmount(() => { ++restoreRun; window.removeEventListener('popstate', res
           <button v-for="tag in group.tags" :id="`case-filter-${group.id}-${tag.id}`" :key="tag.id" type="button" class="case-tag" :aria-pressed="filters[group.id] === tag.id" :aria-label="`${group.name}：${tag.name}，${tag.count} 个案例`" @click="selectTag(group.id, tag.id)">{{ tag.name }} <span>{{ tag.count }}</span></button>
         </div>
       </div>
-      <div class="case-filter-help"><span class="case-filter-tip-desktop">用途和题材可组合；再次点击标签可取消。</span><span class="case-filter-tip-mobile">每组选一个标签，可组合筛选。</span><button v-if="hasFilters" type="button" @click="clearFilters">清除全部筛选</button></div>
+      <div class="case-filter-help"><span class="case-filter-tip-desktop">用途和题材可组合；再次点击标签可取消。</span><span class="case-filter-tip-mobile">每组选一个标签，可组合筛选。</span><button v-if="hasFilters" type="button" @click="clearFilters()">清除全部筛选</button></div>
     </div>
-    <p v-if="results.length" class="case-browse-hint">点击封面连续看效果，点击标题查看方法。</p>
+    <p v-if="results.length" class="case-browse-hint">点封面预览作品，点标题看方法和提示词。</p>
     <div v-if="results.length" class="case-grid">
       <article v-for="c in visible" :key="c.slug" class="case-card">
         <button :id="`case-preview-${c.slug}`" type="button" class="case-cover" :aria-label="`预览：${c.title}`" @click="open(c)">
@@ -173,6 +188,7 @@ onBeforeUnmount(() => { ++restoreRun; window.removeEventListener('popstate', res
         <div class="case-card-body">
           <span class="case-type">{{ categoryName(c.category) }}{{ c.sourcePromptStatus === 'excerpt' ? ' · 灵感参考／公开节选' : c.contentKind === 'code' ? ' · 组件' : '' }}</span>
           <h2><a :href="buildCaseHref(c.slug, listPath)" @click="remember(c.slug)">{{ c.title }}</a></h2>
+          <div class="case-credit"><span>{{ c.creator }}</span><a :href="c.sourceUrl" target="_blank" rel="noopener noreferrer" :aria-label="`查看${c.title}的原始出处`">{{ caseSourceName(c) }} 收录 · 出处 ↗</a></div>
           <p>{{ c.summary }}</p>
           <div class="case-card-tags" aria-label="案例标签"><button v-for="tag in cardTags(c)" :key="`${tag.group}-${tag.id}`" type="button" :aria-label="`筛选${tag.name}案例`" @click="selectTag(tag.group, tag.id, true)">{{ tag.name }}</button></div>
           <div class="case-card-bottom"><span>{{ c.models[0] || (c.category === 'web' ? 'AI 编程工具' : '通用 AI 工具') }}</span><a :href="buildCaseHref(c.slug, listPath)" @click="remember(c.slug)">查看方法 →</a></div>
@@ -181,8 +197,15 @@ onBeforeUnmount(() => { ++restoreRun; window.removeEventListener('popstate', res
     </div>
     <div v-else class="case-empty">
       <strong>{{ hasFilters ? '没有找到匹配的案例' : '暂未收录这一类案例' }}</strong>
-      <p>{{ hasFilters ? '试试取消一个标签，或更换搜索词。' : '有完整效果与方法的案例整理好后，会出现在这里。' }}</p>
-      <button v-if="hasFilters" type="button" class="case-button" @click="clearFilters">清除筛选，查看全部</button>
+      <template v-if="otherMatches">
+        <p>全部案例里有 {{ otherMatches }} 个匹配结果。</p>
+        <button v-if="category === 'all'" type="button" class="case-button" @click="clearFilters(true)">保留关键词，取消标签</button>
+        <a v-else class="case-button" :href="buildListPath('all', query)">在全部案例中搜索 →</a>
+      </template>
+      <template v-else-if="hasFilters">
+        <p>试试缩短关键词，或去掉一个标签。</p>
+        <button type="button" class="case-button" @click="clearFilters()">清除搜索和筛选</button>
+      </template>
       <a v-else href="/cases/">浏览全部案例 →</a>
     </div>
     <div v-if="results.length" class="case-list-progress"><p role="status">已显示 {{ visible.length }} / {{ results.length }} 个案例</p><button v-if="results.length > limit" type="button" class="case-button case-more" @click="limit += 12">再看 {{ Math.min(12, results.length - limit) }} 个案例</button></div>

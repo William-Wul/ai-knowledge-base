@@ -1,5 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { caseSourceName } from '../../caseSources.js'
 import { useOverseasVideoGuard } from './useOverseasVideoGuard.js'
 const props = defineProps({ item: { type: Object, required: true }, index: { type: Number, required: true }, total: { type: Number, required: true }, detailHref: { type: String, required: true } })
 const emit = defineEmits(['previous', 'next', 'close', 'learn'])
@@ -93,7 +94,7 @@ onBeforeUnmount(() => {
           <h2 id="case-viewer-title">{{ item.title }}</h2>
           <p class="case-viewer-summary">{{ item.summary }}</p>
           <p class="case-viewer-use">{{ item.use }}</p>
-          <p class="case-viewer-credit">来源效果展示 · {{ item.creator }}</p>
+          <p class="case-viewer-credit">{{ item.creator }} · {{ caseSourceName(item) }} 收录 <a :href="item.sourceUrl" target="_blank" rel="noopener noreferrer">出处 ↗</a></p>
           <a class="case-button case-primary case-viewer-learn vp-raw" :href="detailHref" @click="leave">查看方法与提示词 →</a>
           <p v-if="item.mediaType === 'video'" class="case-viewer-note">点击播放；切换案例时会停止当前视频。</p>
         </aside>

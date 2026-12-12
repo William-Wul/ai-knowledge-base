@@ -1,6 +1,7 @@
 import { hasSessionAccess } from '../accessState.js'
 import { ACCESS_CONFIG } from '../../accessConfig.js'
-import { normalizeTagFilters, caseTagLabels } from '../../caseTags.js'
+import { rankCases } from '../../caseSearch.js'
+import { normalizeTagFilters } from '../../caseTags.js'
 import { CASE_CATEGORIES, CASE_COLLECTIONS } from '../../casesData.js'
 
 const LIST_CATEGORIES = new Set(['all', ...CASE_CATEGORIES.map(c => c.id), ...CASE_COLLECTIONS.map(c => c.id)])
@@ -51,14 +52,13 @@ export function getListContext(path) {
 export function filterCases(cases, category = 'all', query = '', filters = {}) {
   const collection = CASE_COLLECTIONS.find(c => c.id === category)
   const members = collection && new Set(collection.slugs)
-  const needles = String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean)
   const tags = normalizeTagFilters(filters)
-  return cases.filter(item => {
+  const candidates = cases.filter(item => {
     if (members ? !members.has(item.slug) : category !== 'all' && item.category !== category) return false
     for (const [group, id] of Object.entries(tags)) if (id && !item.tags?.[group]?.includes(id)) return false
-    const text = `${item.title} ${item.summary} ${item.use} ${(item.models || []).join(' ')} ${item.creator} ${caseTagLabels(item.tags).map(tag => tag.name).join(' ')}`.toLowerCase()
-    return needles.every(needle => text.includes(needle))
+    return true
   })
+  return rankCases(candidates, query)
 }
 
 export function resolveCaseContext(item, cases, fromPath) {

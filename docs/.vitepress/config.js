@@ -1,3 +1,5 @@
+import { VIDEO_SECTIONS } from './videosData.js'
+import { caseSearchSection, searchTitle } from './caseSearch.js'
 import { CASE_CATEGORIES, CASE_COLLECTIONS } from './casesData.js'
 import { defineConfig } from 'vitepress'
 import { existsSync, readdirSync, readFileSync } from 'fs'
@@ -10,6 +12,33 @@ import { ACCESS_CONFIG } from './accessConfig.js'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 const docsRoot = resolve(__dirname, '..')
+
+// 案例是动态路由，没有逐篇 Markdown 文件。构建搜索索引时为每个路由补一条简短记录。
+let searchCases
+function dynamicSections(file) {
+  // 纯组件页没有可供默认搜索抽取的 Markdown 标题。
+  if (file === join(docsRoot, 'exams/index.md')) {
+    return [{ anchor: 'VPContent', titles: ['AI 协作力测评'], text: '自测 测试 考试 认知题 协作风格' }]
+  }
+  if (file === join(docsRoot, 'vocab-book.md')) {
+    return [{ anchor: 'VPContent', titles: ['AI 学习词汇本'], text: '词典 热词 术语 生词 解读' }]
+  }
+  if (file === join(docsRoot, 'videos/index.md')) {
+    return [
+      { anchor: 'VPContent', titles: ['AI 视频课'], text: 'B 站 AI 学习视频精选' },
+      ...VIDEO_SECTIONS.flatMap(section => section.videos.map(video => ({
+        anchor: 'video-' + video.id,
+        titles: ['视频课', searchTitle(video.cardTitle || video.title)],
+        text: [video.title, video.up, section.name].join(' '),
+      }))),
+    ]
+  }
+  if (dirname(file) !== join(docsRoot, 'cases') || basename(file) === 'index.md') return
+  searchCases ??= new Map(JSON.parse(readFileSync(join(__dirname, 'data/cases-generated/index.json'), 'utf8'))
+    .map(item => [item.slug, item]))
+  const item = searchCases.get(basename(file, '.md'))
+  return item ? [caseSearchSection(item)] : undefined
+}
 
 // 判断是否为 iCloud 同步冲突副本（如 "define-done 2.md"），侧边栏/列表一律跳过
 function isConflictCopy(name) {
@@ -350,8 +379,7 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
-        // 案例详情（有自己的筛选浏览器）、往期日报、更新日志和搬家页不进搜索索引：
-        // 先按路径快速短路，避免构建期无意义渲染 870+ 个排除页面的 Markdown
+        // 案例由 dynamicSections 单独收录。往期日报、更新日志和搬家页仍不进入搜索。
         _render(src, env, md) {
           const path = env.relativePath || ''
           if (/^hot\/\d{4}-/.test(path)) return ''
@@ -361,12 +389,15 @@ export default defineConfig({
           const html = md.render(src, env)
           const fm = env.frontmatter || {}
           if (fm.search === false || fm.caseDetail) return ''
+          // 仅为搜索补充常用别名，保留文章原题和地址。
+          if (path === 'stage-2/safety-guidelines.md') return html.replace('</h1>', '</h1>安全指南 使用注意事项 ')
           return html
         },
         miniSearch: {
+          _splitIntoSections: dynamicSections,
           options: {
             // 原默认按空格切词，中文句中关键词无法命中；构建和浏览器共用分词。
-            tokenize: (text) => Array.from(new Intl.Segmenter('zh-CN', { granularity: 'word' }).segment(text))
+            tokenize: (text) => Array.from(new Intl.Segmenter('zh-CN', { granularity: 'word' }).segment(text.normalize('NFKC')))
               .filter(part => part.isWordLike).map(part => part.segment),
           },
           searchOptions: { combineWith: 'AND' },
@@ -376,7 +407,9 @@ export default defineConfig({
             translations: {
               button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
               modal: {
-                noResultsText: '没有找到相关结果',
+                noResultsText: '未找到结果，请试试更短的关键词',
+                displayDetails: '切换内容预览',
+                backButtonTitle: '关闭搜索',
                 resetButtonTitle: '清除搜索',
                 footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
               },

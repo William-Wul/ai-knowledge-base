@@ -5,19 +5,14 @@ import { readFileSync, readdirSync, writeFileSync, realpathSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { validDate, isDailyStale, rankingWarning, rankingSourceTime } from '../docs/.vitepress/theme/dataFreshness.js'
+import { fetchWithRetry } from './fetch-with-retry.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SITE = 'https://ailinkstart.com'
 const SOURCE = 'https://aihot.news/api/v1/dailies'
-const MAX_AGE = 48 * 3600_000
 const CLOCK_SKEW = 5 * 60_000
 const hash = text => createHash('sha256').update(text).digest('hex')
-
-function validDate(value) {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
-    && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
-    && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value
-}
 
 export function validateSnapshot(snapshot, now = Date.now()) {
   if (snapshot?.schemaVersion !== 1 || !validDate(snapshot.daily?.date)
@@ -34,6 +29,7 @@ export function validateSnapshot(snapshot, now = Date.now()) {
   }
   const today = new Date(now + 8 * 3600_000).toISOString().slice(0, 10)
   if (snapshot.daily.date > today) throw new Error('运行快照日报日期位于未来')
+  if (!Number.isFinite(rankingSourceTime(snapshot.leaderboard))) throw new Error('运行快照原榜日期异常或晚于抓取时间')
   return snapshot
 }
 
@@ -70,8 +66,11 @@ export function assessHealth({ local, live, sourceDate, hotHtml, rankingHtml, no
   if (local.daily.date === live.daily.date && local.daily.sha256 !== live.daily.sha256) issues.push('同一期日报已有修订尚未上线')
   if (Date.parse(live.leaderboard.syncedAt) < Date.parse(local.leaderboard.syncedAt)) issues.push('仓库榜单已更新但尚未上线')
   if (local.leaderboard.syncedAt === live.leaderboard.syncedAt && local.leaderboard.sha256 !== live.leaderboard.sha256) issues.push('榜单数据与仓库不一致')
-  if (now - Date.parse(live.leaderboard.syncedAt) > MAX_AGE) issues.push('线上榜单超过 48 小时未同步')
-  if (now - Date.parse(`${sourceDate}T00:00:00+08:00`) > 3 * 86400_000) issues.push('上游日报已超过三天未出刊，需人工核查来源')
+  const warning = rankingWarning(live.leaderboard, now)
+  if (warning) issues.push(warning)
+  if (rankingSourceTime(live.leaderboard) < rankingSourceTime(local.leaderboard)) issues.push('线上原榜版本落后于仓库')
+  if (isDailyStale(sourceDate, now)) issues.push('上游日报已超过两天未出刊，需人工核查来源')
+  if (Date.parse(sourceDate + 'T00:00:00+08:00') > now) issues.push('上游日报日期位于未来')
   const heading = hotHtml?.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]*>/g, ' ')
   if (!heading?.includes(live.daily.date)) issues.push('线上日报正文与部署快照不一致')
   if (!rankingHtml?.includes(`data-synced-at="${live.leaderboard.syncedAt}"`)) issues.push('线上榜单正文与部署快照不一致')
@@ -79,12 +78,7 @@ export function assessHealth({ local, live, sourceDate, hotHtml, rankingHtml, no
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, {
-    headers: { 'Cache-Control': 'no-cache', 'User-Agent': 'AILinkStart-health-check/1.0' },
-    signal: AbortSignal.timeout(30_000),
-  })
-  if (!response.ok) throw new Error(`HTTP ${response.status} ${url}`)
-  return response.text()
+  return fetchWithRetry(url, 'text', { 'Cache-Control': 'no-cache', 'User-Agent': 'AILinkStart-health-check/1.0' })
 }
 
 async function main() {

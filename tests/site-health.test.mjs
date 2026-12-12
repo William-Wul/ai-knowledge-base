@@ -27,6 +27,7 @@ test('最新数据正常；凌晨尚未出刊时不要求必须存在当天日�
 test('发现上游已有新日报、仓库已更新但线上部署没有更新', () => {
   const live = snapshot(); live.daily.date = '2026-10-13'
   live.leaderboard.syncedAt = '2026-10-13T10:29:10.722Z'
+  live.leaderboard.sourceUpdatedAt = '10/13 08:20'
   const issues = check(snapshot(), live)
   assert(issues.some(issue => issue.includes('落后于上游')))
   assert(issues.some(issue => issue.includes('仓库日报') && issue.includes('尚未上线')))
@@ -53,6 +54,11 @@ test('拒绝缺少字段、伪造的未来时间、错误日期和损坏的上�
   assert.throws(() => validateSnapshot(future, now), /未来/)
   const bad = snapshot(); bad.daily.date = '2026-02-30'
   assert.throws(() => validateSnapshot(bad, now), /结构异常/)
+  for (const sourceUpdatedAt of ['02/30 10:20', '10/27 12:30']) {
+    const invalid = snapshot()
+    invalid.leaderboard.sourceUpdatedAt = sourceUpdatedAt
+    assert.throws(() => validateSnapshot(invalid, now), /原榜日期异常/)
+  }
   assert.throws(() => latestSourceDate({ schemaVersion: 1, items: [] }), /无效/)
   assert.throws(() => latestSourceDate({ schemaVersion: 1, items: [{ date: '2026-02-30' }] }), /无效/)
   assert.equal(latestSourceDate({ schemaVersion: 1, items: [{ date: '2026-10-26' }, { date: '2026-10-27' }] }), '2026-10-27')
@@ -74,4 +80,12 @@ test('生成快照校验日报入口，内容变化会改变指纹而不依赖�
     writeFileSync(join(root, 'docs/hot/index.md'), '---\ndate: 2026-10-26\n---\n')
     assert.throws(() => createSnapshot(root, now), /入口与最新详情日期不一致/)
   } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('即使刚刚同步成功，原榜时间过旧也必须告警', () => {
+  const live = snapshot()
+  live.leaderboard.sourceUpdatedAt = '10/16 08:00'
+  assert(check(live, live).some(issue => issue.includes('原榜数据已超过 48 小时')))
+  assert(check(snapshot(), live).some(issue => issue.includes('原榜版本落后')))
+  assert(check(snapshot(), snapshot(), '2026-10-28').some(issue => issue.includes('未来')))
 })

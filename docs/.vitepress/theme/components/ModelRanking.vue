@@ -8,7 +8,7 @@
       <span class="mr-meta-item">本站同步于 {{ syncedText }}</span>
     </div>
 
-    <p v-if="isStale" class="mr-stale" role="status">榜单已超过两天未同步，当前显示历史数据。<a :href="lb.sourceUrl" target="_blank" rel="noopener">查看实时原榜 →</a></p>
+    <p v-if="notice" class="mr-stale" role="status">{{ notice }}<a :href="lb.sourceUrl" target="_blank" rel="noopener">查看实时原榜 →</a></p>
 
     <!-- 表头（桌面端） -->
     <div class="mr-head" aria-hidden="true">
@@ -58,7 +58,7 @@
       <p>成本单位：人民币 / 百万 Token。价格由原榜整理自厂商官网，美元报价按原榜汇率折算；此处展示普通输入与输出价格，缓存、批量及其他优惠另计。</p>
       <p>
         榜单与数据由 <a :href="lb.sourceUrl" target="_blank" rel="noopener">AIHOT</a>
-        维护（作者：数字生命卡兹克），本站按其公开使用规则同步，每日尝试同步一次；点击任一模型可查看它在各家榜单中的官方名次与原始分数。
+        维护（作者：数字生命卡兹克），本站按其公开使用规则同步，每天定时检查更新；点击任一模型可查看它在各家榜单中的官方名次与原始分数。
       </p>
       <div class="mr-links">
         <a class="mr-btn primary" :href="lb.sourceUrl" target="_blank" rel="noopener">查看实时原榜 →</a>
@@ -71,13 +71,13 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import lb from '../../data/leaderboard.json'
-import { formatSyncTime, isTimestampStale } from '../dataFreshness.js'
+import { formatSyncTime, rankingWarning } from '../dataFreshness.js'
 
 // 浏览器打开页面后按当前时间检查，静态站停止部署时也能提示过期。
-const isStale = ref(false)
+const notice = ref('')
 let staleTimer
 onMounted(() => {
-  const check = () => { isStale.value = isTimestampStale(lb.syncedAt) }
+  const check = () => { notice.value = rankingWarning(lb) }
   check()
   staleTimer = setInterval(check, 60_000)
 })

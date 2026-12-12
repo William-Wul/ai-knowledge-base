@@ -7,7 +7,10 @@
 //   npm run sync:leaderboard      同步一次
 //   node scripts/sync-leaderboard.mjs
 
-import { writeFileSync, realpathSync, existsSync, renameSync, mkdirSync } from 'fs'
+import { writeFileSync, readFileSync, realpathSync, existsSync, renameSync, mkdirSync } from 'fs'
+import { isDeepStrictEqual } from 'node:util'
+import { rankingSourceTime, rankingWarning, validDate } from '../docs/.vitepress/theme/dataFreshness.js'
+import { fetchWithRetry } from './fetch-with-retry.mjs'
 import { join, dirname, resolve } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -32,13 +35,6 @@ function decodeEntities(s) {
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
     .trim()
-}
-
-async function fetchHtml(url) {
-  // 30 秒超时：对方挂起时及时放弃，避免 CI 干等
-  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) })
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
-  return res.text()
 }
 
 function pick(re, block, name) {
@@ -101,7 +97,7 @@ export function parse(html) {
     }
     const [cachePrice, inputPrice, outputPrice] = prices.map(p => /^(?:—|-|暂无)$/.test(p) ? null : p)
     const score = Number(pick(/<strong[^>]*>([\d.]+)<\/strong>/, cell('AIHOT 评分'), `score#${i}`))
-    if (!Number.isFinite(score) || score < 0 || score > 100 || !Number.isInteger(evidenceCount) || evidenceCount < 0 || evidenceCount > evaluationCount || !/^\d{4}-\d{2}-\d{2}$/.test(releaseDate)) throw new Error(`模型字段异常#${i}`)
+    if (!Number.isFinite(score) || score < 0 || score > 100 || !Number.isInteger(evidenceCount) || evidenceCount < 0 || evidenceCount > evaluationCount || !validDate(releaseDate)) throw new Error(`模型字段异常#${i}`)
     return { rank, slug, name, provider, releaseDate, evidenceCount, evidenceStatus, cachePrice, inputPrice, outputPrice, score }
   })
   if (models.some((m, i) => m.rank !== i + 1) || new Set(models.map(m => m.slug)).size !== models.length) throw new Error('榜单名次不连续或模型重复，解析结果不可信')
@@ -109,10 +105,19 @@ export function parse(html) {
   return { sourceCount, evaluationCount, sourceUpdatedAt, models }
 }
 
+export function shouldUpdateRanking(next, previous, now = Date.now()) {
+  const warning = rankingWarning(next, now)
+  if (warning) throw new Error(`${warning} 原榜时间 ${next.sourceUpdatedAt}`)
+  if (!previous) return true
+  if (rankingSourceTime(next) < rankingSourceTime(previous)) throw new Error('原榜时间早于已保存的榜单，拒绝回退')
+  // 同一期的改分或勘误仍要发布，仅抓取时间变化时不重复部署。
+  return !isDeepStrictEqual(next, { ...previous, syncedAt: next.syncedAt })
+}
+
 async function main() {
   const hadExisting = existsSync(OUT_FILE)
   try {
-    const html = await fetchHtml(PAGE_URL)
+    const html = await fetchWithRetry(PAGE_URL, 'text', { 'User-Agent': UA, 'Cache-Control': 'no-cache' })
     const { sourceCount, evaluationCount, sourceUpdatedAt, models } = parse(html)
 
     const data = {
@@ -126,6 +131,11 @@ async function main() {
       models,
     }
 
+    const previous = hadExisting ? JSON.parse(readFileSync(OUT_FILE, 'utf8')) : null
+    if (!shouldUpdateRanking(data, previous)) {
+      console.log(`原榜 ${sourceUpdatedAt} 内容未变，保留上次同步时间`)
+      return
+    }
     mkdirSync(DATA_DIR, { recursive: true })
     writeFileSync(TMP_FILE, JSON.stringify(data, null, 2) + '\n')
     renameSync(TMP_FILE, OUT_FILE)

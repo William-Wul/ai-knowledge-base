@@ -76,6 +76,7 @@ test('兼容已知列名仍拒绝未知列名、缺列、重复列和错误覆�
   assert.throws(() => parse(withoutComments.replaceAll('覆盖 96%', '覆盖 196%')), /覆盖率异常/)
 })
 test('拒绝截断、重复模型、错误价格和不连续排名', () => {
+  assert.throws(() => parse(html.replaceAll(parse(html).models[0].releaseDate, '2026-02-30')), /模型字段异常/)
   assert.throws(() => parse(html.replace(/<tbody>[\s\S]*?<\/tbody>/, '<tbody></tbody>')), /行数异常/)
   assert.throws(() => parse(html.replace('href="/leaderboard/gemini-4-argon"', 'href="/leaderboard/claude-fable-5-1"')), /重复/)
   assert.throws(() => parse(html.replace('¥26.82', '$26.82')), /价格字段异常#0\(Claude Opus 5\.5\): .*\$26\.82/)
@@ -87,8 +88,11 @@ test('拒绝截断、重复模型、错误价格和不连续排名', () => {
 test('抓取失败和页面改版均退出失败，且旧数据逐字保留', () => {
   const root = mkdtempSync(join(tmpdir(), 'leaderboard-test-'))
   try {
+    mkdirSync(join(root, 'docs/.vitepress/theme'), { recursive: true })
+    copyFileSync(new URL('../docs/.vitepress/theme/dataFreshness.js', import.meta.url), join(root, 'docs/.vitepress/theme/dataFreshness.js'))
     mkdirSync(join(root, 'scripts'))
     mkdirSync(join(root, 'docs/.vitepress/data'), { recursive: true })
+    copyFileSync(new URL('../scripts/fetch-with-retry.mjs', import.meta.url), join(root, 'scripts/fetch-with-retry.mjs'))
     copyFileSync(new URL('../scripts/sync-leaderboard.mjs', import.meta.url), join(root, 'scripts/sync-leaderboard.mjs'))
     const file = join(root, 'docs/.vitepress/data/leaderboard.json')
     const old = '{"syncedAt":"2026-09-23T00:00:00Z","models":["preserved"]}\n'

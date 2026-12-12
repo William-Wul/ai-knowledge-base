@@ -33,14 +33,18 @@ test('拒绝错误日期、旧接口结构、缺失正文结构及不安全来�
 test('最新一期或往期拉取失败都不得部分覆盖入口和历史文件', () => {
   const root = mkdtempSync(join(tmpdir(), 'aihot-test-'))
   try {
+    mkdirSync(join(root, 'docs/.vitepress/theme'), { recursive: true })
+    copyFileSync(new URL('../docs/.vitepress/theme/dataFreshness.js', import.meta.url), join(root, 'docs/.vitepress/theme/dataFreshness.js'))
     mkdirSync(join(root, 'scripts')); mkdirSync(join(root, 'docs/hot'), {recursive:true})
+    copyFileSync(new URL('../scripts/fetch-with-retry.mjs', import.meta.url), join(root, 'scripts/fetch-with-retry.mjs'))
     copyFileSync(new URL('../scripts/sync-aihot.mjs', import.meta.url), join(root, 'scripts/sync-aihot.mjs'))
     const files = ['index.md', '2026-10-04.md', '2026-10-03.md']
     for (const f of files) writeFileSync(join(root, 'docs/hot', f), `original ${f}`)
     for (const failDate of ['2026-10-04', '2026-10-03']) {
-      writeFileSync(join(root,'mock.mjs'), `const payload=${JSON.stringify(payload)}; globalThis.fetch=async url=> { if(url.endsWith('${failDate}')) throw new Error('network down'); return {ok:true,json:async()=>url.endsWith('/dailies')?{schemaVersion:1,items:[{date:'2026-10-04'},{date:'2026-10-03'}]}:payload} }`)
+      writeFileSync(join(root,'mock.mjs'), `Date.now=()=>Date.parse('2026-10-04T01:00:00Z'); const payload=${JSON.stringify(payload)}; globalThis.fetch=async url=> { if(url.endsWith('${failDate}')) throw new Error('network down'); return {ok:true,json:async()=>url.endsWith('/dailies')?{schemaVersion:1,items:[{date:'2026-10-04'},{date:'2026-10-03'}]}:payload} }`)
       const run = spawnSync(process.execPath, ['--import',join(root,'mock.mjs'),join(root,'scripts/sync-aihot.mjs')], {encoding:'utf8'})
       assert.equal(run.status, 1)
+      assert.ok(run.stderr.includes('拉取 ' + failDate + ' 失败'), run.stderr)
       for (const f of files) assert.equal(readFileSync(join(root,'docs/hot',f),'utf8'),`original ${f}`)
     }
   } finally { rmSync(root, {recursive:true,force:true}) }

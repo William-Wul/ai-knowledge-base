@@ -9,7 +9,7 @@
       </div>
 
       <div class="card-grid">
-        <article v-for="v in s.videos" :key="v.id" class="video-card">
+        <article v-for="v in s.videos" :key="v.id" :id="'video-' + v.id" class="video-card">
           <button class="cover-box" type="button" :aria-label="`播放：${v.title}`" @click="open(v, $event)">
             <img class="cover no-zoom" :src="v.cover" alt="" loading="lazy" />
             <span class="duration">{{ v.duration }}</span>
@@ -169,7 +169,9 @@ onBeforeUnmount(() => {
   gap: 14px 16px;
 }
 
+.video-card:target { outline:2px solid var(--vp-c-brand-1); outline-offset:4px; }
 .video-card {
+  scroll-margin-top: 128px;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--vp-c-divider);

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { CASE_CATEGORIES, CASE_COLLECTIONS } from '../docs/.vitepress/casesData.js'
 import { loadCases } from './practice-cases-data.mjs'
 import { renderCaseDetailMarkdown } from './generate-practice-cases.mjs'
@@ -17,6 +18,12 @@ assert(index.every(c => !('promptZh' in c) && !('promptOriginal' in c)), '列表
 assert(index.every(c => c.sourceUrl?.startsWith('https://')), '列表缺少有效原帖链接 sourceUrl')
 const ids = new Set()
 const dist = 'docs/.vitepress/dist'
+// 用实际构建产物核对动态路由，防止页面存在但被全站搜索漏掉。
+const chunks = dist + '/assets/chunks'
+const searchChunk = readdirSync(chunks).find(name => name.startsWith('@localSearchIndexroot.') && name.endsWith('.js'))
+assert(searchChunk, '未生成全站搜索索引')
+const search = JSON.parse((await import(pathToFileURL(chunks + '/' + searchChunk))).default)
+const searchIds = new Set(Object.values(search.documentIds))
 const checkPage = path => {
   const html = readFileSync(`${dist}/cases/${path}.html`, 'utf8')
   const css = [...html.matchAll(/<link rel="[^"]*stylesheet" href="(\/assets\/[^\"]+\.css)"/g)].map(m => m[1])
@@ -36,6 +43,7 @@ for (const c of cases) {
   assert(c.steps.length >= 3)
   for (const path of [c.cover, c.thumbnail].filter(Boolean)) assert(existsSync(`docs/public${path}`), `图片不存在：${path}`)
   const html = checkPage(c.slug)
+  assert(searchIds.has(`/cases/${c.slug}#效果展示`), `全站搜索缺少案例：${c.slug}`)
   assert(html.includes(caseSourceName(c)), `来源署名缺失：${c.slug}`)
   for (const heading of ['效果展示', '开始前准备', '怎么做', '改成自己的内容', '作者与来源']) assert(html.includes(`id="${heading}"`), `缺少可定位的正文标题：${heading}`)
   assert(html.includes('复制完整内容') && html.includes('下载完整案例笔记'))
