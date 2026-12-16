@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 11,
   "evaluationCount": 38,
-  "sourceUpdatedAt": "12/16 08:05",
-  "syncedAt": "2026-12-16T05:02:58.606Z",
+  "sourceUpdatedAt": "12/16 14:05",
+  "syncedAt": "2026-12-16T08:47:33.622Z",
   "models": [
     {
       "rank": 1,
@@ -13,12 +13,12 @@
       "name": "GPT-6.3 Astra",
       "provider": "OpenAI",
       "releaseDate": "2026-12-11",
-      "evidenceCount": 29,
-      "evidenceStatus": "覆盖85%",
+      "evidenceCount": 30,
+      "evidenceStatus": "覆盖89%",
       "cachePrice": "¥2.68",
       "inputPrice": "¥53.59",
       "outputPrice": "¥267.94",
-      "score": 78.6
+      "score": 78.7
     },
     {
       "rank": 2,
@@ -31,7 +31,7 @@
       "cachePrice": "¥1.34",
       "inputPrice": "¥53.59",
       "outputPrice": "¥267.94",
-      "score": 77.4
+      "score": 77.5
     },
     {
       "rank": 3,
@@ -44,16 +44,16 @@
       "cachePrice": "¥1",
       "inputPrice": "¥20.1",
       "outputPrice": "¥100.48",
-      "score": 74.7
+      "score": 74.8
     },
     {
       "rank": 4,
-      "slug": "claude-opus-5-5",
-      "name": "Claude Opus 5.5",
-      "provider": "Anthropic",
-      "releaseDate": "2026-09-22",
-      "evidenceCount": 38,
-      "evidenceStatus": "覆盖100%",
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": "Google",
+      "releaseDate": "2026-10-28",
+      "evidenceCount": 29,
+      "evidenceStatus": "覆盖81%",
       "cachePrice": "¥1.34",
       "inputPrice": "¥26.79",
       "outputPrice": "¥133.97",
@@ -61,12 +61,12 @@
     },
     {
       "rank": 5,
-      "slug": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "provider": "Google",
-      "releaseDate": "2026-10-28",
-      "evidenceCount": 29,
-      "evidenceStatus": "覆盖81%",
+      "slug": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "releaseDate": "2026-09-22",
+      "evidenceCount": 38,
+      "evidenceStatus": "覆盖100%",
       "cachePrice": "¥1.34",
       "inputPrice": "¥26.79",
       "outputPrice": "¥133.97",
@@ -135,7 +135,7 @@
       "cachePrice": "¥1.67",
       "inputPrice": "¥66.99",
       "outputPrice": "¥334.93",
-      "score": 71.6
+      "score": 71.5
     },
     {
       "rank": 11,
@@ -174,7 +174,7 @@
       "cachePrice": "¥1.34",
       "inputPrice": "¥26.79",
       "outputPrice": "¥133.97",
-      "score": 70
+      "score": 70.1
     },
     {
       "rank": 14,
@@ -273,12 +273,12 @@
       "name": "MiniMax-M4",
       "provider": "MiniMax",
       "releaseDate": "2026-12-03",
-      "evidenceCount": 23,
-      "evidenceStatus": "覆盖81%",
+      "evidenceCount": 24,
+      "evidenceStatus": "覆盖85%",
       "cachePrice": "¥0.3",
       "inputPrice": "¥5",
       "outputPrice": "¥20",
-      "score": 67.6
+      "score": 67
     },
     {
       "rank": 22,
@@ -304,7 +304,7 @@
       "cachePrice": "¥1.34",
       "inputPrice": "¥13.4",
       "outputPrice": "¥66.99",
-      "score": 66.7
+      "score": 66.8
     },
     {
       "rank": 24,
@@ -364,8 +364,8 @@
       "name": "Muse Ember",
       "provider": "Meta",
       "releaseDate": "2026-11-09",
-      "evidenceCount": 19,
-      "evidenceStatus": "覆盖62%",
+      "evidenceCount": 20,
+      "evidenceStatus": "覆盖65%",
       "cachePrice": "¥0.0268",
       "inputPrice": "¥0.67",
       "outputPrice": "¥3.35",
@@ -642,7 +642,7 @@
       "cachePrice": "¥0.067",
       "inputPrice": "¥0.67",
       "outputPrice": "¥3.35",
-      "score": 60.3
+      "score": 60.2
     },
     {
       "rank": 50,
@@ -650,12 +650,12 @@
       "name": "hy4-flash",
       "provider": "Tencent",
       "releaseDate": "2026-11-16",
-      "evidenceCount": 17,
-      "evidenceStatus": "覆盖58%",
+      "evidenceCount": 18,
+      "evidenceStatus": "覆盖62%",
       "cachePrice": "¥0.02",
       "inputPrice": "¥0.5",
       "outputPrice": "¥2",
-      "score": 59.2
+      "score": 59.3
     }
   ]
 }

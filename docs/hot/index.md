@@ -1,159 +1,159 @@
 ---
 title: AI 日报
-description: 2026-12-15 AI 行业精选 · 由 AIHOT 同步
-date: 2026-12-15
+description: 2026-12-16 AI 行业精选 · 由 AIHOT 同步
+date: 2026-12-16
 ---
 
-# 🔥 AI 日报 · 2026-12-15
+# 🔥 AI 日报 · 2026-12-16
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面
+## Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作
 
-OpenAI 推出 Skydive，一个内置于 macOS ChatGPT 桌面应用的电脑操作界面，用户通过语音或文字指挥它实时点击、输入和导航，速度比现有 ChatGPT computer use 快 10 倍以上。
+Google DeepMind 发布 Lyria 4 音乐模型，定位为与音乐人协作的共同制作工具。模型生成前先制定带时间戳的歌曲结构规划，支持上传用户录音作为音频参考、修改单一段落或乐器、整曲转风格，并支持多语言歌词翻译；曲目以 48kHz 音频渲染，最长五分钟。
 
 ## 🤖 模型发布/更新
 
-### 1. DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用
+### 1. Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作
 
-DeepSeek 发布 DeepSeek-V4.1-Flash-1214，网页端、APP 与 API 已同步更新，API 调用方式与价格不变，仍用 deepseek-flash 访问。
+Google DeepMind 发布 Lyria 4 音乐模型，定位为与音乐人协作的共同制作工具。模型生成前先制定带时间戳的歌曲结构规划，支持上传用户录音作为音频参考、修改单一段落或乐器、整曲转风格，并支持多语言歌词翻译；曲目以 48kHz 音频渲染，最长五分钟。
 
-[阅读原文 →](https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新) · 来源：DeepSeek：API 更新日志
+[阅读原文 →](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/) · 来源：Google Blog：AI
 
-### 2. 可灵发布 Kling 4.5 Preview：单次生成最长 45 秒视频
+### 2. Google DeepMind 发布 Gemini Decision 2 决策模型
 
-可灵（Kling）发布 Kling 4.5 Preview，向订阅者开放，并为部分企业客户和开发者提供 API 访问及 MCP、CLI 支持。模型单次可生成最长 45 秒视频，提示词最多支持 16,000 token，并新增 480p 低成本草稿模式、18 种新语言的对话支持，以及随剧情演进的立体声音乐生成。
+Google DeepMind 发布决策模型 Gemini Decision 2，在 Artificial Analysis Decision Index 以 79 分并列第一，较上代提升 13 分，端到端 API 延迟降至 120-170 ms。
 
-[阅读原文 →](https://x.com/Kling_ai/status/2132491106470564172) · 来源：X：可灵 Kling AI (@Kling_ai)
+[阅读原文 →](https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/) · 来源：Google DeepMind：Blog
+
+### 3. NVIDIA 发布 Nemotron 3.5 Decision：面向 AI 智能体的 8B 决策模型
+
+NVIDIA 发布开放可定制的 8B 决策模型 Nemotron 3.5 Decision，输入状态、问题和选项后直接输出各选项概率，不生成文本。该模型在 Decision Index 上单卡中位延迟约 18 ms，为 5B–10B 参数模型中最快，并支持 fast 与 accurate 两种模式。
+
+[阅读原文 →](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/) · 来源：NVIDIA Technical Blog：Agentic AI / Generative AI
 
 ---
 
 ## 🚀 产品发布/更新
 
-### 1. OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面
+### 1. WorkBuddy 现已支持体验 GPT-6.3 Astra
 
-OpenAI 推出 Skydive，一个内置于 macOS ChatGPT 桌面应用的电脑操作界面，用户通过语音或文字指挥它实时点击、输入和导航，速度比现有 ChatGPT computer use 快 10 倍以上。
+WorkBuddy 官宣用户现在可以在其产品内体验 OpenAI 的 GPT-6.3 Astra，并建议从一直卡在「快完成」状态的项目开始试用。其引用的 OpenAI 内容称 GPT-6.3 Astra 在编码、视觉设计和专业工作方面设定前沿水平，并面向 Plus、Pro、Business 用户在同等套餐下提供比 GPT-6.2 Astra 多 3 倍的用量。
 
-[阅读原文 →](https://openai.com/index/meet-skydive) · 来源：OpenAI 官网动态
+[阅读原文 →](https://x.com/WorkBuddy_AI/status/2132880959481803040) · 来源：X：Tencent WorkBuddy (@WorkBuddy_AI)
 
-### 2. Gemini 智能体功能上线：持续会话、多任务委派与免费 Gemini Live 更新
+### 2. OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17-26 倍
 
-Google Gemini 宣布新的智能体功能开始推出：支持单一持续会话、晨间简报与紧急事项提醒，并可同时委派多个任务（如查找优惠、致电本地商家、用 Google Pay 结账），实时查看进度并随时接手。
+OpenAI 于 12 月 14 日发布 Skydive，一种可在用户说话或打字时实时操作 Mac 的 ChatGPT/Codex 模式，定位为新输入范式。
 
-[阅读原文 →](https://x.com/GeminiApp/status/2132522045238051174) · 来源：X：Gemini (@GeminiApp)
+[阅读原文 →](https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/) · 来源：Latent Space
 
-### 3. ChatGPT 合并 Chat 与 Work 为统一体验，Instant 支持自动启用更高推理
+### 3. Sakana AI 发布 Sakana Code 开源编码 Agent 与 Fugu Max v2 编排模型
 
-ChatGPT 官方宣布 Chat 与 Work 合并为一个简化体验，用户可在同一对话中从快速提问到建站、做幻灯片或完成网页任务。Instant 模式会对复杂任务自动使用更高推理，可用滑块调整思考深度；更高推理下任意模型可使用内置浏览器并在云端创建或编辑文件。今日起向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端。
+Sakana AI 发布开源编码 Agent Sakana Code（核心引擎与 CLI 以 Apache 2.0 协议上架 GitHub）和新一代编排模型 Fugu Max v2，默认搭配使用，API 定价为每 1M 输入/输出/缓存 token $1.0/$4.5/$0.1。
 
-[阅读原文 →](https://x.com/ChatGPT/status/2132537083780825269) · 来源：X：ChatGPT (@ChatGPT)
-
-### 4. Google 在 Gemini Live 推出免费智能体能力，覆盖 70+ 语言
-
-Google 宣布在 Android 和 iOS 的 Gemini Live 中推出新的智能体能力，面向 70+ 语言免费开放。用户可指向摄像头或共享屏幕将所见内容转为 Docs、Sheets 或愿望清单，用自然语音交办多项事务、中途停顿或改变方向，并可在挂断电话后由 Gemini 继续代办。
-
-[阅读原文 →](https://x.com/Google/status/2132523568323870951) · 来源：X：Google (@Google)
-
-### 5. Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件
-
-Claude 推出 beta 版主屏小组件功能，用户用自然语言描述即可生成会议准备、发布倒计时、店铺订单、复古记分牌等组件，可连接一个已授权应用或网站并按需调用 Claude 提炼信息。
-
-[阅读原文 →](https://claude.com/blog/make-widgets) · 来源：Claude：Blog
-
-### 6. Gemini 应用上线 Agent 优先的新体验
-
-Logan Kilpatrick 宣布 Gemini 应用上线全新的 Agent 优先体验。新体验支持在单一连续会话线程中使用 Gemini、通过 iMessage 集成访问，以及基于个人上下文主动推送提醒。作者称已使用数周，感觉像魔法。
-
-[阅读原文 →](https://x.com/OfficialLoganK/status/2132529795909259707) · 来源：X：Logan Kilpatrick (@OfficialLoganK)
+[阅读原文 →](https://sakana.ai/sakana-code-release/) · 来源：Sakana AI：Blog
 
 ---
 
 ## 🌐 行业动态
 
-### 1. 解封文件披露 Meta 曾计划购买并销毁数百万本书用于 AI 训练
+### 1. Anthropic 联合 OpenAI 与 Meta 披露破坏利用 Claude 的对俄欺骗性招募行动 GTG-23003
 
-newly unsealed 法庭文件显示，Meta 在 Anthropic 版权案判决认定盗版书籍训练可能违法、但购买扫描合法后，从 torrented 书籍转向购书扫描。
+Anthropic 发布报告披露，2026 年 9 月其系统发现至少 12 个账号利用 Claude 支持一场招募外国公民加入俄罗斯武装部队的行动，幕后为莫斯科一家软件公司，团队至少 52 人。
 
-[阅读原文 →](https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/) · 来源：404 Media
+[阅读原文 →](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia) · 来源：Anthropic：Newsroom
 
-### 2. 微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击
+### 2. Nvidia 据报道暂停向中国出口部分 AI 芯片
 
-路透社报道称，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 80 个美国联邦、州和地方机构。
+据 Reuters 援引匿名消息来源，Nvidia 暂停向中国出口部分 AI 芯片，将停售 L20、RTX Pro 5000、RTX Pro 6000D 等四款芯片，并取消了 12 月少量 RTX Pro 5500 的出货计划。
 
-[阅读原文 →](https://www.ithome.com/1/041/828.htm) · 来源：IT之家·人工智能
+[阅读原文 →](https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/) · 来源：TechCrunch：AI
 
-### 3. Checkpoint Forensics 更新：估算中国运营方可获取约 12.6 万块 Blackwell GPU
+### 3. 千问随 Apple 智能在中国正式上线，用户可经 Siri 调用
 
-Rohan Paul 转发 @willdepue 的 Checkpoint Forensics 更新，新增两家中国 AI 实验室至六家，并给出中国境内存在 Blackwell 集群的直接证据。估算中国运营方可访问约 12.6 万块数据中心版 Blackwell GPU（B200、B300、GB200、GB300），其中约 2.7 万至 4 万块在中国境内，其余约 8.5 万块位于亚洲离岸集群；16 个带指纹的开源模型训练案例如共享 GPU 池约需 1.1 万块，独立池中位数为 19,576 块。分析还发现伪装硬件、仓促清理的仓库及潜在网络瓶颈的迹象。
+12月15日 Apple 智能在中国正式上线，支持符合条件的 iPhone、iPad 和 Mac 机型，用户可通过 Siri 调用阿里巴巴千问提问并直接获取答案，也可通过视觉智能询问照片或眼前物品相关问题。用户在系统设置中启用千问后可用已有账户或“通过 Apple 登录”，系统发送问题、照片或文档前会先征得同意；写作工具支持起草文字和生成图片，点击回答中的千问图标可在千问 App 继续对话。
 
-[阅读原文 →](https://x.com/rohanpaul_ai/status/2132268402618343702) · 来源：X：Rohan Paul (@rohanpaul_ai)
+[阅读原文 →](https://mp.weixin.qq.com/s/OcB7x2rW384MjDGtoHlwAw) · 来源：公众号：千问APP
+
+### 4. 开发者 Riley Walz 让 AI 智能体替他完成 22 门课和视频口试并拿到大学文凭
+
+软件开发者 Riley Walz 于 2025 年 5 月替自己在美国犹他州认证在线大学 Newlane University 注册，让 AI 智能体完成 22 门课程和 22 次视频口试，2026 年 9 月拿到副学士学位，无人察觉作弊。
+
+[阅读原文 →](https://the-decoder.com/this-developer-got-a-real-college-diploma-while-an-ai-agent-handled-his-coursework-and-exams/) · 来源：The Decoder：AI News
 
 ---
 
-## 💡 技巧与观点
+## 📚 论文研究
 
-### 1. Apple 27.3 软件更新带来 Siri AI 10 项实用技巧，新增四种语言支持
+### 1. Anthropic 发布智能体团队规模化研究报告
 
-Apple 发布 27.3 软件更新，Siri AI 新增邮件批量整理（单次最多 1000 封）、照片整理、日历冲突改期、Safari 标签页管理与网页内容问答、健康数据查询、语音留言问答、历史对话回溯、Mac 桌面清理、iPad 相机批量添加日历事件和 Apple Pencil 圈选 Visual Intelligence 等 10 项用法。
+Anthropic 发布关于规模化智能体团队的研究长文，称截至 2026 年 10 月内部平台约有 43,000 个智能体同时运行，远超约 5,300 名员工，约四分之三的智能体以 10 个以上的团队协作。
 
-[阅读原文 →](https://www.apple.com/newsroom/2026/12/things-to-try-with-siri-ai/) · 来源：Apple：Newsroom
+[阅读原文 →](https://www.anthropic.com/institute/scaling-agents) · 来源：Anthropic：The Institute
+
+### 2. OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行
+
+OpenAI 描述了一种新的利用技术“动态怪机编程”：让模型在漏洞利用运行期间读取目标的实时堆内存状态并动态定制 payload 与利用路径。在针对 NGINX HTTP/2 漏洞的高负载测试中，硬编码利用脚本每次都停止，而使用 GPT‑6 Cyber 的智能体利用在同样条件下每次都实现代码执行，还能在运行时判断 AVX-512 支持。
+
+[阅读原文 →](https://openai.com/index/dynamic-weird-machine-programming) · 来源：OpenAI 官网动态
 
 ---
 
 ## 📌 快讯
 
-### 1. OpenAI 开发者演示如何用 GPT-6.3 Astra 打造带全局光照的浏览器写实游戏 Afterlight
+### 1. Oracle 称其 AI 基建资金已落实至 2030 财年，单季负自由现金流达 $24.4 billion
 
-[阅读原文 →](https://developers.openai.com/blog/building-afterlight-with-astra) · 来源：OpenAI Developers：Blog
+[阅读原文 →](https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/) · 来源：TechCrunch：AI
 
-### 2. Apple 因隐私争议推迟 Apple Watch 的 Live Rewind 与 Siri Recap 功能
+### 2. ChatGPT dotmail 向 Plus 用户开放，dot 可收发邮件代你处理任务
 
-[阅读原文 →](https://www.404media.co/apple-watch-siri-recap-live-rewind-delayed-privacy/) · 来源：404 Media
+[阅读原文 →](https://x.com/ChatGPT/status/2132955232338424057) · 来源：X：ChatGPT (@ChatGPT)
 
-### 3. 破产公司员工数据成 AI 训练资产，CAIDP 敦促 FTC 介入调查
+### 3. PixVerse V7 正式上线
 
-[阅读原文 →](https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/) · 来源：Ars Technica：AI
+[阅读原文 →](https://x.com/PixVerse/status/2132648926906097676) · 来源：X：PixVerse (@PixVerse)
 
-### 4. Grok Bot 新增应用构建与部署能力，内置托管、数据库和用户登录
+### 4. Anthropic Economic Index 报告：AI 高暴露行业生产率增长加速但失业与薪资未见变化
 
-[阅读原文 →](https://x.com/bot/status/2132582066567123369) · 来源：X：Grok Bot (@bot)
+[阅读原文 →](https://www.anthropic.com/research/economic-index-december-2026-report) · 来源：Anthropic：Research
 
-### 5. Modal 发布 Windows Sandboxes 公测
+### 5. Anthropic 发布前沿 AI 公司嵌入式独立评估的七项政策原则
 
-[阅读原文 →](https://modal.com/blog/windows-sandboxes-available-beta) · 来源：Modal 官方工程博客
+[阅读原文 →](https://www.anthropic.com/news/policy-principles-embedded-evaluators) · 来源：Anthropic：Newsroom
 
-### 6. Suno 发布 v6.1 和 v6.1-wild 音乐模型
+### 6. METR 评测 13 个模型的隐蔽行动能力与 27 个监测模型的表现
 
-[阅读原文 →](https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration) · 来源：Suno：Blog
+[阅读原文 →](https://metr.org/blog/2026-12-15-monitorability/) · 来源：METR：Research
 
-### 7. ZeroDay.Cloud 2026 比赛揭晓 12 个零日漏洞并发放 81 万美元奖金
+### 7. Claude Science 并入 Claude 网页和桌面端
 
-[阅读原文 →](https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results) · 来源：Wiz：Research
+[阅读原文 →](https://claude.com/blog/claude-science-easier-to-use-and-share) · 来源：Claude：Blog
 
-### 8. ChatGPT 与 Codex 共用额度，官方说明订阅计划几项变化
+### 8. OpenAI 企业 AI 报告：前沿企业人均用量达普通企业 8.1 倍
 
-[阅读原文 →](https://x.com/ChatGPT/status/2132537085676732642) · 来源：X：ChatGPT (@ChatGPT)
+[阅读原文 →](https://openai.com/index/enterprise-ai-in-2027) · 来源：OpenAI 官网动态
 
-### 9. Microsoft 研究发现 Claude Opus 5.5 仅改 0.04–0.39% 权重即可移除 Qwen3-14B 与 Qwen3.5-27B 的拒绝行为，但 Fool's Gold 防御仍然有效
+### 9. 斯坦福 HAI 专家提出 AI 网络安全政策需面对的五个问题
 
-[阅读原文 →](https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/) · 来源：Microsoft Research 博客
+[阅读原文 →](https://hai.stanford.edu/news/ai-and-cybersecurity-five-questions-policymakers-must-grapple-with) · 来源：Stanford HAI News
 
-### 10. OpenAI 的 Chat 与 Work 本周合并，GPT-6.3 Astra 进入 Chat
+### 10. Anthropic 经济指数 2026 年 12 月数据发布：Claude 使用向更广任务扩散
 
-[阅读原文 →](https://x.com/thsottiaux/status/2132540349994438860) · 来源：X：Tibo (@thsottiaux)
+[阅读原文 →](https://www.anthropic.com/research/economic-index-data-release-december-2026) · 来源：Anthropic：Research
 
 ---
 
 ## 📅 往期日报
 
+- [2026-12-15](./2026-12-15) — OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面
 - [2026-12-14](./2026-12-14) — 数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境
 - [2026-12-13](./2026-12-13) — OpenAI 11月营收目标大面积未达成，增长明显放缓
 - [2026-12-12](./2026-12-12) — OpenAI 发布旗舰模型 GPT-6.3 Astra
 - [2026-12-11](./2026-12-11) — Claude Duet 取消等候名单，面向 Pro 到 Team 订阅用户全面开放
 - [2026-12-10](./2026-12-10) — Google 宣布 Gemini agent for business 今日起全球推出
-- [2026-12-09](./2026-12-09) — Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制
 
 [查看全部往期日报 →](./archive)
 
