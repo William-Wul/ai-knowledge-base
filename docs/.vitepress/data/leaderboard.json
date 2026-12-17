@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 12,
   "evaluationCount": 41,
-  "sourceUpdatedAt": "12/17 08:05",
-  "syncedAt": "2026-12-17T00:34:06.702Z",
+  "sourceUpdatedAt": "12/17 14:42",
+  "syncedAt": "2026-12-17T08:45:03.442Z",
   "models": [
     {
       "rank": 1,
@@ -18,7 +18,7 @@
       "cachePrice": "¥2.68",
       "inputPrice": "¥53.69",
       "outputPrice": "¥268.47",
-      "score": 77.8
+      "score": 77.9
     },
     {
       "rank": 2,
@@ -83,7 +83,7 @@
       "cachePrice": "¥2.68",
       "inputPrice": "¥53.69",
       "outputPrice": "¥268.47",
-      "score": 72.6
+      "score": 72.7
     },
     {
       "rank": 7,
@@ -100,19 +100,6 @@
     },
     {
       "rank": 8,
-      "slug": "claude-fable-5-1",
-      "name": "Claude Fable 5.1",
-      "provider": "Anthropic",
-      "releaseDate": "2026-09-01",
-      "evidenceCount": 30,
-      "evidenceStatus": "覆盖82%",
-      "cachePrice": "¥1.68",
-      "inputPrice": "¥67.12",
-      "outputPrice": "¥335.59",
-      "score": 71.6
-    },
-    {
-      "rank": 9,
       "slug": "claude-sonnet-5-5",
       "name": "Claude Sonnet 5.5",
       "provider": "Anthropic",
@@ -122,7 +109,20 @@
       "cachePrice": "¥0.67",
       "inputPrice": "¥13.42",
       "outputPrice": "¥67.12",
-      "score": 71.6
+      "score": 71.7
+    },
+    {
+      "rank": 9,
+      "slug": "claude-fable-5-1",
+      "name": "Claude Fable 5.1",
+      "provider": "Anthropic",
+      "releaseDate": "2026-09-01",
+      "evidenceCount": 30,
+      "evidenceStatus": "覆盖82%",
+      "cachePrice": "¥1.68",
+      "inputPrice": "¥67.12",
+      "outputPrice": "¥335.59",
+      "score": 71.7
     },
     {
       "rank": 10,
@@ -135,7 +135,7 @@
       "cachePrice": "¥0.5",
       "inputPrice": "¥10.07",
       "outputPrice": "¥50.34",
-      "score": 71.6
+      "score": 71.7
     },
     {
       "rank": 11,
@@ -161,7 +161,7 @@
       "cachePrice": "¥0.67",
       "inputPrice": "¥13.42",
       "outputPrice": "¥67.12",
-      "score": 70.8
+      "score": 70.9
     },
     {
       "rank": 13,
@@ -291,7 +291,7 @@
       "cachePrice": "¥0.3",
       "inputPrice": "¥5",
       "outputPrice": "¥20",
-      "score": 67.3
+      "score": 67.4
     },
     {
       "rank": 23,
@@ -304,7 +304,7 @@
       "cachePrice": "¥1.34",
       "inputPrice": "¥13.42",
       "outputPrice": "¥67.12",
-      "score": 66.7
+      "score": 66.8
     },
     {
       "rank": 24,
@@ -330,7 +330,7 @@
       "cachePrice": "¥0.02",
       "inputPrice": "¥1",
       "outputPrice": "¥4",
-      "score": 66.2
+      "score": 66.3
     },
     {
       "rank": 26,
@@ -343,7 +343,7 @@
       "cachePrice": "¥0.7",
       "inputPrice": "¥7",
       "outputPrice": "¥20",
-      "score": 66.1
+      "score": 66.2
     },
     {
       "rank": 27,
@@ -356,7 +356,7 @@
       "cachePrice": "¥0.3",
       "inputPrice": "¥6",
       "outputPrice": "¥18",
-      "score": 66
+      "score": 66.1
     },
     {
       "rank": 28,
@@ -369,7 +369,7 @@
       "cachePrice": "¥2",
       "inputPrice": "¥8",
       "outputPrice": "¥28",
-      "score": 65.8
+      "score": 65.9
     },
     {
       "rank": 29,
@@ -386,19 +386,6 @@
     },
     {
       "rank": 30,
-      "slug": "muse-ember",
-      "name": "Muse Ember",
-      "provider": "Meta",
-      "releaseDate": "2026-11-09",
-      "evidenceCount": 20,
-      "evidenceStatus": "覆盖63%",
-      "cachePrice": "¥0.0268",
-      "inputPrice": "¥0.67",
-      "outputPrice": "¥3.36",
-      "score": 64.9
-    },
-    {
-      "rank": 31,
       "slug": "amazon-ergo",
       "name": "Amazon Ergo",
       "provider": "Amazon",
@@ -408,10 +395,10 @@
       "cachePrice": "¥0.2",
       "inputPrice": "¥6.71",
       "outputPrice": "¥20.14",
-      "score": 64.8
+      "score": 64.9
     },
     {
-      "rank": 32,
+      "rank": 31,
       "slug": "grok-4-7",
       "name": "Grok 4.7",
       "provider": "xAI",
@@ -424,7 +411,7 @@
       "score": 64.7
     },
     {
-      "rank": 33,
+      "rank": 32,
       "slug": "glm-5-3",
       "name": "GLM-5.3",
       "provider": "Z.ai",
@@ -434,7 +421,20 @@
       "cachePrice": "¥2",
       "inputPrice": "¥8",
       "outputPrice": "¥28",
-      "score": 64.4
+      "score": 64.5
+    },
+    {
+      "rank": 33,
+      "slug": "muse-ember",
+      "name": "Muse Ember",
+      "provider": "Meta",
+      "releaseDate": "2026-11-09",
+      "evidenceCount": 24,
+      "evidenceStatus": "覆盖74%",
+      "cachePrice": "¥0.0268",
+      "inputPrice": "¥0.67",
+      "outputPrice": "¥3.36",
+      "score": 64.3
     },
     {
       "rank": 34,
@@ -447,7 +447,7 @@
       "cachePrice": "¥1.5",
       "inputPrice": "¥12",
       "outputPrice": "¥36",
-      "score": 64.2
+      "score": 64.3
     },
     {
       "rank": 35,
@@ -460,7 +460,7 @@
       "cachePrice": "¥0.0671",
       "inputPrice": "¥0.67",
       "outputPrice": "¥3.36",
-      "score": 64.1
+      "score": 64.2
     },
     {
       "rank": 36,
@@ -486,7 +486,7 @@
       "cachePrice": "¥1.01",
       "inputPrice": "¥10.07",
       "outputPrice": "¥50.34",
-      "score": 63.7
+      "score": 63.8
     },
     {
       "rank": 38,
@@ -499,7 +499,7 @@
       "cachePrice": "¥2",
       "inputPrice": "¥20",
       "outputPrice": "¥100",
-      "score": 63.7
+      "score": 63.8
     },
     {
       "rank": 39,
@@ -551,7 +551,7 @@
       "cachePrice": "¥0.2",
       "inputPrice": "¥2.01",
       "outputPrice": "¥6.71",
-      "score": 63.2
+      "score": 63.3
     },
     {
       "rank": 43,
@@ -568,19 +568,6 @@
     },
     {
       "rank": 44,
-      "slug": "claude-opus-4-8",
-      "name": "Claude Opus 4.8",
-      "provider": "Anthropic",
-      "releaseDate": "2026-05-28",
-      "evidenceCount": 20,
-      "evidenceStatus": "覆盖56%",
-      "cachePrice": "¥3.36",
-      "inputPrice": "¥33.56",
-      "outputPrice": "¥167.8",
-      "score": 62.6
-    },
-    {
-      "rank": 45,
       "slug": "grok-4-6",
       "name": "Grok 4.6",
       "provider": "xAI",
@@ -590,6 +577,19 @@
       "cachePrice": "¥3.36",
       "inputPrice": "¥13.42",
       "outputPrice": "¥40.27",
+      "score": 62.6
+    },
+    {
+      "rank": 45,
+      "slug": "claude-opus-4-8",
+      "name": "Claude Opus 4.8",
+      "provider": "Anthropic",
+      "releaseDate": "2026-05-28",
+      "evidenceCount": 20,
+      "evidenceStatus": "覆盖56%",
+      "cachePrice": "¥3.36",
+      "inputPrice": "¥33.56",
+      "outputPrice": "¥167.8",
       "score": 62.6
     },
     {
@@ -603,7 +603,7 @@
       "cachePrice": "¥0.3",
       "inputPrice": "¥6",
       "outputPrice": "¥18",
-      "score": 62.5
+      "score": 62.6
     },
     {
       "rank": 47,
@@ -646,16 +646,16 @@
     },
     {
       "rank": 50,
-      "slug": "step-5-preview",
-      "name": "Step 5 Preview",
-      "provider": "StepFun",
-      "releaseDate": "2026-09-18",
-      "evidenceCount": 25,
-      "evidenceStatus": "覆盖74%",
-      "cachePrice": "¥0.7",
-      "inputPrice": "¥7",
-      "outputPrice": "¥20",
-      "score": 60.9
+      "slug": "mimo-v-2-6-flash",
+      "name": "MiMo V 2.6 Flash",
+      "provider": "Xiaomi",
+      "releaseDate": "2026-09-21",
+      "evidenceCount": 23,
+      "evidenceStatus": "覆盖67%",
+      "cachePrice": "¥0.02",
+      "inputPrice": "¥1",
+      "outputPrice": "¥2",
+      "score": 61
     }
   ]
 }
