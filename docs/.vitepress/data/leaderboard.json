@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 12,
   "evaluationCount": 41,
-  "sourceUpdatedAt": "12/17 20:05",
-  "syncedAt": "2026-12-17T17:14:02.047Z",
+  "sourceUpdatedAt": "12/18 02:05",
+  "syncedAt": "2026-12-17T22:26:10.285Z",
   "models": [
     {
       "rank": 1,
@@ -16,8 +16,8 @@
       "evidenceCount": 34,
       "evidenceStatus": "覆盖93%",
       "cachePrice": "¥2.68",
-      "inputPrice": "¥53.69",
-      "outputPrice": "¥268.47",
+      "inputPrice": "¥53.64",
+      "outputPrice": "¥268.2",
       "score": 77.9
     },
     {
@@ -29,8 +29,8 @@
       "evidenceCount": 36,
       "evidenceStatus": "覆盖93%",
       "cachePrice": "¥1.34",
-      "inputPrice": "¥53.69",
-      "outputPrice": "¥268.47",
+      "inputPrice": "¥53.64",
+      "outputPrice": "¥268.2",
       "score": 77.3
     },
     {
@@ -42,8 +42,8 @@
       "evidenceCount": 35,
       "evidenceStatus": "覆盖96%",
       "cachePrice": "¥1.01",
-      "inputPrice": "¥20.14",
-      "outputPrice": "¥100.68",
+      "inputPrice": "¥20.12",
+      "outputPrice": "¥100.58",
       "score": 75.1
     },
     {
@@ -55,8 +55,8 @@
       "evidenceCount": 33,
       "evidenceStatus": "覆盖85%",
       "cachePrice": "¥1.34",
-      "inputPrice": "¥26.85",
-      "outputPrice": "¥134.24",
+      "inputPrice": "¥26.82",
+      "outputPrice": "¥134.1",
       "score": 74.3
     },
     {
@@ -68,8 +68,8 @@
       "evidenceCount": 41,
       "evidenceStatus": "覆盖100%",
       "cachePrice": "¥1.34",
-      "inputPrice": "¥26.85",
-      "outputPrice": "¥134.24",
+      "inputPrice": "¥26.82",
+      "outputPrice": "¥134.1",
       "score": 73.9
     },
     {
@@ -81,8 +81,8 @@
       "evidenceCount": 34,
       "evidenceStatus": "覆盖89%",
       "cachePrice": "¥2.68",
-      "inputPrice": "¥53.69",
-      "outputPrice": "¥268.47",
+      "inputPrice": "¥53.64",
+      "outputPrice": "¥268.2",
       "score": 72.7
     },
     {
@@ -94,8 +94,8 @@
       "evidenceCount": 37,
       "evidenceStatus": "覆盖93%",
       "cachePrice": "¥6.71",
-      "inputPrice": "¥67.12",
-      "outputPrice": "¥335.59",
+      "inputPrice": "¥67.05",
+      "outputPrice": "¥335.25",
       "score": 72
     },
     {
@@ -107,8 +107,8 @@
       "evidenceCount": 41,
       "evidenceStatus": "覆盖100%",
       "cachePrice": "¥0.67",
-      "inputPrice": "¥13.42",
-      "outputPrice": "¥67.12",
+      "inputPrice": "¥13.41",
+      "outputPrice": "¥67.05",
       "score": 71.7
     },
     {
@@ -120,8 +120,8 @@
       "evidenceCount": 30,
       "evidenceStatus": "覆盖82%",
       "cachePrice": "¥1.68",
-      "inputPrice": "¥67.12",
-      "outputPrice": "¥335.59",
+      "inputPrice": "¥67.05",
+      "outputPrice": "¥335.25",
       "score": 71.7
     },
     {
@@ -133,8 +133,8 @@
       "evidenceCount": 30,
       "evidenceStatus": "覆盖82%",
       "cachePrice": "¥0.5",
-      "inputPrice": "¥10.07",
-      "outputPrice": "¥50.34",
+      "inputPrice": "¥10.06",
+      "outputPrice": "¥50.29",
       "score": 71.7
     },
     {
@@ -146,8 +146,8 @@
       "evidenceCount": 36,
       "evidenceStatus": "覆盖93%",
       "cachePrice": "¥0.67",
-      "inputPrice": "¥13.42",
-      "outputPrice": "¥67.12",
+      "inputPrice": "¥13.41",
+      "outputPrice": "¥67.05",
       "score": 71.6
     },
     {
@@ -159,8 +159,8 @@
       "evidenceCount": 36,
       "evidenceStatus": "覆盖93%",
       "cachePrice": "¥0.67",
-      "inputPrice": "¥13.42",
-      "outputPrice": "¥67.12",
+      "inputPrice": "¥13.41",
+      "outputPrice": "¥67.05",
       "score": 70.9
     },
     {
@@ -172,8 +172,8 @@
       "evidenceCount": 36,
       "evidenceStatus": "覆盖93%",
       "cachePrice": "¥1.34",
-      "inputPrice": "¥26.85",
-      "outputPrice": "¥134.24",
+      "inputPrice": "¥26.82",
+      "outputPrice": "¥134.1",
       "score": 69.8
     },
     {
@@ -184,9 +184,9 @@
       "releaseDate": "2026-07-24",
       "evidenceCount": 28,
       "evidenceStatus": "覆盖74%",
-      "cachePrice": "¥3.36",
-      "inputPrice": "¥33.56",
-      "outputPrice": "¥167.8",
+      "cachePrice": "¥3.35",
+      "inputPrice": "¥33.53",
+      "outputPrice": "¥167.63",
       "score": 69.5
     },
     {
@@ -199,7 +199,7 @@
       "evidenceStatus": "覆盖89%",
       "cachePrice": "¥0.34",
       "inputPrice": "¥6.71",
-      "outputPrice": "¥33.56",
+      "outputPrice": "¥33.53",
       "score": 69.1
     },
     {
@@ -250,8 +250,8 @@
       "evidenceCount": 20,
       "evidenceStatus": "覆盖56%",
       "cachePrice": "¥6.71",
-      "inputPrice": "¥67.12",
-      "outputPrice": "¥335.59",
+      "inputPrice": "¥67.05",
+      "outputPrice": "¥335.25",
       "score": 67.8
     },
     {
@@ -262,9 +262,9 @@
       "releaseDate": "2026-07-09",
       "evidenceCount": 24,
       "evidenceStatus": "覆盖67%",
-      "cachePrice": "¥3.36",
-      "inputPrice": "¥33.56",
-      "outputPrice": "¥201.35",
+      "cachePrice": "¥3.35",
+      "inputPrice": "¥33.53",
+      "outputPrice": "¥201.15",
       "score": 67.6
     },
     {
@@ -276,8 +276,8 @@
       "evidenceCount": 35,
       "evidenceStatus": "覆盖93%",
       "cachePrice": "¥1.34",
-      "inputPrice": "¥26.85",
-      "outputPrice": "¥134.24",
+      "inputPrice": "¥26.82",
+      "outputPrice": "¥134.1",
       "score": 67.5
     },
     {
@@ -302,8 +302,8 @@
       "evidenceCount": 28,
       "evidenceStatus": "覆盖74%",
       "cachePrice": "¥1.34",
-      "inputPrice": "¥13.42",
-      "outputPrice": "¥67.12",
+      "inputPrice": "¥13.41",
+      "outputPrice": "¥67.05",
       "score": 66.8
     },
     {
@@ -380,8 +380,8 @@
       "evidenceCount": 29,
       "evidenceStatus": "覆盖78%",
       "cachePrice": "¥1.01",
-      "inputPrice": "¥8.39",
-      "outputPrice": "¥28.53",
+      "inputPrice": "¥8.38",
+      "outputPrice": "¥28.5",
       "score": 65.7
     },
     {
@@ -394,7 +394,7 @@
       "evidenceStatus": "覆盖82%",
       "cachePrice": "¥0.2",
       "inputPrice": "¥6.71",
-      "outputPrice": "¥20.14",
+      "outputPrice": "¥20.12",
       "score": 64.9
     },
     {
@@ -405,9 +405,9 @@
       "releaseDate": "2026-09-21",
       "evidenceCount": 41,
       "evidenceStatus": "覆盖100%",
-      "cachePrice": "¥3.36",
-      "inputPrice": "¥13.42",
-      "outputPrice": "¥40.27",
+      "cachePrice": "¥3.35",
+      "inputPrice": "¥13.41",
+      "outputPrice": "¥40.23",
       "score": 64.7
     },
     {
@@ -433,7 +433,7 @@
       "evidenceStatus": "覆盖74%",
       "cachePrice": "¥0.0268",
       "inputPrice": "¥0.67",
-      "outputPrice": "¥3.36",
+      "outputPrice": "¥3.35",
       "score": 64.3
     },
     {
@@ -459,7 +459,7 @@
       "evidenceStatus": "覆盖96%",
       "cachePrice": "¥0.0671",
       "inputPrice": "¥0.67",
-      "outputPrice": "¥3.36",
+      "outputPrice": "¥3.35",
       "score": 64.2
     },
     {
@@ -484,8 +484,8 @@
       "evidenceCount": 34,
       "evidenceStatus": "覆盖89%",
       "cachePrice": "¥1.01",
-      "inputPrice": "¥10.07",
-      "outputPrice": "¥50.34",
+      "inputPrice": "¥10.06",
+      "outputPrice": "¥50.29",
       "score": 63.8
     },
     {
@@ -522,9 +522,9 @@
       "releaseDate": "2026-04-23",
       "evidenceCount": 16,
       "evidenceStatus": "覆盖48%",
-      "cachePrice": "¥3.36",
-      "inputPrice": "¥33.56",
-      "outputPrice": "¥201.35",
+      "cachePrice": "¥3.35",
+      "inputPrice": "¥33.53",
+      "outputPrice": "¥201.15",
       "score": 63.6
     },
     {
@@ -536,8 +536,8 @@
       "evidenceCount": 22,
       "evidenceStatus": "覆盖56%",
       "cachePrice": "¥1.34",
-      "inputPrice": "¥13.42",
-      "outputPrice": "¥80.54",
+      "inputPrice": "¥13.41",
+      "outputPrice": "¥80.46",
       "score": 63.4
     },
     {
@@ -574,9 +574,9 @@
       "releaseDate": "2026-08-12",
       "evidenceCount": 25,
       "evidenceStatus": "覆盖67%",
-      "cachePrice": "¥3.36",
-      "inputPrice": "¥13.42",
-      "outputPrice": "¥40.27",
+      "cachePrice": "¥3.35",
+      "inputPrice": "¥13.41",
+      "outputPrice": "¥40.23",
       "score": 62.6
     },
     {
@@ -587,9 +587,9 @@
       "releaseDate": "2026-05-28",
       "evidenceCount": 20,
       "evidenceStatus": "覆盖56%",
-      "cachePrice": "¥3.36",
-      "inputPrice": "¥33.56",
-      "outputPrice": "¥167.8",
+      "cachePrice": "¥3.35",
+      "inputPrice": "¥33.53",
+      "outputPrice": "¥167.63",
       "score": 62.6
     },
     {
