@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 12,
   "evaluationCount": 41,
-  "sourceUpdatedAt": "12/18 02:05",
-  "syncedAt": "2026-12-17T22:26:10.285Z",
+  "sourceUpdatedAt": "12/18 08:05",
+  "syncedAt": "2026-12-18T00:57:47.611Z",
   "models": [
     {
       "rank": 1,
@@ -126,19 +126,6 @@
     },
     {
       "rank": 10,
-      "slug": "gemini-4-hydrogen",
-      "name": "Gemini 4 Hydrogen",
-      "provider": "Google",
-      "releaseDate": "2026-11-12",
-      "evidenceCount": 30,
-      "evidenceStatus": "覆盖82%",
-      "cachePrice": "¥0.5",
-      "inputPrice": "¥10.06",
-      "outputPrice": "¥50.29",
-      "score": 71.7
-    },
-    {
-      "rank": 11,
       "slug": "gpt-6-2-sol",
       "name": "GPT-6.2 Sol",
       "provider": "OpenAI",
@@ -148,6 +135,19 @@
       "cachePrice": "¥0.67",
       "inputPrice": "¥13.41",
       "outputPrice": "¥67.05",
+      "score": 71.6
+    },
+    {
+      "rank": 11,
+      "slug": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "releaseDate": "2026-11-12",
+      "evidenceCount": 30,
+      "evidenceStatus": "覆盖82%",
+      "cachePrice": "¥0.5",
+      "inputPrice": "¥10.06",
+      "outputPrice": "¥50.29",
       "score": 71.6
     },
     {
@@ -477,19 +477,6 @@
     },
     {
       "rank": 37,
-      "slug": "gemini-3-8-flash",
-      "name": "Gemini 3.8 Flash",
-      "provider": "Google",
-      "releaseDate": "2026-09-02",
-      "evidenceCount": 34,
-      "evidenceStatus": "覆盖89%",
-      "cachePrice": "¥1.01",
-      "inputPrice": "¥10.06",
-      "outputPrice": "¥50.29",
-      "score": 63.8
-    },
-    {
-      "rank": 38,
       "slug": "kimi-k-3",
       "name": "Kimi K3",
       "provider": "Moonshot AI",
@@ -499,6 +486,19 @@
       "cachePrice": "¥2",
       "inputPrice": "¥20",
       "outputPrice": "¥100",
+      "score": 63.8
+    },
+    {
+      "rank": 38,
+      "slug": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "provider": "Google",
+      "releaseDate": "2026-09-02",
+      "evidenceCount": 34,
+      "evidenceStatus": "覆盖89%",
+      "cachePrice": "¥1.01",
+      "inputPrice": "¥10.06",
+      "outputPrice": "¥50.29",
       "score": 63.8
     },
     {
@@ -642,7 +642,7 @@
       "cachePrice": "¥0.1",
       "inputPrice": "¥0.8",
       "outputPrice": "¥2.7",
-      "score": 62
+      "score": 62.1
     },
     {
       "rank": 50,
