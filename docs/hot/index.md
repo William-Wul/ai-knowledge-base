@@ -1,159 +1,159 @@
 ---
 title: AI 日报
-description: 2026-12-18 AI 行业精选 · 由 AIHOT 同步
-date: 2026-12-18
+description: 2026-12-19 AI 行业精选 · 由 AIHOT 同步
+date: 2026-12-19
 ---
 
-# 🔥 AI 日报 · 2026-12-18
+# 🔥 AI 日报 · 2026-12-19
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想
+## Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本
 
-Anthropic 发布 Claude Conjectures 项目，其生命科学团队用 Claude 智能体从 DNA 等数据中挖出数万个候选发现，首批公开数百条猜想，并提供最高 1 亿美元资助和 Claude credits 供科学家独立验证。其中 RNA 引导的 DNA 切割酶家族 FRIDGE 在智能体提出后仅两周即获团队实验验证，所有猜想仍需实验确认。
+Google 发布 Gemini Helium，面向高负载工作流、并行子智能体和复杂日常任务，默认思考档匹配 Gemini Hydrogen 最高智能分的同时输出 token 减少 40% 以上，xhigh 档编码回合最快快 2 倍。
 
 ## 🤖 模型发布/更新
 
-### 1. Mistral 发布 Mistral 5 Nano 与 Flash 预览版，与 NVIDIA 合作开源
+### 1. Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本
 
-Mistral 宣布 Mistral 5 家族（NemoChonks）预览版：Nano 为 95B 参数（7B 激活），可在单张 NVIDIA Hopper GPU 上运行；Flash 为 422B（24B 激活），AA Intelligence Index 得分 40.4，对标 DeepSeek、GLM 和 Qwen 的最新模型。
+Google 发布 Gemini Helium，面向高负载工作流、并行子智能体和复杂日常任务，默认思考档匹配 Gemini Hydrogen 最高智能分的同时输出 token 减少 40% 以上，xhigh 档编码回合最快快 2 倍。
 
-[阅读原文 →](https://mistral.ai/news/mistral-5/) · 来源：Mistral AI：News
+[阅读原文 →](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) · 来源：Google Blog：AI
 
-### 2. Meta 发布语音到语音模型 Muse Realtime Voice 并开放开发者使用
+### 2. OpenAI 发布 GPT-Live-1.2，语音模型原生支持全双工视频
 
-Meta 发布语音到语音模型 Muse Realtime Voice，用于驱动 AI 智能体的流畅对话，已接入 Muse 并通过 Meta Model API、LiveKit 和 Pipecat 开放给开发者。
+OpenAI 发布 GPT-Live-1.2，语音模型原生支持全双工视频，可同时听、说、看，并成为 Plus、Pro、Business 和 Enterprise 用户的 ChatGPT 默认语音模型。
 
-[阅读原文 →](https://research.meta.ai/blog/muse-realtime-voice) · 来源：Meta AI：Research Blog
+[阅读原文 →](https://openai.com/index/introducing-gpt-live-1-2) · 来源：OpenAI 官网动态
 
-### 3. 腾讯混元发布 Hy Image3.5 正式版图像生成与编辑模型
+### 3. Meta 发布 30B 开源多模态模型 Muse Glimmer 1.5，单张消费级 GPU 可本地运行
 
-腾讯混元发布 Hy Image3.5 正式版，相比 9 月的 preview 版提升了文生图与图生图的可控性、一致性和图像质量，新增视觉指代、透明图生成和组图生成功能，并支持更多小语种。腾讯云 API 生成 2K 图像定价为中国 0.2 元/张、国际 0.032USD/张；官方同时表示该模型在指令遵循和画面美感方面与 GPT-Image 2.6-sunburst-max 仍有差距。
+Meta 发布 30B 参数稠密多模态模型 Muse Glimmer 1.5，以 Apache 2.0 开源权重，在单张消费级 GPU 上实现同类最佳 Agentic 和编码性能，官方称达到此前需要数千亿参数模型才有的水平。
 
-[阅读原文 →](https://hunyuan.tencent.com/research/100154?langVersion=zh) · 来源：腾讯混元：Research
+[阅读原文 →](https://research.meta.ai/blog/muse-glimmer-1-5) · 来源：Meta AI：Research Blog
 
-### 4. Meta Muse Video 2 登顶 Artificial Analysis 六个视频榜单中的五项第一
+### 4. Gemini Helium 全球推送，覆盖 Gemini App、搜索 AI Mode、Workspace 和开发者 API
 
-Artificial Analysis 报告 Meta 的 Muse Video 2 在其六个视频榜单中的五个排名第一，Text to Video with audio 超过次优模型 50 Elo 以上。
+Google AI 宣布 Gemini Helium 当日起向全球推送。
 
-[阅读原文 →](https://x.com/ArtificialAnlys/status/2133359406905761985) · 来源：X：Artificial Analysis (@ArtificialAnlys)
+[阅读原文 →](https://x.com/GoogleAI/status/2133964673212895362) · 来源：X：Google AI (@GoogleAI)
+
+### 5. Google DeepMind 推出 Gemini 新模型，成为 Gemini agent 默认模型
+
+Google DeepMind 宣布新模型上线，配备 minimal thinking level 以更快处理简单请求，代码编辑更干净、分析更锐利。该模型在 Gemini App 中更擅长多步任务，现已成为 Gemini agent 的默认模型，并正在 Gemini API、Google AI Studio、Google Antigravity 及通过 API 提供的 Gemini for business 中推出。详情与可用性见 https://goo.gle/4a3M01z
+
+[阅读原文 →](https://x.com/GoogleDeepMind/status/2133963961175314607) · 来源：X：Google DeepMind (@GoogleDeepMind)
 
 ---
 
 ## 🚀 产品发布/更新
 
-### 1. Thinking Machines Lab 发布实时交互模型 Inkling Interaction
+### 1. OpenAI 介绍 ChatGPT iOS 和 Android 实时视频对话的使用方法
 
-Thinking Machines Lab 开放 Inkling Interaction 供试用，该模型基于 Inkling 2 家族（约 410B 总参数、约 11.6B 激活参数），主打交互本身具备智能与并行输出。
+OpenAI 介绍 ChatGPT 移动端实时视频功能的使用方法：在 iOS 或 Android 上发起语音对话后，点击右上角视频图标即可开启，之后可就摄像头看到的任何内容与 ChatGPT 对话。对 Plus、Pro 和 Business 用户，开启视频不会更快消耗使用额度。
 
-[阅读原文 →](https://thinkingmachines.ai/news/inkling-interaction/) · 来源：Thinking Machines Lab：News
-
-### 2. Vercel AI Gateway 上线 Google Gemini Live 1 与 Gemini Live Duplex 1
-
-Vercel 宣布 Google 的 Gemini Live 1 和 Gemini Live Duplex 1 已在 AI Gateway 上线，两款均为实时音视频对话模型，支持超过 2,000 个表现力语音、摄像头和屏幕理解、自动隐式上下文缓存、Google Search grounding 和 SynthID 音频水印。
-
-[阅读原文 →](https://vercel.com/changelog/gemini-live-1-and-gemini-live-duplex-1-now-available-on-ai-gateway) · 来源：Vercel AI 动态
-
-### 3. Factory 在 Workstreams 中推出自主多智能体研究功能 Autoresearch
-
-Factory 在 Workstreams 中推出 Autoresearch，一个面向自主多智能体研究的系统，通过 orchestrator 拆分任务、并行验证假设并管理预算。
-
-[阅读原文 →](https://factory.com/news/autoresearch) · 来源：Factory 研究 / 产品
-
----
-
-## 🌐 行业动态
-
-### 1. Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想
-
-Anthropic 发布 Claude Conjectures 项目，其生命科学团队用 Claude 智能体从 DNA 等数据中挖出数万个候选发现，首批公开数百条猜想，并提供最高 1 亿美元资助和 Claude credits 供科学家独立验证。其中 RNA 引导的 DNA 切割酶家族 FRIDGE 在智能体提出后仅两周即获团队实验验证，所有猜想仍需实验确认。
-
-[阅读原文 →](https://x.com/DarioAmodei/status/2133656852638634030) · 来源：X：Dario Amodei (@DarioAmodei)
-
-### 2. 美国参议院要求 Nvidia 董事会明年 1 月就芯片走私指控公开作证
-
-参议院银行委员会两党领导人致信要求 Nvidia 董事长 Harvey Jones 及国家安全委员会成员明年 1 月出席公开听证，就其先进 AI 芯片被走私流入中国的指控作证，若拒绝将发传票强制到庭。
-
-[阅读原文 →](https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/) · 来源：TechCrunch：AI
-
-### 3. Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责
-
-MIT 数学家 Andrew Sutherland 独立验证了 Anthropic 数学家 Levent Alpöge 及匿名同事借助 Claude 完成的 41 项数学命题证明，涉及 abc 猜想、扩展黎曼猜想、Vojta 猜想等，15 个 Lean 工程共 14577554 行代码，全部通过 Lean 内核及多个独立检查器验证。
-
-[阅读原文 →](https://www.ithome.com/1/043/583.htm) · 来源：IT之家·人工智能
-
-### 4. 报告揭露经台湾向中国走私 12 亿美元被禁 Nvidia Blackwell Ultra 芯片的管道
-
-据 CBS News 审阅的外交电报，调查人员在 18 个月内记录了至少 12 亿美元芯片经台湾周边网络走私至中国，其中包括被全面禁运的 Nvidia Blackwell Ultra 处理器，交易商使用空壳公司、多层中间商和伪造数据中心货运文件规避管制。
-
-[阅读原文 →](https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/) · 来源：The Decoder：AI News
+[阅读原文 →](https://x.com/OpenAI/status/2133960985832759588) · 来源：X：OpenAI (@OpenAI)
 
 ---
 
 ## 📚 论文研究
 
-### 1. Anthropic 发布 Claude Conjectures：Claude 智能体产出数百条生物学猜想并开放目录
+### 1. Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破
 
-Anthropic 发布 Claude Conjectures，其分子生物学团队与数千个 Claude 智能体协作，从公开基因组与蛋白质数据中做出数万个候选发现，并精选数百条猜想开放成目录，供研究者查看证据并开展验证。
+Google Research 发布博客，介绍基于 Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Neon 的多智能体系统 Cogentic 在数学与理论计算机科学多项开放问题上取得进展。
 
-[阅读原文 →](https://www.anthropic.com/conjectures) · 来源：Anthropic：Newsroom
+[阅读原文 →](https://research.google/blog/mathematical-proof-discovery-with-gemini/) · 来源：Google Research：Blog
+
+### 2. Google DeepMind 用 AlphaProof Code 对 Signal 加密代码完成机器码级形式化验证
+
+Google DeepMind 发布论文，用 AlphaProof Code 数学证明 Signal 的加密有效，即只有发送方和接收方能读取消息，即使攻击者控制网络和 Signal 服务器。
+
+[阅读原文 →](https://x.com/rohanpaul_ai/status/2133782186000310464) · 来源：X：Rohan Paul (@rohanpaul_ai)
+
+### 3. Google 论文指出欧盟 DMA 搜索数据共享的匿名化措施无法保护用户隐私
+
+Google Research 发布论文《How Not to Anonymize Search Logs》，评估欧盟委员会针对 DMA 要求的搜索数据匿名化技术措施，结论是不足以保护用户隐私。
+
+[阅读原文 →](https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/) · 来源：Google Research：Blog
+
+---
+
+## 💡 技巧与观点
+
+### 1. 卡兹克分享用 GPT-6.3 Astra 配合 Blender 复原圆明园的完整工作流
+
+卡兹克完整分享其用 GPT-6.3 Astra 通过 3D 建模复原圆明园的工作流，此前相关视频在单视频号获得近千万播放并登上微博热搜第一。文章给出两段可直接复用的 Prompt，并总结实例化将 Blender 采样内存从 33GB 降到 2GB、模块化工程、自动化性能检查、先糙后精渲染及渲染农场等踩坑经验；作者强调复原的功劳 90% 属于圆明园研究者，并向郭黛姮先生及各研究团队致意。
+
+[阅读原文 →](https://mp.weixin.qq.com/s/S6P9gXTWy1r9B7qc46KfTQ) · 来源：公众号：数字生命卡兹克
+
+### 2. OpenAI 解析 ChatGPT Intelligent UI 的构建过程
+
+OpenAI 发文解析如何为 ChatGPT 构建 Intelligent UI，一种可为每个答案生成专属交互界面的响应系统，被称为 ChatGPT 响应系统自上线以来最大更新之一。
+
+[阅读原文 →](https://openai.com/index/how-we-built-intelligent-ui) · 来源：OpenAI 官网动态
+
+### 3. Jan Leike 转发 Neel Nanda 从 Google 辞职：AI 发展过快，需放缓开发、加快安全
+
+Jan Leike 转发 Neel Nanda 的动态：Nanda 今日从 Google 辞职，此前领导可解释性团队 3 年，认为该领域无法及时解决 AI 安全与可解释性问题，AI 发展过快，亟需放缓开发、加快安全研究，并将转向争取时间的工作。Leike 评价称这是对齐与安全研究同事中越来越普遍的情绪。
+
+[阅读原文 →](https://x.com/janleike/status/2134043129854714321) · 来源：X：Jan Leike (@janleike)
 
 ---
 
 ## 📌 快讯
 
-### 1. OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现
+### 1. Transluce 调查美国劳工部网站遭入侵及两起疑似 AI Agent 攻击企业事件
 
-[阅读原文 →](https://www.ithome.com/1/043/225.htm) · 来源：IT之家·人工智能
+[阅读原文 →](https://transluce.org/investigations/department-of-labor-compromise) · 来源：Transluce
 
-### 2. 前 OpenAI 与 Anthropic 研究员宣誓指称两家公司为竞争放宽安全标准
+### 2. OpenAI 发布研究：测量人类对智能体主导 AI 研究的监督能力
 
-[阅读原文 →](https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/) · 来源：TechCrunch：AI
+[阅读原文 →](https://openai.com/index/human-oversight-of-ai-research) · 来源：OpenAI 官网动态
 
-### 3. Claude Desktop 推出 Quick write 语音听写 beta，可在其他应用中口述输入
+### 3. Claude Sheets 正式全量开放，新增连接刷新与动态场景功能
 
-[阅读原文 →](https://claude.com/changelog/dictate-with-quick-write) · 来源：Claude 应用发布说明
+[阅读原文 →](https://claude.com/changelog/claude-sheets-is-generally-available) · 来源：Claude 应用发布说明
 
-### 4. Databricks 介绍 Omnigent 五项新功能如何驱动 700 多个软件工厂
+### 4. Vercel AI Gateway 上线 Seedance 2.6 视频模型
 
-[阅读原文 →](https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent) · 来源：Databricks：Blog
+[阅读原文 →](https://vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway) · 来源：Vercel AI 动态
 
-### 5. Claude 桌面端推出 quick write 语音输入 beta，并新增实时翻译和更多语音语言
+### 5. OpenAI 发布 GPT-Live-1.2 系统卡，评其生物化学能力为 High
 
-[阅读原文 →](https://claude.com/blog/talk-instead-of-type) · 来源：Claude：Blog
+[阅读原文 →](https://deploymentsafety.openai.com/gpt-live-1-2) · 来源：OpenAI：部署安全与系统卡
 
-### 6. Suno 发布 Spin 实时改歌功能，iOS 与 Android 端已可用
+### 6. OpenAI 发布 ChatGPT for Marketing 插件，连接营销团队现有工具
 
-[阅读原文 →](https://suno.com/blog/start-a-spin-a-new-way-to-create-on-suno) · 来源：Suno：Blog
+[阅读原文 →](https://openai.com/index/market-beyond-your-means) · 来源：OpenAI 官网动态
 
-### 7. Google DeepMind 发布开源多模态嵌入模型 EmbeddingGemma for Biomedicine
+### 7. GPT-6.3 Astra (Medium) 上架 Arena，限时开放 Direct Mode 测试
 
-[阅读原文 →](https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/) · 来源：Google Blog：AI
+[阅读原文 →](https://x.com/arena/status/2134006040937337336) · 来源：X：Arena (@arena)
 
-### 8. Anthropic 总结六家团队评测新模型的四个最佳实践
+### 8. Grok Build 新增 macOS 虚拟机与 Android 模拟器支持
 
-[阅读原文 →](https://claude.com/blog/how-teams-evaluate-new-models) · 来源：Claude：Blog
+[阅读原文 →](https://grok.com/news/grok-build-adds-mac-vms) · 来源：Grok：News
 
-### 9. Perplexity CLI 以 60 分并列 Artificial Analysis 编码智能体指数榜首
+### 9. Thinking Machines Lab 发布 TinkerBench：衡量 Agent 在微调任务上的表现
 
-[阅读原文 →](https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index) · 来源：Artificial Analysis 完整文章
+[阅读原文 →](https://thinkingmachines.ai/news/tinkerbench/) · 来源：Thinking Machines Lab：News
 
-### 10. 斯坦福研究调查1853名美国聊天机器人用户 发现收益与代价并存
+### 10. Anthropic 员工分享 Claude Code 本地规划加云端执行的混合工作流
 
-[阅读原文 →](https://hai.stanford.edu/news/most-americans-who-use-ai-chatbots-say-theyre-benefiting) · 来源：Stanford HAI News
+[阅读原文 →](https://x.com/adocomplete/status/2134000754390171915) · 来源：X：Ado Kukic (@adocomplete)
 
 ---
 
 ## 📅 往期日报
 
+- [2026-12-18](./2026-12-18) — Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想
 - [2026-12-17](./2026-12-17) — Google 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1
 - [2026-12-16](./2026-12-16) — Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作
 - [2026-12-15](./2026-12-15) — OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面
 - [2026-12-14](./2026-12-14) — 数学教授评 OpenAI 扩展黎曼猜想证明：像超人类 AI 营造的迷幻梦境
 - [2026-12-13](./2026-12-13) — OpenAI 11月营收目标大面积未达成，增长明显放缓
-- [2026-12-12](./2026-12-12) — OpenAI 发布旗舰模型 GPT-6.3 Astra
 
 [查看全部往期日报 →](./archive)
 
