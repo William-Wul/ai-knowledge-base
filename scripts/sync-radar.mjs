@@ -793,7 +793,9 @@ async function fetchBaiduBoard(tab, sourceId, { skipTop = true, limit = 22 } = {
     const heatNum = typeof it.hotScore === 'object' ? Number(it.hotScore?.value || 0) : Number(it.hotScore || 0)
     const desc = Array.isArray(it.desc) ? it.desc.filter(Boolean).join(' · ') : (it.desc || '')
     const rawImg = typeof it.img === 'string' ? it.img : ''
-    return makeItem(sourceId, idx + 1, title, it.url || `https://www.baidu.com/s?wd=${encodeURIComponent(title)}`, {
+    // 统一给桌面端清爽百度搜索链接，避免在电脑上点开 m.baidu.com 移动窄版页面
+    const desktopUrl = `https://www.baidu.com/s?wd=${encodeURIComponent(it.query || title)}`
+    return makeItem(sourceId, idx + 1, title, desktopUrl, {
       heatText: formatHeat(heatNum),
       heatNum,
       image: rawImg,
@@ -898,6 +900,9 @@ export function clusterWaves(waveItems) {
     const heatScore = Number((raw <= 78 ? raw : 78 + 21.5 * (1 - Math.exp(-(raw - 78) / 36))).toFixed(1))
 
     const lead = c.items[0]
+    // 多平台热浪优先把主跳转链接指向深度文字/讨论平台（知乎问题 > 维基百科 > 一手报道 > 微博 > 百度 > 短视频搜索页）
+    const deepRank = id => (id === 'aihot' || id === 'zhihu' || id === 'zhwiki_hot' ? 4 : id === 'weibo' ? 3 : id.startsWith('baidu') ? 2 : 1)
+    const bestLinkItem = [...c.items].sort((a, b) => deepRank(b.sourceId) - deepRank(a.sourceId) || a.rank - b.rank)[0] || lead
     const bestImg = c.items.find(x => x.image)?.image || ''
     return {
       cacheKey: lead.sourceId === 'aihot' ? lead.cacheKey : `wave::${c.anchorFeat.compact.slice(0, 32)}`,
@@ -907,7 +912,7 @@ export function clusterWaves(waveItems) {
       sourceId: lead.sourceId,
       sourceName: lead.sourceName,
       title: c.title,
-      url: lead.url,
+      url: bestLinkItem.url,
       heatText: lead.heatText,
       heatScore,
       crossCount,

@@ -215,13 +215,16 @@ test('选题画廊隐蔽安全、门禁拦截未授权加载、横向四列瀑�
   await new Promise(r => setTimeout(r, 30))
   assert.equal(locked.getFetchCalls(), 1)
 
-  // 2. 验证今日画廊横向四列瀑布流、零重复与五大视图切换
+  // 2. 验证今日画廊横向四列瀑布流、卡片一键直达原文链接（无 m.baidu 窄版）、零重复与五大视图切换
   const { els, navBtns } = makeHarness(false)
   await new Promise(r => setTimeout(r, 30))
   const galleryHtml = els.get('main-content').innerHTML
   assert.ok(galleryHtml.includes('hero-spread'))
   assert.ok(galleryHtml.includes('masonry-col'))
-  const renderedKeys = [...galleryHtml.matchAll(/data-open="([^"]+)"/g)].map(m => m[1])
+  assert.ok(galleryHtml.includes('class="card-hit-link"'))
+  assert.ok(!galleryHtml.includes('https://m.baidu.com/'), '移动端百度链接应自动转为桌面版')
+  const renderedKeys = [...galleryHtml.matchAll(/class="card-hit-link"[^>]*data-read="([^"]+)"/g)].map(m => m[1])
+  assert.ok(renderedKeys.length >= 10, '每张卡片均应具备一键直达原文链接')
   assert.equal(new Set(renderedKeys).size, renderedKeys.length, '画廊首屏不应出现重复展示条目')
 
   for (const [idx, expected] of [

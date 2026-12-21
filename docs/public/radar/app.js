@@ -1,6 +1,7 @@
 (function(){
   const FAV_KEY = 'radar_saved_ideas_v2';
   const DONE_KEY = 'radar_done_keys_v1';
+  const READ_KEY = 'radar_read_keys_v1';
 
   const state = {
     latest: null,
@@ -13,6 +14,7 @@
     query: '',
     favs: loadJsonList(FAV_KEY),
     doneKeys: new Set(loadJsonList(DONE_KEY)),
+    readKeys: new Set(loadJsonList(READ_KEY)),
     visibleList: [],
     lightboxIdx: -1,
     focusCalDate: '',
@@ -38,8 +40,37 @@
   }
   function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(state.favs)); } catch {} }
   function saveDone() { try { localStorage.setItem(DONE_KEY, JSON.stringify([...state.doneKeys])); } catch {} }
+  function saveRead() { try { localStorage.setItem(READ_KEY, JSON.stringify([...state.readKeys].slice(-400))); } catch {} }
   function isFaved(key) { return state.favs.some(f => f.cacheKey === key); }
   function isDone(key) { return state.doneKeys.has(key); }
+  function isRead(key) { return state.readKeys.has(key); }
+
+  // 把移动端百度 m.baidu.com 链接统一转为桌面端清爽版，且多源热浪优先跳知乎/维基/一手深度原文而非短视频搜索页
+  function deepUrlRank(url) {
+    const u = String(url || '');
+    if (!u) return 0;
+    if (/zhihu\.com\/question|wikipedia\.org\/wiki|ithome\.com|36kr\.com|arxiv\.org|github\.com|bilibili\.com\/video|youtube\.com|goodcase\.ai|quantamagazine|nautil\.us|publicdomainreview|ourworldindata|nasa\.gov/.test(u)) return 5;
+    if (/weibo\.com/.test(u)) return 3;
+    if (/baidu\.com/.test(u)) return 2;
+    return 1;
+  }
+
+  function normalizeReadUrl(rawUrl) {
+    const s = String(rawUrl || '').trim();
+    if (!s) return '';
+    const m = s.match(/^https?:\/\/m\.baidu\.com\/s\?(?:[^#]*?&)?(?:word|wd)=([^&#]+)/i);
+    if (m) return `https://www.baidu.com/s?wd=${m[1]}`;
+    return s;
+  }
+
+  function bestOriginalUrl(it) {
+    const candidates = [it.url, ...(Array.isArray(it.mentions) ? it.mentions.map(m => m.url) : [])]
+      .map(normalizeReadUrl)
+      .filter(Boolean);
+    if (!candidates.length) return '#';
+    candidates.sort((a, b) => deepUrlRank(b) - deepUrlRank(a));
+    return candidates[0];
+  }
 
   function showToast(msg) {
     const el = $('toast');
@@ -195,14 +226,18 @@
   function renderHeroPlate(it, isLead) {
     const faved = isFaved(it.cacheKey);
     const done = isDone(it.cacheKey);
+    const read = isRead(it.cacheKey);
     const badge = renderTrendBadge(it);
+    const targetUrl = bestOriginalUrl(it);
     const vTitle = it.videoTitle && it.videoTitle !== it.zhTitle ? `🎬 备选片名：《${it.videoTitle.replace(/^[《「]|[》」]$/g, '')}》` : '';
     return `
-      <article class="hero-plate ${isLead ? 'lead' : ''} ${it.image ? '' : 'img-failed'}" data-open="${esc(it.cacheKey)}">
+      <article class="hero-plate ${isLead ? 'lead' : ''} ${it.image ? '' : 'img-failed'}">
+        <a class="card-hit-link" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer" data-read="${esc(it.cacheKey)}" aria-label="${esc(it.zhTitle || it.title)}（新窗口打开原文）"></a>
         ${it.image ? `<img src="${esc(it.image)}" ${it.fallbackImage ? `data-fallback="${esc(it.fallbackImage)}"` : ''} alt="" referrerpolicy="no-referrer">` : ''}
         <div class="hero-actions ${faved ? 'has-fav' : ''}">
           <button class="glass-btn ${faved ? 'faved' : ''}" type="button" data-fav="${esc(it.cacheKey)}">${faved ? '★ 已藏' : '☆ 收藏'}</button>
           <button class="glass-btn" type="button" data-copy="${esc(it.cacheKey)}">复制开拍</button>
+          <button class="glass-btn" type="button" data-open="${esc(it.cacheKey)}" title="展开大图与趋势详情">详情</button>
           <button class="glass-btn ${done ? 'done' : ''}" type="button" data-done="${esc(it.cacheKey)}" title="标记已拍或略过">${done ? '✓ 已拍' : '略过'}</button>
         </div>
         <div class="hero-content">
@@ -213,8 +248,9 @@
             <span>${esc(it.domain)}</span>
             ${it.heatText ? `<span>· ${esc(it.heatText)}</span>` : ''}
             ${badge}
+            ${read ? `<span class="t-badge" style="background:rgba(255,255,255,0.14);color:#ddd">已看</span>` : ''}
           </div>
-          <h2 class="hero-title">${esc(it.zhTitle || it.title)}</h2>
+          <h2 class="hero-title">${esc(it.zhTitle || it.title)}<span class="jump-arrow">↗</span></h2>
           ${vTitle ? `<div class="hero-vtitle">${esc(vTitle)}</div>` : ''}
           ${isLead && it.insight ? `<p class="hero-insight">${esc(it.insight)}</p>` : ''}
           ${isLead && it.angle ? `<div class="hero-angle">${esc(it.angle)}</div>` : ''}
@@ -226,33 +262,44 @@
   function renderPin(it) {
     const faved = isFaved(it.cacheKey);
     const done = isDone(it.cacheKey);
+    const read = isRead(it.cacheKey);
     const hasImg = Boolean(it.image);
+    const targetUrl = bestOriginalUrl(it);
     const statLabel = it.heatText || (it.tag && it.tag !== it.sourceName ? it.tag : '');
     const badge = renderTrendBadge(it);
     const vTitle = it.videoTitle && it.videoTitle !== it.zhTitle ? `🎬 《${it.videoTitle.replace(/^[《「]|[》」]$/g, '')}》` : '';
+
+    const extraMentions = Array.isArray(it.mentions) && it.mentions.length > 1
+      ? `<div class="pin-mentions">${it.mentions.slice(0, 4).map(m =>
+          `<a class="pin-m-chip" href="${esc(normalizeReadUrl(m.url))}" target="_blank" rel="noopener noreferrer" data-read="${esc(it.cacheKey)}">${esc(m.sourceName)}${m.rank ? ` #${m.rank}` : ''} ↗</a>`
+        ).join('')}</div>`
+      : '';
 
     const posterBlock = extraCls => `
       <div class="pin-poster ${extraCls}">
         <div class="pin-poster-top">
           <span class="pin-poster-domain">${esc(it.sourceName)} · ${esc(it.domain)}</span>
           <span class="pin-poster-actions">
-            <button class="mini-act-btn ${faved ? 'faved' : ''}" type="button" data-fav="${esc(it.cacheKey)}">${faved ? '★' : '☆'}</button>
+            <button class="mini-act-btn ${faved ? 'faved' : ''}" type="button" data-fav="${esc(it.cacheKey)}" title="收藏">${faved ? '★' : '☆'}</button>
             <button class="mini-act-btn" type="button" data-copy="${esc(it.cacheKey)}">复制</button>
+            <button class="mini-act-btn" type="button" data-open="${esc(it.cacheKey)}" title="查看趋势与详情">详情</button>
             <button class="mini-act-btn" type="button" data-done="${esc(it.cacheKey)}" title="标记已拍或略过">${done ? '✓' : '×'}</button>
           </span>
         </div>
-        <h3 class="pin-poster-title">${esc(it.zhTitle || it.title)}</h3>
+        <h3 class="pin-poster-title">${esc(it.zhTitle || it.title)}<span class="jump-arrow">↗</span></h3>
       </div>
     `;
 
     return `
-      <article class="pin ${done ? 'is-done' : ''}" data-open="${esc(it.cacheKey)}">
+      <article class="pin ${done ? 'is-done' : ''}">
+        <a class="card-hit-link" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer" data-read="${esc(it.cacheKey)}" aria-label="${esc(it.zhTitle || it.title)}（新窗口打开原文）"></a>
         ${hasImg ? `
           <div class="pin-media">
             <img src="${esc(it.image)}" ${it.fallbackImage ? `data-fallback="${esc(it.fallbackImage)}"` : ''} alt="" loading="lazy" referrerpolicy="no-referrer">
             <div class="pin-hover-bar ${faved ? 'has-fav' : ''}">
               <button class="glass-btn ${faved ? 'faved' : ''}" type="button" data-fav="${esc(it.cacheKey)}" title="收藏">${faved ? '★' : '☆'}</button>
               <button class="glass-btn" type="button" data-copy="${esc(it.cacheKey)}">复制</button>
+              <button class="glass-btn" type="button" data-open="${esc(it.cacheKey)}" title="放大图片与趋势详情">详情</button>
               <button class="glass-btn ${done ? 'done' : ''}" type="button" data-done="${esc(it.cacheKey)}" title="标记已拍/略过">${done ? '✓' : '×'}</button>
             </div>
             ${statLabel ? `<span class="pin-stat num">${esc(statLabel)}</span>` : ''}
@@ -262,12 +309,13 @@
         <div class="pin-caption">
           <div class="pin-meta">
             <span>${esc(it.sourceName)} · ${esc(it.domain)}</span>
-            <span class="pin-meta-right">${badge}<span>${esc(it.emotion || '')}</span></span>
+            <span class="pin-meta-right">${read ? `<span class="read-tag">已看</span>` : ''}${badge}<span>${esc(it.emotion || '')}</span></span>
           </div>
-          ${hasImg ? `<h3 class="pin-title">${esc(it.zhTitle || it.title)}</h3>` : ''}
+          ${hasImg ? `<h3 class="pin-title">${esc(it.zhTitle || it.title)}<span class="jump-arrow">↗</span></h3>` : ''}
           ${vTitle ? `<div class="pin-vtitle">${esc(vTitle)}</div>` : ''}
           ${it.insight ? `<p class="pin-insight">${esc(it.insight)}</p>` : ''}
           ${it.angle ? `<div class="pin-angle">${esc(it.angle)}</div>` : ''}
+          ${extraMentions}
         </div>
       </article>
     `;
@@ -758,8 +806,20 @@
     }
     const srcBtn = e.target.closest('[data-src]');
     if (srcBtn) { state.sourceFilter = srcBtn.dataset.src; render(); return; }
+    const readLink = e.target.closest('[data-read]');
+    if (readLink) {
+      const k = readLink.dataset.read;
+      if (k && !state.readKeys.has(k)) {
+        state.readKeys.add(k);
+        saveRead();
+        setTimeout(() => render(), 60);
+      }
+      return;
+    }
     const openEl = e.target.closest('[data-open]');
     if (openEl) {
+      e.preventDefault();
+      e.stopPropagation();
       const idx = state.visibleList.findIndex(x => x.cacheKey === openEl.dataset.open);
       if (idx >= 0) { state.lightboxIdx = idx; renderLightbox(); }
     }

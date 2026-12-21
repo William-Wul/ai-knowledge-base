@@ -260,6 +260,30 @@ html[data-theme="light"] .ailinkstart-gate__logo, html[data-theme="light"] .aili
   align-items: flex-end;
   isolation: isolate;
   border: 1px solid var(--line);
+  transition: border-color .2s, transform .2s;
+}
+.hero-plate:hover { border-color: rgba(126, 203, 160, 0.45); }
+.card-hit-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.hero-content { position: relative; z-index: 2; pointer-events: none; }
+.hero-actions { z-index: 4; }
+.hero-plate:hover .hero-title { color: #d7f5e3; }
+.jump-arrow {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.82em;
+  opacity: 0.55;
+  margin-left: 4px;
+  transition: transform .18s, opacity .18s;
+}
+.hero-plate:hover .jump-arrow,
+.pin:hover .jump-arrow {
+  opacity: 1;
+  color: var(--accent);
+  transform: translate(2px, -2px);
 }
 .hero-plate.lead { min-height: 468px; }
 .hero-plate img {
@@ -484,9 +508,49 @@ html[data-theme="light"] .ailinkstart-gate__logo, html[data-theme="light"] .aili
 }
 .pin:hover {
   transform: translateY(-2px);
-  border-color: var(--line-strong);
+  border-color: var(--accent);
+}
+.pin:hover .pin-title,
+.pin:hover .pin-poster-title {
+  color: var(--accent);
 }
 .pin.is-done { opacity: 0.48; }
+.pin-hover-bar,
+.pin-poster-actions,
+.pin-mentions {
+  position: relative;
+  z-index: 3;
+}
+.pin-hover-bar { position: absolute; }
+.read-tag {
+  font-size: 10.5px;
+  padding: 0.5px 6px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+}
+.pin-mentions {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pin-m-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  transition: border-color .15s, color .15s;
+}
+.pin-m-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .pin-media {
   position: relative;
   overflow: hidden;
@@ -1097,7 +1161,7 @@ footer {
 </main>
 
 <footer>
-  <span>选题画廊 · 点击任意作品看高清大图、备选片名、9:16 切口与原出处（支持键盘 ← → 翻页）</span>
+  <span>选题画廊 · 单击任意卡片直接新窗口打开原文深度阅读（右上角「详情」可放大配图与看趋势线）</span>
   <span>每日三轮热点追踪 · 桌面可视化与 AI 竖屏创作流专用</span>
 </footer>
 
