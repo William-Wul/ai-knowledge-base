@@ -16,7 +16,9 @@
     "sync:hot": "node scripts/sync-aihot.mjs",
     "sync:leaderboard": "node scripts/sync-leaderboard.mjs",
     "sync:radar": "node scripts/sync-radar.mjs",
+    "radar:serve": "node scripts/serve-radar.mjs",
     "radar:passwd": "node scripts/set-radar-password.mjs",
+    "radar:bind-sync": "node scripts/bind-radar-sync.mjs",
     "check:online": "node scripts/check-site-health.mjs",
     "cases:generate": "node scripts/generate-practice-cases.mjs"
   },

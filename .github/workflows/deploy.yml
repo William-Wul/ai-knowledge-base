@@ -40,9 +40,12 @@ jobs:
         run: |
           if git fetch origin radar-data --depth=1 2>/dev/null; then
             mkdir -p docs/.vitepress/dist/radar/data
-            git show origin/radar-data:latest.json > docs/.vitepress/dist/radar/data/latest.json
-            git show origin/radar-data:history.json > docs/.vitepress/dist/radar/data/history.json
-            echo "已合并 radar-data 分支最新快照"
+            for f in latest.json history.json preferences.json; do
+              if git cat-file -e "origin/radar-data:$f" 2>/dev/null; then
+                git show "origin/radar-data:$f" > "docs/.vitepress/dist/radar/data/$f"
+              fi
+            done
+            echo "已合并 radar-data 分支最新快照与导演偏好画像"
           else
             echo "radar-data 分支尚未初始化，沿用仓库内种子快照"
           fi

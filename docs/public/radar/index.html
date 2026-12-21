@@ -359,15 +359,16 @@ html[data-theme="light"] .ailinkstart-gate__logo, html[data-theme="light"] .aili
   top: 13px;
   right: 13px;
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
-  opacity: 0;
-  transition: opacity .2s;
+  opacity: 1;
+  z-index: 4;
 }
-.hero-plate:hover .hero-actions,
-.hero-actions.has-fav { opacity: 1; }
 .glass-btn {
   border: 1px solid rgba(255,255,255,0.22);
-  background: rgba(12,14,13,0.65);
+  background: rgba(12,14,13,0.68);
   color: #fff;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -375,10 +376,138 @@ html[data-theme="light"] .ailinkstart-gate__logo, html[data-theme="light"] .aili
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background .15s, border-color .15s, color .15s, transform .12s;
 }
-.glass-btn:hover { background: rgba(12,14,13,0.88); border-color: rgba(255,255,255,0.45); }
+.glass-btn:hover { background: rgba(12,14,13,0.9); border-color: rgba(255,255,255,0.48); }
 .glass-btn.faved { color: #f6cb78; border-color: rgba(246,203,120,0.58); }
 .glass-btn.done { color: #9ee0b8; border-color: rgba(126,203,160,0.55); }
+
+/* Three-Tier Interest Selector (很感兴趣 👍 / 感兴趣 ✓ / 不感兴趣 ✕) */
+.interest-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2.5px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+}
+.interest-pill-group.on-glass {
+  background: rgba(12, 14, 13, 0.72);
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.vote-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  height: 26px;
+  min-width: 28px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background .15s, color .15s, border-color .15s, transform .1s;
+  white-space: nowrap;
+}
+.vote-btn:active { transform: scale(0.94); }
+.vote-btn svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex: none;
+  display: block;
+}
+.interest-pill-group.on-glass .vote-btn {
+  color: rgba(246, 244, 239, 0.86);
+}
+.vote-btn[data-vote-level="love"]:hover {
+  color: var(--warm);
+  background: var(--warm-dim);
+}
+.vote-btn[data-vote-level="like"]:hover {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+.vote-btn[data-vote-level="dislike"]:hover {
+  color: var(--coral);
+  background: var(--coral-dim);
+}
+.vote-btn.is-active[data-vote-level="love"] {
+  color: var(--warm);
+  background: var(--warm-dim);
+  border-color: color-mix(in srgb, var(--warm) 52%, transparent);
+}
+.vote-btn.is-active[data-vote-level="like"] {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+}
+.vote-btn.is-active[data-vote-level="dislike"] {
+  color: var(--coral);
+  background: var(--coral-dim);
+  border-color: color-mix(in srgb, var(--coral) 52%, transparent);
+}
+.interest-pill-group.on-glass .vote-btn.is-active[data-vote-level="love"] {
+  color: #ffd485;
+  background: rgba(228, 181, 109, 0.26);
+  border-color: rgba(246, 203, 120, 0.65);
+}
+.interest-pill-group.on-glass .vote-btn.is-active[data-vote-level="like"] {
+  color: #a8f0c6;
+  background: rgba(126, 203, 160, 0.26);
+  border-color: rgba(126, 203, 160, 0.65);
+}
+.interest-pill-group.on-glass .vote-btn.is-active[data-vote-level="dislike"] {
+  color: #ffb2a3;
+  background: rgba(235, 133, 114, 0.28);
+  border-color: rgba(235, 133, 114, 0.65);
+}
+.lb-vote-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lb-vote-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all .15s;
+}
+.lb-vote-btn svg { width: 14px; height: 14px; flex: none; }
+.lb-vote-btn[data-vote-level="love"]:hover,
+.lb-vote-btn.is-active[data-vote-level="love"] {
+  color: var(--warm);
+  background: var(--warm-dim);
+  border-color: var(--warm);
+}
+.lb-vote-btn[data-vote-level="like"]:hover,
+.lb-vote-btn.is-active[data-vote-level="like"] {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+.lb-vote-btn[data-vote-level="dislike"]:hover,
+.lb-vote-btn.is-active[data-vote-level="dislike"] {
+  color: var(--coral);
+  background: var(--coral-dim);
+  border-color: var(--coral);
+}
 
 /* Trend Badges */
 .t-badge {
@@ -514,12 +643,126 @@ html[data-theme="light"] .ailinkstart-gate__logo, html[data-theme="light"] .aili
 .pin:hover .pin-poster-title {
   color: var(--accent);
 }
-.pin.is-done { opacity: 0.48; }
+.pin.is-done, .pin.is-disliked { opacity: 0.5; }
+.pin.is-loved { border-color: color-mix(in srgb, var(--warm) 46%, var(--line)); }
+.pin.is-liked { border-color: color-mix(in srgb, var(--accent) 42%, var(--line)); }
 .pin-hover-bar,
 .pin-poster-actions,
-.pin-mentions {
+.pin-mentions,
+.pin-foot {
   position: relative;
-  z-index: 3;
+  z-index: 4;
+}
+.pin-foot {
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pin-util-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pref-match-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6.5px;
+  border-radius: 999px;
+  color: var(--warm);
+  background: var(--warm-dim);
+  border: 1px solid color-mix(in srgb, var(--warm) 35%, transparent);
+}
+.taste-strip {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.taste-strip-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.taste-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8.5px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.taste-chip.up { background: var(--accent-dim); color: var(--accent); }
+.taste-chip.trait { background: var(--warm-dim); color: var(--warm); }
+.taste-chip.down { background: var(--coral-dim); color: var(--coral); }
+
+/* AI Preference Profile Modal */
+.pref-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.pref-stat-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+.pref-sec {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.pref-sec-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pref-note-input {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  font-size: 12.5px;
+  min-height: 54px;
+  resize: vertical;
+  outline: none;
+}
+.pref-note-input:focus { border-color: var(--accent); }
+.pref-sync-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.55;
 }
 .pin-hover-bar { position: absolute; }
 .read-tag {
@@ -1046,6 +1289,7 @@ footer {
   }
   function unlockGate() {
     window.__RADAR_AUTH_READY = true;
+    if (OWNER_GATE.encryptedSync) window.__RADAR_ENCRYPTED_SYNC = OWNER_GATE.encryptedSync;
     if (gate.parentNode) gate.parentNode.removeChild(gate);
     document.documentElement.style.overflow = '';
     window.dispatchEvent(new CustomEvent('radar:unlocked'));
@@ -1147,6 +1391,7 @@ footer {
         <input id="search-input" type="search" placeholder="搜片名、热点、切口…" autocomplete="off">
         <button class="search-x" id="search-clear" type="button" aria-label="清空">×</button>
       </div>
+      <button class="icon-btn" id="btn-prefs" type="button" title="查看与调整 AI 推送口味画像">口味画像<span class="num" id="cnt-prefs" style="margin-left:3px"></span></button>
       <button class="icon-btn" id="btn-sources" type="button">信源</button>
       <button class="icon-btn" id="btn-reload" type="button" title="拉取最新数据">↻</button>
       <button class="icon-btn" id="btn-theme" type="button" aria-label="切换暗室/米纸">◐</button>
@@ -1161,12 +1406,22 @@ footer {
 </main>
 
 <footer>
-  <span>选题画廊 · 单击任意卡片直接新窗口打开原文深度阅读（右上角「详情」可放大配图与看趋势线）</span>
+  <span>选题画廊 · 单击卡片直达原文阅读 · 点卡片下方 👍很感兴趣 / ✓感兴趣 / ✕不感兴趣 让 AI 自动调整后续推送领域与特点</span>
   <span>每日三轮热点追踪 · 桌面可视化与 AI 竖屏创作流专用</span>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="灵感详情灯箱">
   <div class="lb-shell" id="lb-shell"></div>
+</div>
+
+<div class="modal-backdrop" id="prefs-modal" role="dialog" aria-modal="true" aria-labelledby="prefs-modal-title">
+  <div class="modal-card" style="max-width:660px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)">
+      <h3 id="prefs-modal-title" style="margin:0;font-size:16px">🎯 AI 推送口味画像与偏好调优</h3>
+      <button id="prefs-close" type="button" style="border:0;background:none;font-size:20px;color:var(--ink-3)">×</button>
+    </div>
+    <div id="prefs-modal-body"></div>
+  </div>
 </div>
 
 <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">

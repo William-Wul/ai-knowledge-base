@@ -35,6 +35,14 @@ export const CHANNELS = Object.freeze([
   { id: 'video', label: '视觉爆款', desc: 'B站知识/科技高赞单集、海外顶级视觉科普与 AI 视觉创意案例' },
 ])
 
+export const ANGLE_TRAIT_RULES = Object.freeze([
+  { id: 'map_rank', label: '沙盘舆图与排行', re: /沙盘|舆图|地图|高程|航线|各省|各国|版图|地形|路径|分布图/ },
+  { id: 'data_line', label: '数据折线与对比', re: /折线|曲线|数据|统计|走势|排行|对比|比例|图表|时间轴/ },
+  { id: 'archive_wit', label: '原件手稿与活人吐槽', re: /手稿|原件|古画|古籍|真迹|长卷|红圈|吐槽|嘴替|打工人|考勤|职场|史料|反转/ },
+  { id: 'interactive', label: '互动抽卡与二选一', re: /抽卡|本命|命格|签|二选一|站哪边|测试|博弈|互动/ },
+  { id: 'ai_visual', label: 'AI奇观与结构推演', re: /短片|生视频|演化|剖面|推演|拆解|结构|几何|对称|物理|天文|光路/ },
+])
+
 export const SOURCE_META = Object.freeze({
   // A. 中文实时可借势热浪（全网热榜聚簇 + AI 行业风向 + 维基热查）
   douyin: { name: '抖音热榜', family: 'douyin', channel: 'wave', lang: 'zh', tier: 1.0, home: 'https://www.douyin.com/hot' },
@@ -967,6 +975,326 @@ export function dedupeCuratedItems(items) {
 }
 
 // ============================================================
+// 导演兴趣反馈画像引擎（很感兴趣 👍 / 感兴趣 ✓ / 不感兴趣 ✕ -> 动态调优领域与特点）
+// ============================================================
+
+const VOTE_WEIGHTS = Object.freeze({ love: 2.4, like: 1.0, dislike: -1.8 })
+const CHANNEL_LABELS = Object.freeze({ wave: '可借势热浪', video: '视觉爆款', wonder: '奇观与原件' })
+
+export function detectItemTraits(item = {}) {
+  const text = `${item.angle || ''} ${item.insight || ''} ${item.videoTitle || ''} ${item.zhTitle || item.title || ''} ${item.tag || ''}`
+  const found = []
+  for (const rule of ANGLE_TRAIT_RULES) {
+    if (rule.re.test(text)) found.push(rule.label)
+  }
+  if (item.channel === 'wave' && (item.crossCount || 1) >= 2) found.push('多平台共振热浪')
+  return [...new Set(found)]
+}
+
+export function normalizePreferencesPayload(raw = {}) {
+  const votes = {}
+  const srcVotes = raw && typeof raw.votes === 'object' && raw.votes ? raw.votes : {}
+  for (const [k, v] of Object.entries(srcVotes)) {
+    if (!k || !v || typeof v !== 'object') continue
+    const level = ['love', 'like', 'dislike', 'none'].includes(v.level) ? v.level : 'none'
+    votes[k] = {
+      cacheKey: k,
+      level,
+      ratedAt: Number(v.ratedAt) || 0,
+      zhTitle: cleanText(v.zhTitle || '').slice(0, 48),
+      videoTitle: cleanText(v.videoTitle || '').slice(0, 32),
+      domain: DOMAINS.includes(v.domain) ? v.domain : (cleanText(v.domain || '').slice(0, 16) || ''),
+      channel: ['wave', 'video', 'wonder'].includes(v.channel) ? v.channel : '',
+      sourceId: cleanText(v.sourceId || '').slice(0, 24),
+      sourceName: cleanText(v.sourceName || '').slice(0, 24),
+      emotion: cleanText(v.emotion || '').slice(0, 10),
+      traits: Array.isArray(v.traits) ? v.traits.map(x => cleanText(x)).filter(Boolean).slice(0, 5) : [],
+      insight: cleanText(v.insight || '').slice(0, 100),
+      angle: cleanText(v.angle || '').slice(0, 110),
+      image: normalizeImageUrl(v.image || ''),
+      url: cleanText(v.url || '').slice(0, 300),
+      note: cleanText(v.note || '').slice(0, 240),
+    }
+  }
+  return {
+    schemaVersion: 1,
+    updatedAt: typeof raw?.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
+    customNote: cleanText(raw?.customNote || '').slice(0, 220),
+    customNoteUpdatedAt: Number(raw?.customNoteUpdatedAt) || 0,
+    votes,
+  }
+}
+
+export function mergePreferencesPayloads(a, b) {
+  const pa = normalizePreferencesPayload(a)
+  const pb = normalizePreferencesPayload(b)
+  const mergedVotes = { ...pa.votes }
+  for (const [k, vb] of Object.entries(pb.votes)) {
+    const va = mergedVotes[k]
+    if (!va || (vb.ratedAt || 0) >= (va.ratedAt || 0)) {
+      mergedVotes[k] = {
+        ...vb,
+        note: vb.note || va?.note || '',
+      }
+    }
+  }
+  const useBNote = (pb.customNoteUpdatedAt || 0) > (pa.customNoteUpdatedAt || 0)
+  const latestMs = Math.max(Date.parse(pa.updatedAt) || 0, Date.parse(pb.updatedAt) || 0, Date.now())
+  return {
+    schemaVersion: 1,
+    updatedAt: new Date(latestMs).toISOString(),
+    customNote: useBNote ? pb.customNote : (pa.customNote || pb.customNote),
+    customNoteUpdatedAt: Math.max(pa.customNoteUpdatedAt || 0, pb.customNoteUpdatedAt || 0),
+    votes: mergedVotes,
+  }
+}
+
+export function buildPreferenceProfile(rawPrefs = {}, nowMs = Date.now()) {
+  const prefs = normalizePreferencesPayload(rawPrefs)
+  const activeEntries = Object.values(prefs.votes)
+    .filter(v => v.level === 'love' || v.level === 'like' || v.level === 'dislike')
+    .sort((a, b) => (b.ratedAt || 0) - (a.ratedAt || 0))
+
+  const domainWeights = {}
+  const channelWeights = {}
+  const emotionWeights = {}
+  const traitWeights = {}
+  const sourceWeights = {}
+  const sourceNames = {}
+  const dislikedKeys = new Set()
+  const likedKeys = new Set()
+  const lovedKeys = new Set()
+
+  let loveCount = 0
+  let likeCount = 0
+  let dislikeCount = 0
+
+  for (const v of activeEntries) {
+    if (v.level === 'love') { loveCount++; lovedKeys.add(v.cacheKey) }
+    else if (v.level === 'like') { likeCount++; likedKeys.add(v.cacheKey) }
+    else if (v.level === 'dislike') { dislikeCount++; dislikedKeys.add(v.cacheKey) }
+
+    const base = VOTE_WEIGHTS[v.level] || 0
+    const ageDays = v.ratedAt > 0 ? Math.max(0, (nowMs - v.ratedAt) / 86400_000) : 0
+    const decay = ageDays <= 14 ? 1.0 : ageDays <= 45 ? 0.72 : 0.45
+    const w = base * decay
+
+    if (v.domain) domainWeights[v.domain] = Number(((domainWeights[v.domain] || 0) + w).toFixed(2))
+    if (v.channel) channelWeights[v.channel] = Number(((channelWeights[v.channel] || 0) + w).toFixed(2))
+    if (v.emotion) emotionWeights[v.emotion] = Number(((emotionWeights[v.emotion] || 0) + w).toFixed(2))
+    if (v.sourceId) {
+      sourceWeights[v.sourceId] = Number(((sourceWeights[v.sourceId] || 0) + w).toFixed(2))
+      if (v.sourceName) sourceNames[v.sourceId] = v.sourceName
+    }
+    const traits = v.traits?.length ? v.traits : detectItemTraits(v)
+    for (const tr of traits) {
+      traitWeights[tr] = Number(((traitWeights[tr] || 0) + w).toFixed(2))
+    }
+  }
+
+  const boostedDomains = Object.entries(domainWeights)
+    .filter(([, s]) => s >= 1.5)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([name, score]) => ({ name, score }))
+
+  const mutedDomains = Object.entries(domainWeights)
+    .filter(([, s]) => s <= -1.6)
+    .sort((a, b) => a[1] - b[1])
+    .slice(0, 3)
+    .map(([name, score]) => ({ name, score }))
+
+  const traitPool = [
+    ...Object.entries(traitWeights).map(([name, score]) => ({ kind: '切口', name, score })),
+    ...Object.entries(emotionWeights).map(([name, score]) => ({ kind: '调性', name: `${name}调性`, raw: name, score })),
+    ...Object.entries(channelWeights).map(([id, score]) => ({ kind: '频道', name: CHANNEL_LABELS[id] || id, raw: id, score })),
+    ...Object.entries(sourceWeights).map(([id, score]) => ({ kind: '信源', name: sourceNames[id] || SOURCE_META[id]?.name || id, raw: id, score })),
+  ]
+
+  const boostedTraits = traitPool
+    .filter(x => x.score >= 1.4)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+
+  const mutedTraits = traitPool
+    .filter(x => x.score <= -1.6)
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 5)
+
+  const loveExamples = activeEntries.filter(v => v.level === 'love' && v.zhTitle).slice(0, 8)
+  const likeExamples = activeEntries.filter(v => v.level === 'like' && v.zhTitle).slice(0, 6)
+  const dislikeExamples = activeEntries.filter(v => v.level === 'dislike' && v.zhTitle).slice(0, 10)
+
+  return {
+    hasSignals: activeEntries.length > 0 || Boolean(prefs.customNote),
+    updatedAt: prefs.updatedAt,
+    customNote: prefs.customNote,
+    counts: { total: activeEntries.length, love: loveCount, like: likeCount, dislike: dislikeCount },
+    domainWeights,
+    channelWeights,
+    emotionWeights,
+    traitWeights,
+    sourceWeights,
+    boostedDomains,
+    mutedDomains,
+    boostedTraits,
+    mutedTraits,
+    dislikedKeys,
+    likedKeys,
+    lovedKeys,
+    loveExamples,
+    likeExamples,
+    dislikeExamples,
+    loveFeats: loveExamples.map(v => ({ title: v.zhTitle, feat: extractFeatures(v.zhTitle) })),
+    likeFeats: likeExamples.map(v => ({ title: v.zhTitle, feat: extractFeatures(v.zhTitle) })),
+    dislikeFeats: dislikeExamples.map(v => ({ title: v.zhTitle, feat: extractFeatures(v.zhTitle) })),
+  }
+}
+
+export function scoreItemByPreference(item, profile) {
+  if (!profile || !profile.hasSignals) return { delta: 0, reason: '', blocked: false }
+  if (profile.dislikedKeys?.has(item.cacheKey)) {
+    return { delta: -100, reason: '已标不感兴趣', blocked: true }
+  }
+
+  const itemFeat = extractFeatures(item.zhTitle || item.title || '')
+  let delta = 0
+  const reasons = []
+
+  for (const d of profile.dislikeFeats || []) {
+    if (isRelated(itemFeat, d.feat)) {
+      delta -= 9.5
+      reasons.push('避开相似不感兴趣话题')
+      break
+    }
+  }
+
+  let matchedPositiveTopic = false
+  for (const l of profile.loveFeats || []) {
+    if (item.cacheKey && !profile.lovedKeys.has(item.cacheKey) && isRelated(itemFeat, l.feat)) {
+      delta += 6.2
+      reasons.push('贴近高赞母题')
+      matchedPositiveTopic = true
+      break
+    }
+  }
+  if (!matchedPositiveTopic) {
+    for (const l of profile.likeFeats || []) {
+      if (item.cacheKey && !profile.likedKeys.has(item.cacheKey) && isRelated(itemFeat, l.feat)) {
+        delta += 3.0
+        break
+      }
+    }
+  }
+
+  const domW = profile.domainWeights?.[item.domain] || 0
+  if (Math.abs(domW) >= 0.8) {
+    const domDelta = Math.tanh(domW / 4.2) * 6.5
+    delta += domDelta
+    if (domDelta >= 2.2) reasons.push(`偏爱${item.domain}`)
+  }
+
+  const srcW = profile.sourceWeights?.[item.sourceId] || 0
+  if (Math.abs(srcW) >= 0.8) {
+    const srcDelta = Math.tanh(srcW / 3.6) * 3.2
+    delta += srcDelta
+    if (srcDelta >= 1.6 && reasons.length < 2) reasons.push(`常看${item.sourceName || item.sourceId}`)
+  }
+
+  const chW = profile.channelWeights?.[item.channel] || 0
+  if (Math.abs(chW) >= 1.0) {
+    delta += Math.tanh(chW / 5.0) * 2.0
+  }
+
+  const emoW = profile.emotionWeights?.[item.emotion] || 0
+  if (Math.abs(emoW) >= 0.8) {
+    const emoDelta = Math.tanh(emoW / 3.5) * 2.2
+    delta += emoDelta
+    if (emoDelta >= 1.3 && reasons.length < 2) reasons.push(`${item.emotion}调性`)
+  }
+
+  const itemTraits = detectItemTraits(item)
+  let bestTraitW = 0
+  let bestTraitName = ''
+  let worstTraitW = 0
+  for (const tr of itemTraits) {
+    const tw = profile.traitWeights?.[tr] || 0
+    if (tw > bestTraitW) { bestTraitW = tw; bestTraitName = tr }
+    if (tw < worstTraitW) worstTraitW = tw
+  }
+  if (bestTraitW >= 0.9) {
+    const trDelta = Math.tanh(bestTraitW / 3.5) * 3.5
+    delta += trDelta
+    if (trDelta >= 1.5 && reasons.length < 2) reasons.push(bestTraitName)
+  }
+  if (worstTraitW <= -1.0) {
+    delta += Math.tanh(worstTraitW / 3.5) * 3.0
+  }
+
+  const clamped = Math.max(-15, Math.min(15, Number(delta.toFixed(1))))
+  return {
+    delta: clamped,
+    reason: clamped >= 3.2 ? (reasons[0] || '契合近期口味') : '',
+    blocked: false,
+  }
+}
+
+export function buildPreferencePromptBlock(profile) {
+  if (!profile || !profile.hasSignals) return ''
+  const lines = [
+    '',
+    '【导演个人口味画像 · 动态调整指令（基于导演过往 👍很感兴趣 / ✓感兴趣 / ✕不感兴趣 真实反馈自动生成）】',
+    '请在保持全站约 20% 跨界新鲜感（避免信息茧房）的前提下，按以下口味倾向动态调整入选门槛、fitScore 打分与切口构思：',
+  ]
+  if (profile.customNote) {
+    lines.push(`- 🎯 导演手写优先叮嘱（最高优先级）：「${profile.customNote}」`)
+  }
+  if (profile.boostedDomains.length) {
+    lines.push(`- 📈 重点加码领域：${profile.boostedDomains.map(d => `${d.name}(+${d.score})`).join('、')} —— 对此类题材放宽入选门槛，切口对路时 fitScore 可上浮 +5~+10 分。`)
+  }
+  if (profile.mutedDomains.length) {
+    lines.push(`- 📉 主动收缩领域：${profile.mutedDomains.map(d => `${d.name}(${d.score})`).join('、')} —— 除非是全民级罕见大爆点或极强视觉奇观，否则平庸线索果断判 keep=false 或压低 fitScore。`)
+  }
+  if (profile.boostedTraits.length) {
+    lines.push(`- ✨ 偏爱的内容特点与呈现方式：${profile.boostedTraits.map(t => t.name).join('、')} —— 构思 videoTitle 与 angle 时优先往这些桌面武器和情绪调性上靠拢。`)
+  }
+  if (profile.mutedTraits.length) {
+    lines.push(`- 🚫 审美疲劳/排斥特点：${profile.mutedTraits.map(t => t.name).join('、')} —— 减少此类平淡特征的入选比例。`)
+  }
+  if (profile.loveExamples.length) {
+    const ex = profile.loveExamples.slice(0, 6).map(v => `《${v.videoTitle || v.zhTitle}》(${v.domain || '综合'}${v.emotion ? `·${v.emotion}` : ''})`).join('；')
+    lines.push(`- 👍 导演点过「很感兴趣」的标杆样本：${ex} —— 遇到具备相似母题张力或反差切口的线索请重点保留并给高分！`)
+  } else if (profile.likeExamples.length) {
+    const ex = profile.likeExamples.slice(0, 5).map(v => `《${v.videoTitle || v.zhTitle}》(${v.domain || '综合'})`).join('；')
+    lines.push(`- ✓ 导演点过「感兴趣」的方向样本：${ex}`)
+  }
+  if (profile.dislikeExamples.length) {
+    const ex = profile.dislikeExamples.slice(0, 7).map(v => `《${v.zhTitle}》(${v.sourceName || v.domain || ''})`).join('；')
+    lines.push(`- ✕ 导演点过「不感兴趣」的雷区样本：${ex} —— 凡遇同类琐碎题材、无共鸣地方小事或高度同质话题，一律判 keep=false 或 fitScore ≤ 48。`)
+  }
+  return lines.join('\n')
+}
+
+export function buildPreferenceSummary(profile) {
+  if (!profile) {
+    return { active: false, totalVotes: 0, loveCount: 0, likeCount: 0, dislikeCount: 0, customNote: '', boostedDomains: [], mutedDomains: [], boostedTraits: [], mutedTraits: [] }
+  }
+  return {
+    active: Boolean(profile.hasSignals),
+    updatedAt: profile.updatedAt || '',
+    totalVotes: profile.counts.total,
+    loveCount: profile.counts.love,
+    likeCount: profile.counts.like,
+    dislikeCount: profile.counts.dislike,
+    customNote: profile.customNote || '',
+    boostedDomains: profile.boostedDomains.map(d => d.name),
+    mutedDomains: profile.mutedDomains.map(d => d.name),
+    boostedTraits: profile.boostedTraits.map(t => t.name),
+    mutedTraits: profile.mutedTraits.map(t => t.name),
+  }
+}
+
+// ============================================================
 // DeepSeek 增量精选层（视频号导演视角：大众借势 + 桌面引擎切口 + 大白话备选片名）
 // ============================================================
 
@@ -1031,7 +1359,7 @@ E. AI 风格化生图/生视频概念短片（适合科幻奇观、神话史诗�
 - "fitScore": 整数 1–100（大众共鸣强、桌面视觉冲击足给 85–96；keep=false 给 0–40）
 - "wikiTerm": string（仅当 hasImage=false 时，给 1 个最易在维基百科查到真实高清公版图的实体词，如「西湖」「南海海槽」「故宫」「克劳德·香农」；已有图或纯抽象词填 ""）`
 
-async function callLlmBatch(cfg, batch) {
+async function callLlmBatch(cfg, batch, prefPromptBlock = '') {
   const payloadItems = batch.map((it, idx) => ({
     id: idx,
     channel: it.channel,
@@ -1043,13 +1371,15 @@ async function callLlmBatch(cfg, batch) {
     summary: (it.summary || '').slice(0, 150),
   }))
 
+  const systemContent = prefPromptBlock ? `${SYSTEM_PROMPT}\n${prefPromptBlock}` : SYSTEM_PROMPT
+
   const body = model => JSON.stringify({
     model,
     temperature: 0.3,
     response_format: { type: 'json_object' },
     ...(cfg.provider === 'deepseek' ? { thinking: { type: 'disabled' } } : {}),
     messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: systemContent },
       { role: 'user', content: `请审核并提炼以下 ${payloadItems.length} 条选题线索，仅输出严格 JSON：\n${JSON.stringify(payloadItems)}` },
     ],
   })
@@ -1074,22 +1404,25 @@ async function callLlmBatch(cfg, batch) {
   throw lastErr
 }
 
-export async function curateCandidates(candidates, prevCache = {}, nowMs = Date.now()) {
+export async function curateCandidates(candidates, prevCache = {}, nowMs = Date.now(), preferenceProfile = null, { forceRecurate = false } = {}) {
   const skipLlm = process.env.RADAR_SKIP_LLM === '1'
   const nextCache = {}
-  for (const [k, v] of Object.entries(prevCache || {})) {
-    // 测试离线模式兼容旧缓存结构；正式联网同步要求匹配最新 PROMPT_VERSION 以升级切口与片名质量
-    const verOk = skipLlm || v.pv === PROMPT_VERSION
-    if (v && verOk && Number.isFinite(v.ts) && nowMs - v.ts < CACHE_TTL_MS) {
-      nextCache[k] = {
-        ...v,
-        resolvedImage: optimizeImageUrl(v.resolvedImage || ''),
+  if (!forceRecurate) {
+    for (const [k, v] of Object.entries(prevCache || {})) {
+      // 测试离线模式兼容旧缓存结构；正式联网同步要求匹配最新 PROMPT_VERSION 以升级切口与片名质量
+      const verOk = skipLlm || v.pv === PROMPT_VERSION
+      if (v && verOk && Number.isFinite(v.ts) && nowMs - v.ts < CACHE_TTL_MS) {
+        nextCache[k] = {
+          ...v,
+          resolvedImage: optimizeImageUrl(v.resolvedImage || ''),
+        }
       }
     }
   }
 
   const uncached = candidates.filter(c => !nextCache[c.cacheKey])
   const llmCfg = resolveLlmConfig()
+  const prefPromptBlock = buildPreferencePromptBlock(preferenceProfile)
   const llmStats = {
     enabled: Boolean(llmCfg),
     provider: llmCfg?.provider || 'none',
@@ -1098,6 +1431,7 @@ export async function curateCandidates(candidates, prevCache = {}, nowMs = Date.
     newlyProcessed: 0,
     promptTokens: 0,
     completionTokens: 0,
+    personalizedPrompt: Boolean(prefPromptBlock),
     error: null,
   }
 
@@ -1105,7 +1439,7 @@ export async function curateCandidates(candidates, prevCache = {}, nowMs = Date.
     const BATCH_SIZE = 26
     const batches = []
     for (let i = 0; i < uncached.length; i += BATCH_SIZE) batches.push(uncached.slice(i, i + BATCH_SIZE))
-    const settled = await Promise.allSettled(batches.map(b => callLlmBatch(llmCfg, b)))
+    const settled = await Promise.allSettled(batches.map(b => callLlmBatch(llmCfg, b, prefPromptBlock)))
     settled.forEach((res, bIdx) => {
       const batch = batches[bIdx]
       if (res.status !== 'fulfilled') { llmStats.error = res.reason?.message || 'LLM 批次调用失败'; return }
@@ -1283,12 +1617,19 @@ function writeAtomicJson(filePath, data) {
   renameSync(tmp, filePath)
 }
 
-export async function runSync({ outDir = DEFAULT_OUT_DIR, now = new Date() } = {}) {
+export async function runSync({ outDir = DEFAULT_OUT_DIR, prefsPath = '', forceRecurate = false, now = new Date() } = {}) {
   const startedAt = Date.now()
   const nowIso = now.toISOString()
   const nowMs = now.getTime()
   const historyPath = join(outDir, 'history.json')
   const latestPath = join(outDir, 'latest.json')
+  const resolvedPrefsPath = prefsPath ? resolve(prefsPath) : join(outDir, 'preferences.json')
+
+  let rawPrefs = null
+  if (existsSync(resolvedPrefsPath)) {
+    try { rawPrefs = JSON.parse(readFileSync(resolvedPrefsPath, 'utf8')) } catch { /* ignore invalid prefs */ }
+  }
+  const preferenceProfile = buildPreferenceProfile(rawPrefs || {}, nowMs)
 
   let prevHistory = { schemaVersion: 3, snapshots: [], curatedCache: {} }
   if (existsSync(historyPath)) {
@@ -1337,12 +1678,37 @@ export async function runSync({ outDir = DEFAULT_OUT_DIR, now = new Date() } = {
     throw new Error(`可用数据源过少（${okCount}/${sourceIds.length}），保留原有数据`)
   }
 
-  const waveCandidates = clusterWaves(waveRaw).slice(0, 44)
-  const wonderCandidates = dedupeByKey(wonderRaw.filter(it => !isHardNoise(it.title, it.summary))).slice(0, 60)
-  const videoCandidates = dedupeByKey(videoRaw.filter(it => !isHardNoise(it.title, it.summary))).slice(0, 46)
+  // Pre-LLM 候选池偏好预排：剔除已点「不感兴趣 ✕」条目，优先让偏爱信源与贴近高赞母题的线索进入 DeepSeek 精选名额
+  const preRankCandidates = (arr, limit) => {
+    if (!preferenceProfile.hasSignals) return arr.slice(0, limit)
+    return arr
+      .filter(it => !preferenceProfile.dislikedKeys.has(it.cacheKey))
+      .map((it, idx) => {
+        const srcW = preferenceProfile.sourceWeights[it.sourceId] || 0
+        const srcBonus = Math.tanh(srcW / 3.5) * 8
+        const feat = extractFeatures(it.title || '')
+        let topicBonus = 0
+        if (preferenceProfile.dislikeFeats.some(d => isRelated(feat, d.feat))) topicBonus -= 14
+        else if (preferenceProfile.loveFeats.some(l => isRelated(feat, l.feat))) topicBonus += 9
+        return { it, pri: (100 - idx * 1.15) + srcBonus + topicBonus }
+      })
+      .sort((a, b) => b.pri - a.pri)
+      .slice(0, limit)
+      .map(x => x.it)
+  }
+
+  const waveCandidates = preRankCandidates(clusterWaves(waveRaw), 46)
+  const wonderCandidates = preRankCandidates(dedupeByKey(wonderRaw.filter(it => !isHardNoise(it.title, it.summary))), 62)
+  const videoCandidates = preRankCandidates(dedupeByKey(videoRaw.filter(it => !isHardNoise(it.title, it.summary))), 48)
   const allCandidates = dedupeByKey([...waveCandidates, ...videoCandidates, ...wonderCandidates])
 
-  const { enriched, nextCache, llmStats } = await curateCandidates(allCandidates, prevHistory.curatedCache, nowMs)
+  const { enriched, nextCache, llmStats } = await curateCandidates(
+    allCandidates,
+    prevHistory.curatedCache,
+    nowMs,
+    preferenceProfile,
+    { forceRecurate },
+  )
 
   const scored = dedupeCuratedItems(
     enriched
@@ -1351,8 +1717,22 @@ export async function runSync({ outDir = DEFAULT_OUT_DIR, now = new Date() } = {
         const crossBoost = it.channel === 'wave' ? Math.min(9, ((it.crossCount || 1) - 1) * 4) + 2 : 0
         const zhBoost = it.lang === 'zh' ? 1.5 : 0
         const imgBoost = it.image ? 2.5 : 0
-        return { ...it, displayScore: Math.min(99, Number((it.fitScore + crossBoost + zhBoost + imgBoost).toFixed(1))) }
+        const baseScore = Math.min(99, Number((it.fitScore + crossBoost + zhBoost + imgBoost).toFixed(1)))
+        const pref = scoreItemByPreference(it, preferenceProfile)
+        if (pref.blocked) return null
+        const displayScore = Math.max(1, Math.min(99, Number((baseScore + pref.delta).toFixed(1))))
+        // 被强力降权后低于及格线（< 56）的平庸条目自动让位给更契合导演口味的内容
+        if (preferenceProfile.hasSignals && pref.delta <= -4.5 && displayScore < 56) return null
+        return {
+          ...it,
+          baseScore,
+          displayScore,
+          ...(pref.delta !== 0 ? { prefDelta: pref.delta } : {}),
+          ...(pref.reason ? { prefReason: pref.reason } : {}),
+          traits: detectItemTraits(it),
+        }
       })
+      .filter(Boolean)
       .sort((a, b) => b.displayScore - a.displayScore)
   )
 
@@ -1363,7 +1743,7 @@ export async function runSync({ outDir = DEFAULT_OUT_DIR, now = new Date() } = {
     const prevAgeMs = nowMs - (Date.parse(prevLatest.updatedAt) || 0)
     if (prevAgeMs < 48 * 3600_000) {
       const carryWaves = prevLatest.waves
-        .filter(w => !scored.some(s => s.cacheKey === w.cacheKey))
+        .filter(w => !preferenceProfile.dislikedKeys.has(w.cacheKey) && !scored.some(s => s.cacheKey === w.cacheKey))
         .slice(0, 8)
         .map(w => ({ ...w, image: optimizeImageUrl(w.image || '') }))
       mergedItems = dedupeCuratedItems([...scored, ...carryWaves]).sort((a, b) => b.displayScore - a.displayScore)
@@ -1372,9 +1752,15 @@ export async function runSync({ outDir = DEFAULT_OUT_DIR, now = new Date() } = {
 
   const { items: trackedItems, snapshots } = applyHistory(mergedItems, prevHistory, nowIso)
 
-  const waves = trackedItems.filter(x => x.channel === 'wave').slice(0, 24)
-  const videos = trackedItems.filter(x => x.channel === 'video').slice(0, 34)
-  const wonders = trackedItems.filter(x => x.channel === 'wonder').slice(0, 42)
+  // 根据频道偏好动态微调各频道入选席位（保留至少 75% 基础底盘防偏科，最多倾斜 ±6 席）
+  const chTilt = ch => Math.round(Math.tanh((preferenceProfile.channelWeights[ch] || 0) / 4.5) * 6)
+  const wavesLimit = Math.max(18, Math.min(32, 24 + chTilt('wave')))
+  const videosLimit = Math.max(24, Math.min(42, 34 + chTilt('video')))
+  const wondersLimit = Math.max(28, Math.min(48, 42 + chTilt('wonder')))
+
+  const waves = trackedItems.filter(x => x.channel === 'wave').slice(0, wavesLimit)
+  const videos = trackedItems.filter(x => x.channel === 'video').slice(0, videosLimit)
+  const wonders = trackedItems.filter(x => x.channel === 'wonder').slice(0, wondersLimit)
   const finalItems = dedupeByKey([...waves, ...videos, ...wonders]).sort((a, b) => b.displayScore - a.displayScore)
 
   // 首屏电影感三联头图：三大频道（今日热浪借势 + 视觉爆款 + 全球奇观原件）各占一席，新上榜高分带图优先
@@ -1429,6 +1815,7 @@ export async function runSync({ outDir = DEFAULT_OUT_DIR, now = new Date() } = {
       elapsedMs,
     },
     llm: llmStats,
+    preferenceSummary: buildPreferenceSummary(preferenceProfile),
     domains: DOMAINS,
     channels: CHANNELS,
     sourceStatus,
@@ -1447,9 +1834,11 @@ export async function runSync({ outDir = DEFAULT_OUT_DIR, now = new Date() } = {
 }
 
 function parseArgs(argv) {
-  const opts = { outDir: DEFAULT_OUT_DIR }
+  const opts = { outDir: DEFAULT_OUT_DIR, prefsPath: '', forceRecurate: false }
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--out-dir' && argv[i + 1]) { opts.outDir = resolve(argv[i + 1]); i++ }
+    else if (argv[i] === '--prefs' && argv[i + 1]) { opts.prefsPath = resolve(argv[i + 1]); i++ }
+    else if (argv[i] === '--recurate') { opts.forceRecurate = true }
   }
   return opts
 }
@@ -1464,6 +1853,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(resolve(p
       console.log(`✅ 选题画廊同步完成（${latestPayload.updatedAtBJ}，耗时 ${(s.elapsedMs / 1000).toFixed(1)}s）`)
       console.log(`   数据源：${s.sourcesOk}/${s.sourcesTotal} 在线 | 精选 ${s.curatedCount} 条（热浪 ${s.wavesCount} · 视频 ${s.videosCount} · 奇观 ${s.wondersCount} · 新上榜 ${s.newCount}）`)
       console.log(`   高清配图率：${s.imageCoverage}%（${s.withImageCount}/${s.curatedCount}） | 模型：${l.model} | 缓存 ${l.cachedHits} · 新精选 ${l.newlyProcessed}（约 ¥${estCny}）`)
+      const ps = latestPayload.preferenceSummary
+      if (ps?.active) {
+        console.log(`   🎯 口味调优已生效：累计 ${ps.totalVotes} 条反馈（👍${ps.loveCount} · ✓${ps.likeCount} · ✕${ps.dislikeCount}）${ps.boostedDomains.length ? ` | 加码领域：${ps.boostedDomains.join('、')}` : ''}${ps.boostedTraits.length ? ` | 偏爱特点：${ps.boostedTraits.slice(0, 3).join('、')}` : ''}`)
+      }
       const failed = latestPayload.sourceStatus.filter(x => !x.ok)
       if (failed.length) console.warn(`   ⚠️ 未返回源：${failed.map(f => `${f.name}(${f.error})`).join('、')}`)
       console.log('\n   🎬 今日封面三联头图：')

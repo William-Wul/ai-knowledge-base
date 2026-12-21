@@ -32,13 +32,16 @@ jobs:
         with:
           node-version: 22
 
-      - name: 拉取历史快照与增量缓存（radar-data 分支）
+      - name: 拉取历史快照、增量缓存与导演口味画像（radar-data 分支）
         run: |
           mkdir -p /tmp/radar-data
           if git fetch origin radar-data --depth=1 2>/dev/null; then
-            git show origin/radar-data:history.json > /tmp/radar-data/history.json 2>/dev/null || true
-            git show origin/radar-data:latest.json > /tmp/radar-data/latest.json 2>/dev/null || true
-            echo "已载入上一轮 radar-data 历史快照与精选缓存"
+            for f in history.json latest.json preferences.json; do
+              if git cat-file -e "origin/radar-data:$f" 2>/dev/null; then
+                git show "origin/radar-data:$f" > "/tmp/radar-data/$f"
+              fi
+            done
+            echo "已载入上一轮 radar-data 历史快照、精选缓存与偏好画像"
           else
             [ -f docs/public/radar/data/history.json ] && cp docs/public/radar/data/history.json /tmp/radar-data/history.json || true
             [ -f docs/public/radar/data/latest.json ] && cp docs/public/radar/data/latest.json /tmp/radar-data/latest.json || true
@@ -51,17 +54,23 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: node scripts/sync-radar.mjs --out-dir /tmp/radar-data
 
-      - name: 推送至独立数据分支 radar-data（单提交保持仓库轻量）
+      - name: 推送至独立数据分支 radar-data（保留最新偏好画像，单提交保持仓库轻量）
         run: |
           STAMP=$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')
+          git fetch origin radar-data --depth=1 2>/dev/null || true
           WORK=$(mktemp -d)
           cp /tmp/radar-data/latest.json "$WORK/latest.json"
           cp /tmp/radar-data/history.json "$WORK/history.json"
+          if git cat-file -e "origin/radar-data:preferences.json" 2>/dev/null; then
+            git show "origin/radar-data:preferences.json" > "$WORK/preferences.json"
+          elif [ -s /tmp/radar-data/preferences.json ]; then
+            cp /tmp/radar-data/preferences.json "$WORK/preferences.json"
+          fi
           cd "$WORK"
           git init -b radar-data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add latest.json history.json
+          git add .
           git commit -m "📡 视频热点追踪雷达自动同步 $STAMP"
           git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push --force origin radar-data

@@ -5,16 +5,21 @@ import { runInNewContext } from 'node:vm'
 import {
   applyHistory,
   buildCalendarRadar,
+  buildPreferenceProfile,
+  buildPreferencePromptBlock,
   clusterWaves,
   curateCandidates,
   dedupeCuratedItems,
+  detectItemTraits,
   extractFeatures,
   extractYouTubeId,
   isHardNoise,
   isRelated,
+  mergePreferencesPayloads,
   optimizeImageUrl,
   parseFeedXml,
   sanitizeCuratedText,
+  scoreItemByPreference,
   toSimplified,
 } from '../scripts/sync-radar.mjs'
 
@@ -147,6 +152,71 @@ test('增量精选缓存复用已点评条目并追踪跨轮历史趋势', async
   }
 })
 
+test('导演三档兴趣反馈画像准确归纳偏爱领域与内容特点，动态生成 AI 调优提示词并倾斜打分', () => {
+  const nowMs = Date.parse('2026-12-21T14:00:00Z')
+  const merged = mergePreferencesPayloads(
+    {
+      customNote: '旧叮嘱',
+      customNoteUpdatedAt: 100,
+      votes: {
+        'k::ai1': { cacheKey: 'k::ai1', level: 'love', ratedAt: nowMs - 1000, zhTitle: 'OpenAI 内部 AI 摸鱼办婚礼', domain: '科技与AI', channel: 'wave', sourceId: 'zhihu', sourceName: '知乎热榜', emotion: '好笑', angle: '原卷红圈加打工人嘴替吐槽', note: '可做短平快吐槽' },
+        'k::art1': { cacheKey: 'k::art1', level: 'dislike', ratedAt: nowMs - 2000, zhTitle: '某小镇街头玻璃雕塑展', domain: '文艺与音乐', channel: 'wonder', sourceId: 'colossal', sourceName: 'Colossal 视觉艺术', emotion: '美感', angle: '静态摄影欣赏' },
+      },
+    },
+    {
+      customNote: '多推 AI 打工人共鸣与历史制度拆解，少推西方地方装置展',
+      customNoteUpdatedAt: 200,
+      votes: {
+        'k::ai2': { cacheKey: 'k::ai2', level: 'like', ratedAt: nowMs - 500, zhTitle: '程序员用 AI 自动回周报翻车', domain: '科技与AI', channel: 'wave', sourceId: 'zhihu', sourceName: '知乎热榜', emotion: '好笑', angle: '手稿对比与职场打工人吐槽' },
+        'k::art1': { cacheKey: 'k::art1', level: 'dislike', ratedAt: nowMs - 1500, zhTitle: '某小镇街头玻璃雕塑展', domain: '文艺与音乐', channel: 'wonder', sourceId: 'colossal', sourceName: 'Colossal 视觉艺术', emotion: '美感', angle: '静态摄影欣赏' },
+      },
+    },
+  )
+
+  assert.equal(merged.customNote, '多推 AI 打工人共鸣与历史制度拆解，少推西方地方装置展')
+  assert.equal(merged.votes['k::ai1'].note, '可做短平快吐槽')
+  assert.ok(detectItemTraits(merged.votes['k::ai1']).includes('原件手稿与活人吐槽'))
+
+  const profile = buildPreferenceProfile(merged, nowMs)
+  assert.equal(profile.counts.love, 1)
+  assert.equal(profile.counts.like, 1)
+  assert.equal(profile.counts.dislike, 1)
+  assert.ok(profile.boostedDomains.some(d => d.name === '科技与AI'))
+  assert.ok(profile.mutedDomains.some(d => d.name === '文艺与音乐'))
+  assert.ok(profile.boostedTraits.some(t => t.name === '原件手稿与活人吐槽'))
+
+  const promptBlock = buildPreferencePromptBlock(profile)
+  assert.ok(promptBlock.includes('科技与AI'))
+  assert.ok(promptBlock.includes('原件手稿与活人吐槽'))
+  assert.ok(promptBlock.includes('多推 AI 打工人共鸣与历史制度拆解'))
+  assert.ok(promptBlock.includes('某小镇街头玻璃雕塑展'))
+
+  const goodMatch = scoreItemByPreference({
+    cacheKey: 'k::new_ai',
+    zhTitle: '大厂员工用 AI 摸鱼写年终总结',
+    domain: '科技与AI',
+    channel: 'wave',
+    sourceId: 'zhihu',
+    sourceName: '知乎热榜',
+    emotion: '好笑',
+    angle: '古今打工人考勤手稿对比吐槽',
+  }, profile)
+  assert.ok(goodMatch.delta >= 6, `契合口味条目应显著加分，实测 ${goodMatch.delta}`)
+  assert.ok(goodMatch.reason.length > 0)
+
+  const blocked = scoreItemByPreference({ cacheKey: 'k::art1', zhTitle: '某小镇街头玻璃雕塑展', domain: '文艺与音乐' }, profile)
+  assert.equal(blocked.blocked, true)
+
+  const badClone = scoreItemByPreference({
+    cacheKey: 'k::art2',
+    zhTitle: '某小镇街头玻璃雕塑展览开幕',
+    domain: '文艺与音乐',
+    channel: 'wonder',
+    sourceId: 'colossal',
+  }, profile)
+  assert.ok(badClone.delta <= -8, `撞题不感兴趣条目应强力降权，实测 ${badClone.delta}`)
+})
+
 test('选题画廊隐蔽安全、门禁拦截未授权加载、横向四列瀑布流零重复且五大视图正常', async () => {
   const html = readFileSync('docs/public/radar/index.html', 'utf8')
   const appCode = readFileSync('docs/public/radar/app.js', 'utf8')
@@ -179,9 +249,10 @@ test('选题画廊隐蔽安全、门禁拦截未授权加载、横向四列瀑�
       ...extra,
     })
     for (const id of [
-      'ailinkstart-gate', 'toast', 'status-time', 'cnt-wonder', 'cnt-video', 'cnt-wave', 'cnt-fav',
+      'ailinkstart-gate', 'toast', 'status-time', 'cnt-wonder', 'cnt-video', 'cnt-wave', 'cnt-fav', 'cnt-prefs',
       'domain-bar', 'search-input', 'search-clear', 'main-content', 'lightbox', 'lb-shell',
       'modal-llm-info', 'modal-sources-body', 'btn-reload', 'btn-theme', 'btn-sources', 'info-modal', 'modal-close',
+      'btn-prefs', 'prefs-modal', 'prefs-close', 'prefs-modal-body',
     ]) els.set(id, mkEl(id, id === 'ailinkstart-gate' ? { style: { display: gateLocked ? 'flex' : 'none' } } : {}))
 
     const navBtns = ['gallery', 'wave', 'video', 'wonder', 'calendar'].map(v => mkEl(`nav-${v}`, { dataset: { view: v } }))
@@ -227,6 +298,35 @@ test('选题画廊隐蔽安全、门禁拦截未授权加载、横向四列瀑�
   assert.ok(renderedKeys.length >= 10, '每张卡片均应具备一键直达原文链接')
   assert.equal(new Set(renderedKeys).size, renderedKeys.length, '画廊首屏不应出现重复展示条目')
 
+  // 3. 验证每张卡片都提供「很感兴趣（点赞）/ 感兴趣（对勾）/ 不感兴趣（叉叉）」三档按钮，且点选后即时折叠与联动口味条
+  const loveButtons = [...galleryHtml.matchAll(/data-vote="([^"]+)"\s+data-vote-level="love"/g)]
+  const likeButtons = [...galleryHtml.matchAll(/data-vote="([^"]+)"\s+data-vote-level="like"/g)]
+  const dislikeButtons = [...galleryHtml.matchAll(/data-vote="([^"]+)"\s+data-vote-level="dislike"/g)]
+  assert.equal(loveButtons.length, renderedKeys.length, '每张卡片均应包含很感兴趣（点赞）按钮')
+  assert.equal(likeButtons.length, renderedKeys.length, '每张卡片均应包含感兴趣（对勾）按钮')
+  assert.equal(dislikeButtons.length, renderedKeys.length, '每张卡片均应包含不感兴趣（叉叉）按钮')
+
+  const firstKey = renderedKeys[0]
+  const secondKey = renderedKeys[1]
+  const clickVote = (key, level) => {
+    els.get('main-content').listeners.click({
+      preventDefault() {},
+      stopPropagation() {},
+      target: {
+        id: '',
+        closest: sel => (sel === '[data-vote]' ? { dataset: { vote: key, voteLevel: level } } : null),
+      },
+    })
+  }
+  clickVote(firstKey, 'love')
+  clickVote(secondKey, 'dislike')
+  const afterVoteHtml = els.get('main-content').innerHTML
+  assert.ok(afterVoteHtml.includes('AI 口味调优生效中'), '点选反馈后应立即激活 AI 口味调优提示条')
+  assert.ok(afterVoteHtml.includes('✨ 按我口味'), '点选反馈后应出现按我口味个性化排序')
+  const afterKeys = [...afterVoteHtml.matchAll(/class="card-hit-link"[^>]*data-read="([^"]+)"/g)].map(m => m[1])
+  assert.ok(!afterKeys.includes(secondKey), '标记不感兴趣（叉叉）的卡片应立即从主画廊折叠隐藏')
+  assert.equal(els.get('cnt-fav').textContent, '1')
+
   for (const [idx, expected] of [
     [1, '全网去噪可借势热浪与 AI 行业风向'],
     [2, '国内外视觉科普、B站双榜与 AI 创意案例'],
@@ -236,4 +336,5 @@ test('选题画廊隐蔽安全、门禁拦截未授权加载、横向四列瀑�
     navBtns[idx].listeners.click()
     assert.ok(els.get('main-content').innerHTML.includes(expected), `视图 ${idx} 应包含 ${expected}`)
   }
+  assert.ok(els.get('main-content').innerHTML.includes('我的感兴趣选题库'), '日历与已选视图应展示感兴趣选题库')
 })
