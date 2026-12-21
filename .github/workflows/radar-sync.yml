@@ -1,0 +1,84 @@
+name: 每日视频热点追踪与灵感雷达定时同步
+
+# 每天 3 次（北京 07:30 / 12:30 / 19:30）自动抓取 22 路热点与视觉灵感源，
+# 经 DeepSeek 最新模型增量去噪与视频号借势提炼后写至独立数据分支 radar-data，
+# 再触发 deploy.yml 随站发布至 https://ailinkstart.com/radar/（不污染 main 分支提交记录）。
+on:
+  schedule:
+    - cron: '30 23 * * *'
+    - cron: '30 4 * * *'
+    - cron: '30 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: radar-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 检出主分支脚本
+        uses: actions/checkout@v7
+
+      - name: 设置 Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: 拉取历史快照与增量缓存（radar-data 分支）
+        run: |
+          mkdir -p /tmp/radar-data
+          if git fetch origin radar-data --depth=1 2>/dev/null; then
+            git show origin/radar-data:history.json > /tmp/radar-data/history.json 2>/dev/null || true
+            git show origin/radar-data:latest.json > /tmp/radar-data/latest.json 2>/dev/null || true
+            echo "已载入上一轮 radar-data 历史快照与精选缓存"
+          else
+            [ -f docs/public/radar/data/history.json ] && cp docs/public/radar/data/history.json /tmp/radar-data/history.json || true
+            [ -f docs/public/radar/data/latest.json ] && cp docs/public/radar/data/latest.json /tmp/radar-data/latest.json || true
+            echo "已载入仓库种子快照与热浪兜底基线"
+          fi
+
+      - name: 抓取全网热点与灵感源并执行增量精选
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/sync-radar.mjs --out-dir /tmp/radar-data
+
+      - name: 推送至独立数据分支 radar-data（单提交保持仓库轻量）
+        run: |
+          STAMP=$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')
+          WORK=$(mktemp -d)
+          cp /tmp/radar-data/latest.json "$WORK/latest.json"
+          cp /tmp/radar-data/history.json "$WORK/history.json"
+          cd "$WORK"
+          git init -b radar-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json history.json
+          git commit -m "📡 视频热点追踪雷达自动同步 $STAMP"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin radar-data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 触发站点部署更新线上雷达数据
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for attempt in 1 2 3; do
+            if gh workflow run deploy.yml --ref main; then
+              echo "已成功触发 deploy.yml（第 ${attempt} 次尝试）"
+              exit 0
+            fi
+            echo "触发 deploy.yml 失败（第 ${attempt} 次），5 秒后重试..."
+            sleep 5
+          done
+          echo "::error::连续 3 次触发 deploy.yml 失败"
+          exit 1
