@@ -19,41 +19,15 @@
       <ul class="nav-links">
         <li v-for="item in SITE_NAV" :key="item.link"><a :href="item.link">{{ item.text }}</a></li>
       </ul>
-      <button
-        class="nav-theme"
-        type="button"
-        :title="isDark ? '切换到浅色模式' : '切换到深色模式'"
-        :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
-        @click="toggleTheme"
-      >
-        <svg v-if="!isDark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-        </svg>
-        <svg v-else viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <line x1="12" y1="3" x2="12" y2="5.2" />
-            <line x1="12" y1="18.8" x2="12" y2="21" />
-            <line x1="3" y1="12" x2="5.2" y2="12" />
-            <line x1="18.8" y1="12" x2="21" y2="12" />
-            <line x1="5.6" y1="5.6" x2="7.2" y2="7.2" />
-            <line x1="16.8" y1="16.8" x2="18.4" y2="18.4" />
-            <line x1="5.6" y1="18.4" x2="7.2" y2="16.8" />
-            <line x1="16.8" y1="7.2" x2="18.4" y2="5.6" />
-          </g>
-        </svg>
-      </button>
+      <ThemeToggle class="nav-theme" :size="16" />
     </div>
   </nav>
 </template>
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { useData } from 'vitepress'
+import ThemeToggle from './ThemeToggle.vue'
 import { SITE_NAV } from '../../navigationData.js'
-
-const { isDark } = useData()
-const toggleTheme = () => { isDark.value = !isDark.value }
 
 const isMac = ref(true)
 

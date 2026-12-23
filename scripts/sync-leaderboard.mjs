@@ -92,7 +92,7 @@ export function parse(html) {
     const evidenceStatus = pick(/(覆盖\s*\d+\s*%)/, text(evidence), `evidenceStatus#${i}`).replace(/\s+/g, '')
     if (Number(evidenceStatus.match(/\d+/)[0]) > 100) throw new Error(`评测覆盖率异常#${i}`)
     const prices = ['缓存价格', '输入价格', '输出价格'].map(label => text(cell(label)))
-    if (prices.some(p => !/^(?:¥(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?|—|-|暂无|待核验|待定|免费)$/.test(p))) {
+    if (prices.some(p => !/^(?:¥(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?|—|-|暂无|待核验|待定|免费|无官方价)$/.test(p))) {
       throw new Error(`价格字段异常#${i}(${name}): ${prices.join(' / ')}`)
     }
     const [cachePrice, inputPrice, outputPrice] = prices.map(p => /^(?:—|-|暂无)$/.test(p) ? null : p)

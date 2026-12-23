@@ -57,6 +57,13 @@ test('兼容原榜把缓存价格改名为缓存命中（2026-11-25 改版），
   // 别名只放行含义一致的旧名，改成其他名字仍须拒绝
   assert.throws(() => parse(cacheHitHtml.replace(/缓存命中/g, '缓存折扣')), /列结构异常/)
 })
+test('三种价格均保留“无官方价”，其他未知价格仍拒绝整榜', () => {
+  const sample = cacheHitHtml.replace('¥1.33', '无官方价').replace('¥53.24', '无官方价').replace('¥266.18', '无官方价')
+  const expected = parse(cacheHitHtml)
+  Object.assign(expected.models[0], { cachePrice: '无官方价', inputPrice: '无官方价', outputPrice: '无官方价' })
+  assert.deepEqual(parse(sample), expected)
+  assert.throws(() => parse(sample.replace('无官方价', '无官方价待核验')), /价格字段异常#0/)
+})
 test('兼容原榜把月/日改成不补零（2026-12 改版），统一补成两位', () => {
   for (const [raw, padded] of [['11/30 08:05', '11/30 08:05'], ['12/7 14:07', '12/07 14:07'], ['1/5 09:30', '01/05 09:30']]) {
     const d = parse(cacheHitHtml.replace('11/30 08:05', raw))
