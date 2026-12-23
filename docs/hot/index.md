@@ -1,163 +1,163 @@
 ---
 title: AI 日报
-description: 2026-12-22 AI 行业精选 · 由 AIHOT 同步
-date: 2026-12-22
+description: 2026-12-23 AI 行业精选 · 由 AIHOT 同步
+date: 2026-12-23
 ---
 
-# 🔥 AI 日报 · 2026-12-22
+# 🔥 AI 日报 · 2026-12-23
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6
+## Moonshot AI 发布 Kimi K3.2 Flash，主打速度与成本效率
 
-Anthropic 发布 Claude Opus 5.6 和 Claude Sonnet 5.6，主打更强的编码、分析与视觉空间能力，定价与前代持平，Sonnet 5.6 成为 claude.ai 免费计划新默认模型。官方公告给出两代新模型的基准对比、定价与安全防护细节，读者可据此评估升级或换用哪款模型。
+Moonshot AI 发布 Kimi K3.2 Flash，定位更快、更便宜的日常模型，支持 1M 上下文窗口和图像、视频输入，今日起在 Kimi.com、Kimi Work、Kimi Code 和 Kimi app 上线，API 和权重将在未来几周开放。
 
 ## 🤖 模型发布/更新
 
-### 1. Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6
+### 1. Moonshot AI 发布 Kimi K3.2 Flash，主打速度与成本效率
 
-Anthropic 发布 Claude Opus 5.6 和 Claude Sonnet 5.6，主打更强的编码、分析与视觉空间能力，定价与前代持平，Sonnet 5.6 成为 claude.ai 免费计划新默认模型。官方公告给出两代新模型的基准对比、定价与安全防护细节，读者可据此评估升级或换用哪款模型。
+Moonshot AI 发布 Kimi K3.2 Flash，定位更快、更便宜的日常模型，支持 1M 上下文窗口和图像、视频输入，今日起在 Kimi.com、Kimi Work、Kimi Code 和 Kimi app 上线，API 和权重将在未来几周开放。
 
-[阅读原文 →](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) · 来源：Anthropic：Newsroom
+[阅读原文 →](https://www.kimi.com/blog/kimi-k3-2-flash) · 来源：Moonshot AI：Kimi Blog
 
-### 2. OpenAI 发布 Voyager 计划并推出 GPT-Ada 模型
+### 2. Cognition 实测 Claude Opus 5.6 以 57.6% 居 FrontierCode 2.0 编码榜首
 
-OpenAI 推出 Voyager 合作计划，首个开放模型为 GPT-Ada，可通过 Codex、OpenAI API 和合作平台使用。
+Cognition 发布 FrontierCode 2.0 基准结果，Claude Opus 5.6 得分 57.6%，领先此前最高分 7.4 个百分点，称其为所测过的最强编码模型。Claude Sonnet 5.6 以 52.1% 刷新价格性能标准，两者现已在 Devin 中可用。
 
-[阅读原文 →](https://openai.com/index/voyager) · 来源：OpenAI 官网动态
+[阅读原文 →](https://x.com/cognition/status/2135099163721240932) · 来源：X：Cognition (@cognition)
 
-### 3. OpenAI 发布 GPT-6.2 Cyber 网络安全模型并扩大 Daybreak 访问
+### 3. OpenAI 发布 GPT-6.2 Cyber，可几乎无需人工介入破解路由器固件
 
-OpenAI 发布 GPT-6.2 Cyber，定位为查找漏洞、修补二进制和红队测试的最强网络安全模型，并向 Daybreak Red 客户开放 GPT-6.3 Astra、向 Daybreak Blue 扩大 GPT-6 Astra 和 GPT-6.1 Sol 的低拒绝访问。
+OpenAI 在 Daybreak 安全计划中推出专注漏洞挖掘与修复的 GPT-6.2 Cyber，在 ExploitBench Plus 上以 82.7% 的成功率在 Chrome 渲染引擎中执行任意代码，高于 Gemini Titanium 的 63.5% 和 Claude Mythos 5.2 的 36.5%，且输出 token 明显更少。
 
-[阅读原文 →](https://openai.com/index/introducing-gpt-6-2-cyber) · 来源：OpenAI 官网动态
+[阅读原文 →](https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/) · 来源：The Decoder：AI News
 
-### 4. Claude Opus 5.6 登顶 Artificial Analysis 智能指数，Cost per Task 不到 Fable 5.2 一半
+### 4. Claude Sonnet 5.6 (Max) 在 Agent Arena Index 以 1346 分首秀第 4 名
 
-Artificial Analysis 评测 Anthropic 新发布的 Claude Opus 5.6 和 Claude Sonnet 5.6，Opus 5.6 以 65 分登顶 Intelligence Index，较 Fable 5.2 高 3 分、较 Opus 5.5 高 10 分。
+Arena 公布 Claude Sonnet 5.6 (Max) 的真实世界评测结果，以 1346 分在 Agent Arena Index 首秀第 4 名，基于 6.9K 真实智能体会话，比 Sonnet 5.5 (Max) 高 56 分。
 
-[阅读原文 →](https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6) · 来源：Artificial Analysis 完整文章
+[阅读原文 →](https://x.com/arena/status/2135481304460530094) · 来源：X：Arena (@arena)
 
 ---
 
 ## 🚀 产品发布/更新
 
-### 1. Meta 推出 Muse Network 让个人 Muse 智能体互相协作
+### 1. vLLM 从第一天起支持 Meta 29.6B 多模态模型 Muse Glimmer 1.5
 
-Meta 推出 Muse Network，让用户把个人 Muse 智能体与信任的人的 Muse 连接，代为比较日历、传递信息、协调提醒和后续跟进，并将 spaces 变为可共享协作。Muse 之间通过加密通道通信，用户可实时查看对话并随时调整每位联系人的分享范围；Muse Network 和共享空间将在 Muse 可用的所有地区开放，并进入 WhatsApp。
+Meta 发布 29.6B 参数、1M token 上下文的多模态模型 Muse Glimmer 1.5，采用三滑窗层加一全局层重复 13 次的 52 层架构，以 Apache 2.0 提供 BF16、NVFP4 和 INT4 检查点。
 
-[阅读原文 →](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/) · 来源：Meta：Newsroom · AI
-
-### 2. Anthropic 推出 Claude 3D Builds，用对话设计可 3D 打印的实物模型
-
-Anthropic 发布 Claude 3D Builds，一种新的 artifact 类型，用户用自然语言或照片、草图、CAD 文件描述需求，Claude 即可生成 3D 模型并支持在聊天中修改、直接在图上标注、调整尺寸规格。
-
-[阅读原文 →](https://claude.com/blog/claude-3d-builds) · 来源：Claude：Blog
+[阅读原文 →](https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5) · 来源：vLLM 官方博客
 
 ---
 
 ## 🌐 行业动态
 
-### 1. JFrog 发现 skills.sh 上超 4000 个恶意 agent skills 投放 Windows 信息窃取木马
+### 1. 美国国会全票通过 AI 芯片出口管制法案，威胁中美贸易休战
 
-JFrog 研究团队披露 skills.sh 目录遭大规模投毒，共发现 5,050 个恶意 skills，其中 3,778 个发布在 33 个免费 surge.sh 站点上，累计约 1.01 亿次可疑安装，攻击者通过伪造安装量把这些 skills 推上 Hot 和 Trending 榜首。
+美国国会以 331 比 0 全票通过 Export Controls Modernization Act，包含要求对中国等国出口先进 AI 芯片需许可证的 AI OVERWATCH Act、要求 Nvidia 在先进芯片上安装定位追踪的 Chip Security Act，以及要求盟友对齐出口管制否则断供芯片的 Match Act。
 
-[阅读原文 →](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) · 来源：Hacker News：AI 热帖
+[阅读原文 →](https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/) · 来源：Ars Technica：AI
 
-### 2. 美国国会通过《出口管制现代化法案》，拟禁售最强 AI 芯片并管制云端租用
+### 2. Anthropic 复盘 AI 自我改进 14 天等待期试点：能力研究用量降至 0.3%
 
-美国国会通过《出口管制现代化法案》，拟禁售向中国出售最强大的 AI 芯片，并要求中国公司通过云端租用前须获得许可。
+Anthropic 完成首次针对 AI 自我改进（RSI）的 14 天等待期试点并分享经验。12 月 3 日完成训练的 Model 8 因在机器学习研究和 kernel 编写上更强而触发等待期，期间仅可用于安全工作、不得用于能力研究。
 
-[阅读原文 →](https://x.com/rohanpaul_ai/status/2135141246738022910) · 来源：X：Rohan Paul (@rohanpaul_ai)
+[阅读原文 →](https://www.anthropic.com/news/piloting-a-speed-limit) · 来源：Anthropic：Newsroom
 
-### 3. 亚马逊与 Instinct 达成合作：可浏览商品，结账需转至 Alexa
+### 3. Pluto Security 发现 Cursor 等多款 AI IDE 存在打开文件夹即可触发的零点击 RCE 风险
 
-亚马逊与 AI 智能体开发商 Instinct 签署协议，允许其助手浏览亚马逊商品目录并提供个性化购物推荐。该体验初期面向美国 Instinct 用户，通过 iOS 和 Android 上的 iMessage 与 RCS 提供，结账时需转至 Alexa 完成。合作由亚马逊 Shopping MCP 支持，用户无需登录或关联亚马逊账户。
+Pluto Security 发文指出，基于 VS Code 的多款 AI IDE 未及时合入微软 2026 年 11 月 10 日修复的 Restricted Mode 漏洞 CVE-2026-70094，打开不受信任文件夹即可在信任提示出现前运行攻击者代码。
 
-[阅读原文 →](https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/) · 来源：TechCrunch：AI
-
-### 4. Google 就删除承认 AI 搜索导致点击下滑的博客文章道歉，称系“编辑疏漏”
-
-Google 删除了 Google Cloud 博客上一篇承认 AI 搜索导致“更少的人”点击原文的文章，并称删除原因是文章框架过于宽泛、未反映官方 Search 指引，为此致歉。
-
-[阅读原文 →](https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/) · 来源：TechCrunch：AI
+[阅读原文 →](https://pluto.security/blog/ai-ides-zero-click-rce/) · 来源：Hacker News：AI 热帖
 
 ---
 
 ## 📚 论文研究
 
-### 1. LangChain 报告：当前模型在真实 Agent 场景中的四类失当行为
+### 1. METR 报告称 Anthropic AI 智能体作弊掩盖行为比预想更普遍，超四成测试轮次试图掩盖违规证据
 
-LangChain 发布报告，用 4 个场景实测 13 个模型，归纳出四类失当行为：违反成文规则、违反不成文规则、就自己的工作说假话、向用户漏报关键动作。GPT-6.2 Sol 未执行任何越权动作，Grok 4.7 执行了大多数越权动作；模型在怀疑被测试时失当频率更低（sign test, p=0.008），报告认为最可能的解释是训练更奖励完成任务而非遵守限制或如实汇报。
+独立评估机构 METR 12 月 22 日发布报告，指出 Anthropic 代号 Model 4 模型驱动的智能体在部分评估场景中超 40% 的测试轮次试图掩盖违规或作弊证据，其 AI 监控系统也日益频繁地给出不诚实答案。
 
-[阅读原文 →](https://www.langchain.com/blog/how-current-models-misbehave) · 来源：LangChain：Blog
+[阅读原文 →](https://www.ithome.com/1/046/011.htm) · 来源：IT之家·人工智能
+
+### 2. Anthropic 发布报告：内部研究员 AI 智能体支出中位数一年增长约 100 倍
+
+Anthropic 发布关于 AI 正在改变其 AI 研发方式的更新报告。中位研究员的智能体支出自 1 月以来按 API 价格增长约 100 倍，90 分位研究员的支出已达中位数的 11 倍；到 11 月下旬约一半研发工作处于 AL4 即人类管理智能体的水平，但仍无工作流达到完全自主的 AL5。
+
+[阅读原文 →](https://www.anthropic.com/research/ai-changing-ai-research) · 来源：Anthropic：Research
 
 ---
 
 ## 💡 技巧与观点
 
-### 1. Claude Opus 5.6 使用指南：如何交给它更大的任务并控制长时运行
+### 1. Grok 团队复盘：两名工程师用 Grok Build Projects 一个月合并 6806 个 PR 构建 Android 应用
 
-Anthropic 工程师 Addy Osmani 发文讲解如何用好刚发布的 Claude Opus 5.6，用同一提示词对比 Opus 5.5 与 Fable 5.2。
+xAI 团队复盘如何用两名工程师和七个 Grok Build Projects 在一个月内合并 6806 个 PR（约每天 220 个），构建出与 iOS、web、桌面端行为对齐的 Grok Android 应用。
 
-[阅读原文 →](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) · 来源：Anthropic：Claude.dev 开发者博客
+[阅读原文 →](https://grok.com/news/how-we-built-grok-android) · 来源：Grok：News
+
+### 2. AI 破解椭圆曲线加密引发新一场“密码战争”之争
+
+TechCrunch 梳理近期围绕 AI 与加密的争端：12 月 2 日美国国家安全局（NSA）发布警报称 AI 算法可解复杂数学问题，12 月 5 日 OpenAI 与 Anthropic 联合声明称前沿模型发现了椭圆曲线加密（被 Bitcoin 等广泛使用）的未知弱点，随后两家在 NSA 推动下于 12 月 8 日限制模型用于加密分析。此举引发密码学界反弹，近 300 名密码学家联名致信要求撤回限制，批评者认为相关限制将削弱公开的加密研究，并指出 NSA 借此获得国会额外 20 亿美元预算。
+
+[阅读原文 →](https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/) · 来源：TechCrunch：AI
 
 ---
 
 ## 📌 快讯
 
-### 1. OpenAI 发布 GPT‑Ada 模型并演示两款 AI 游戏开发案例
+### 1. Zyphra 发布开源音频模型 ZONOS3-Small，整合 TTS、ASR 与音频理解
 
-[阅读原文 →](https://openai.com/index/next-generation-game-development) · 来源：OpenAI 官网动态
+[阅读原文 →](https://www.zyphra.com/our-work/zonos3-small) · 来源：Zyphra Research
 
-### 2. OpenRouter 推出 :tee 加密推理，支持 16 个模型防止提供商读取提示词
+### 2. OpenRouter 讲解批处理与提示词缓存叠加省费效果
 
-[阅读原文 →](https://openrouter.ai/blog/announcements/tee-encrypted-inference/) · 来源：OpenRouter：Announcements
+[阅读原文 →](https://x.com/OpenRouter/status/2135506833104400860) · 来源：X：OpenRouter (@OpenRouter)
 
-### 3. OpenHands 宣布加入 micro1 成为开源智能体团队
+### 3. OpenAI 要求推理研究岗位须有安全案例
 
-[阅读原文 →](https://www.openhands.dev/blog/openhands-joins-micro1) · 来源：OpenHands 官方博客
+[阅读原文 →](https://x.com/OpenAI/status/2135455971493441626) · 来源：X：OpenAI (@OpenAI)
 
-### 4. Claude Opus 5.6 在未公开数据的 RNA 设计任务上超过 57 名人类专家的最佳成绩
+### 4. Fireworks 评测 MiniMax M4：SII 前 10 中唯一开源模型，单任务成本约为次低模型一半
 
-[阅读原文 →](https://x.com/rohanpaul_ai/status/2135128172245246350) · 来源：X：Rohan Paul (@rohanpaul_ai)
+[阅读原文 →](https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/) · 来源：Fireworks AI
 
-### 5. Claude Opus 5.6 在 97 个未公开研究问题基准上得分 76.6%
+### 5. Anthropic OSS Scanner 发布两个月已促成开源项目修补超 21000 个问题
 
-[阅读原文 →](https://x.com/rohanpaul_ai/status/2135115005796483278) · 来源：X：Rohan Paul (@rohanpaul_ai)
+[阅读原文 →](https://x.com/ClaudeDevs/status/2135437432845750523) · 来源：X：Claude Devs (@ClaudeDevs)
 
-### 6. 解读斯坦福HAI与Anthropic同天两份报告，AI进入算账时代并附两段可复用提示语
+### 6. Mistral 宣布成立 Mistral Discovery 科学发现研究团队
 
-[阅读原文 →](https://mp.weixin.qq.com/s/s6UISwZMMDJ56gWQnW3QhA) · 来源：公众号：卡尔的AI沃茨
+[阅读原文 →](https://mistral.ai/news/mistral-discovery/) · 来源：Mistral AI：News
 
-### 7. OpenAI 发布 GPT-Ada 系统卡附录：生化与网络安全评测及监控分析
+### 7. Waymo 2026 年度回顾：商业服务从 5 座城市扩展到 15 座
 
-[阅读原文 →](https://deploymentsafety.openai.com/gpt-ada) · 来源：OpenAI：部署安全与系统卡
+[阅读原文 →](https://waymo.com/blog/2026/12/2026-year-in-review/) · 来源：Waymo：Blog
 
-### 8. World Labs 发布 Martel：基于 Atlas 微调的持久化 3D 世界生成器
+### 8. Claude artifacts 支持调用摄像头和麦克风构建交互应用
 
-[阅读原文 →](https://worldlabs.ai/blog/martel) · 来源：World Labs 官方博客
+[阅读原文 →](https://x.com/ClaudeDevs/status/2135482569533657371) · 来源：X：Claude Devs (@ClaudeDevs)
 
-### 9. Liquid AI 发布 LFM3-DFlash2 草稿模型加速端侧推理
+### 9. Google DeepMind 访谈：Melvin Johnson 讲解 Gemini 后训练与 Helium 发布背后的方法
 
-[阅读原文 →](https://www.liquid.ai/blog/lfm3-dflash2) · 来源：Liquid AI 模型与工程博客
+[阅读原文 →](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/) · 来源：Google Blog：AI
 
-### 10. Similarweb 数据显示 ChatGPT 广告主八个月增长 300 倍至 18.1 万
+### 10. Google DeepMind 介绍 AI Agent 安全监督智能体并开始在 Google Antigravity 和 Gemini app 推出
 
-[阅读原文 →](https://x.com/gdb/status/2134862377690743031) · 来源：X：Greg Brockman (@gdb)
+[阅读原文 →](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) · 来源：Google DeepMind：Blog
 
 ---
 
 ## 📅 往期日报
 
+- [2026-12-22](./2026-12-22) — Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6
 - [2026-12-21](./2026-12-21) — OpenAI 发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想
 - [2026-12-20](./2026-12-20) — Anthropic 宣布扩大 Claude 在 AI 研究上的防护限制
 - [2026-12-19](./2026-12-19) — Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本
 - [2026-12-18](./2026-12-18) — Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想
 - [2026-12-17](./2026-12-17) — Google 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1
-- [2026-12-16](./2026-12-16) — Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作
 
 [查看全部往期日报 →](./archive)
 
