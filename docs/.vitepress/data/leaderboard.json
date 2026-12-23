@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 42,
-  "sourceUpdatedAt": "12/23 08:05",
-  "syncedAt": "2026-12-23T02:39:25.439Z",
+  "sourceUpdatedAt": "12/23 14:05",
+  "syncedAt": "2026-12-23T08:59:26.983Z",
   "models": [
     {
       "rank": 1,
@@ -230,6 +230,19 @@
     },
     {
       "rank": 18,
+      "slug": "kimi-k-3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "provider": "Moonshot AI",
+      "releaseDate": "2026-12-21",
+      "evidenceCount": 9,
+      "evidenceStatus": "覆盖33%",
+      "cachePrice": "¥0.04",
+      "inputPrice": "¥2",
+      "outputPrice": "¥8",
+      "score": 69.9
+    },
+    {
+      "rank": 19,
       "slug": "gpt-6-1-terra",
       "name": "GPT-6.1 Terra",
       "provider": "OpenAI",
@@ -242,7 +255,7 @@
       "score": 69.3
     },
     {
-      "rank": 19,
+      "rank": 20,
       "slug": "deepseek-v-4-1-flash-1214",
       "name": "DeepSeek V4.1 Flash 1214",
       "provider": "DeepSeek",
@@ -255,7 +268,7 @@
       "score": 69.1
     },
     {
-      "rank": 20,
+      "rank": 21,
       "slug": "claude-fable-5",
       "name": "Claude Fable 5",
       "provider": "Anthropic",
@@ -268,7 +281,7 @@
       "score": 68.4
     },
     {
-      "rank": 21,
+      "rank": 22,
       "slug": "qwen-4-max",
       "name": "Qwen4 Max",
       "provider": "Alibaba",
@@ -281,7 +294,7 @@
       "score": 67.9
     },
     {
-      "rank": 22,
+      "rank": 23,
       "slug": "kimi-k-3-1-pro",
       "name": "Kimi K3.1 Pro",
       "provider": "Moonshot AI",
@@ -294,7 +307,7 @@
       "score": 67.8
     },
     {
-      "rank": 23,
+      "rank": 24,
       "slug": "minimax-m-4",
       "name": "MiniMax-M4",
       "provider": "MiniMax",
@@ -304,10 +317,10 @@
       "cachePrice": "¥0.3",
       "inputPrice": "¥5",
       "outputPrice": "¥20",
-      "score": 67.5
+      "score": 67.6
     },
     {
-      "rank": 24,
+      "rank": 25,
       "slug": "gpt-5-6-sol",
       "name": "GPT-5.6 Sol",
       "provider": "OpenAI",
@@ -320,7 +333,7 @@
       "score": 67.5
     },
     {
-      "rank": 25,
+      "rank": 26,
       "slug": "muse-wonder",
       "name": "Muse Wonder",
       "provider": "Meta",
@@ -333,7 +346,7 @@
       "score": 67.4
     },
     {
-      "rank": 26,
+      "rank": 27,
       "slug": "muse-ember-1-1",
       "name": "Muse Ember 1.1",
       "provider": "Meta",
@@ -346,7 +359,7 @@
       "score": 66.6
     },
     {
-      "rank": 27,
+      "rank": 28,
       "slug": "gpt-6-sol",
       "name": "GPT-6 Sol",
       "provider": "OpenAI",
@@ -359,7 +372,7 @@
       "score": 66.5
     },
     {
-      "rank": 28,
+      "rank": 29,
       "slug": "mistral-5-flash",
       "name": "Mistral 5 Flash",
       "provider": "Mistral AI",
@@ -369,15 +382,15 @@
       "cachePrice": "¥0.17",
       "inputPrice": "¥1.41",
       "outputPrice": "¥4.02",
-      "score": 66.4
+      "score": 66.5
     },
     {
-      "rank": 29,
+      "rank": 30,
       "slug": "deepseek-v-4-1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "provider": "DeepSeek",
       "releaseDate": "2026-10-17",
-      "evidenceCount": 33,
+      "evidenceCount": 32,
       "evidenceStatus": "覆盖82%",
       "cachePrice": "¥0.02",
       "inputPrice": "¥1",
@@ -385,7 +398,7 @@
       "score": 66.4
     },
     {
-      "rank": 30,
+      "rank": 31,
       "slug": "step-5",
       "name": "Step 5",
       "provider": "StepFun",
@@ -395,10 +408,10 @@
       "cachePrice": "¥0.7",
       "inputPrice": "¥7",
       "outputPrice": "¥20",
-      "score": 66.1
+      "score": 66.2
     },
     {
-      "rank": 31,
+      "rank": 32,
       "slug": "hy-4",
       "name": "Hy4",
       "provider": "Tencent",
@@ -411,7 +424,7 @@
       "score": 66.1
     },
     {
-      "rank": 32,
+      "rank": 33,
       "slug": "muse-spark-1-3",
       "name": "Muse Spark 1.3",
       "provider": "Meta",
@@ -424,7 +437,7 @@
       "score": 65.7
     },
     {
-      "rank": 33,
+      "rank": 34,
       "slug": "glm-5-4",
       "name": "GLM-5.4",
       "provider": "Z.ai",
@@ -437,7 +450,7 @@
       "score": 65.6
     },
     {
-      "rank": 34,
+      "rank": 35,
       "slug": "amazon-ergo",
       "name": "Amazon Ergo",
       "provider": "Amazon",
@@ -450,7 +463,7 @@
       "score": 64.9
     },
     {
-      "rank": 35,
+      "rank": 36,
       "slug": "grok-4-7",
       "name": "Grok 4.7",
       "provider": "xAI",
@@ -463,7 +476,7 @@
       "score": 64.7
     },
     {
-      "rank": 36,
+      "rank": 37,
       "slug": "claude-haiku-5-5",
       "name": "Claude Haiku 5.5",
       "provider": "Anthropic",
@@ -476,7 +489,7 @@
       "score": 64.5
     },
     {
-      "rank": 37,
+      "rank": 38,
       "slug": "glm-5-3",
       "name": "GLM-5.3",
       "provider": "Z.ai",
@@ -487,19 +500,6 @@
       "inputPrice": "¥8",
       "outputPrice": "¥28",
       "score": 64.5
-    },
-    {
-      "rank": 38,
-      "slug": "qwen-3-8-max-0902",
-      "name": "Qwen3.8 Max 0902",
-      "provider": "Alibaba",
-      "releaseDate": "2026-09-02",
-      "evidenceCount": 22,
-      "evidenceStatus": "覆盖67%",
-      "cachePrice": "¥1.5",
-      "inputPrice": "¥12",
-      "outputPrice": "¥36",
-      "score": 64.1
     },
     {
       "rank": 39,
@@ -516,6 +516,19 @@
     },
     {
       "rank": 40,
+      "slug": "qwen-3-8-max-0902",
+      "name": "Qwen3.8 Max 0902",
+      "provider": "Alibaba",
+      "releaseDate": "2026-09-02",
+      "evidenceCount": 22,
+      "evidenceStatus": "覆盖67%",
+      "cachePrice": "¥1.5",
+      "inputPrice": "¥12",
+      "outputPrice": "¥36",
+      "score": 64.1
+    },
+    {
+      "rank": 41,
       "slug": "muse-glimmer-1-5",
       "name": "Muse Glimmer 1.5",
       "provider": "Meta",
@@ -528,7 +541,7 @@
       "score": 63.8
     },
     {
-      "rank": 41,
+      "rank": 42,
       "slug": "kimi-k-3",
       "name": "Kimi K3",
       "provider": "Moonshot AI",
@@ -541,7 +554,7 @@
       "score": 63.7
     },
     {
-      "rank": 42,
+      "rank": 43,
       "slug": "deepseek-v-4-1-flash",
       "name": "DeepSeek V4.1 Flash",
       "provider": "DeepSeek",
@@ -554,7 +567,7 @@
       "score": 63.6
     },
     {
-      "rank": 43,
+      "rank": 44,
       "slug": "qwen-3-8-max",
       "name": "Qwen3.8 Max",
       "provider": "Alibaba",
@@ -567,7 +580,7 @@
       "score": 63.5
     },
     {
-      "rank": 44,
+      "rank": 45,
       "slug": "gpt-5-5",
       "name": "GPT-5.5",
       "provider": "OpenAI",
@@ -580,7 +593,7 @@
       "score": 63.5
     },
     {
-      "rank": 45,
+      "rank": 46,
       "slug": "gemini-3-8-flash",
       "name": "Gemini 3.8 Flash",
       "provider": "Google",
@@ -593,7 +606,7 @@
       "score": 63.4
     },
     {
-      "rank": 46,
+      "rank": 47,
       "slug": "gpt-5-6-terra",
       "name": "GPT-5.6 Terra",
       "provider": "OpenAI",
@@ -606,7 +619,7 @@
       "score": 63.3
     },
     {
-      "rank": 47,
+      "rank": 48,
       "slug": "inkling-2-small",
       "name": "Inkling 2 Small",
       "provider": "Thinking Machines Lab",
@@ -619,7 +632,7 @@
       "score": 63.3
     },
     {
-      "rank": 48,
+      "rank": 49,
       "slug": "claude-opus-4-8",
       "name": "Claude Opus 4.8",
       "provider": "Anthropic",
@@ -632,7 +645,7 @@
       "score": 62.7
     },
     {
-      "rank": 49,
+      "rank": 50,
       "slug": "hy-4-preview",
       "name": "Hy4 preview",
       "provider": "Tencent",
@@ -643,19 +656,6 @@
       "inputPrice": "¥6",
       "outputPrice": "¥18",
       "score": 62.6
-    },
-    {
-      "rank": 50,
-      "slug": "grok-4-6",
-      "name": "Grok 4.6",
-      "provider": "xAI",
-      "releaseDate": "2026-08-12",
-      "evidenceCount": 25,
-      "evidenceStatus": "覆盖67%",
-      "cachePrice": "¥3.35",
-      "inputPrice": "¥13.41",
-      "outputPrice": "¥40.24",
-      "score": 62.4
     }
   ]
 }
