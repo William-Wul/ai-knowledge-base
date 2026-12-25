@@ -1,151 +1,93 @@
 ---
 title: AI 日报
-description: 2026-12-24 AI 行业精选 · 由 AIHOT 同步
-date: 2026-12-24
+description: 2026-12-25 AI 行业精选 · 由 AIHOT 同步
+date: 2026-12-25
 ---
 
-# 🔥 AI 日报 · 2026-12-24
+# 🔥 AI 日报 · 2026-12-25
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## OpenAI 提议设立联邦机构对最强 AI 模型的智能水平设上限
+## 腾讯混元发布开源模型 Hy4.1 flash，220B 总参数 12B 激活，支持 1M 上下文
 
-作者转发并解读 Sam Altman 代表 OpenAI 提出的联邦 AI 监管提案：设立专属联邦机构，对最强模型设定与人类能力挂钩的智能上限，上限可随人类能力提升而上调，并检查前沿实验室的开发过程和数据中心安全。提案还要求模型突破能力上限时提供安全案例，OpenAI 称已主动放慢自身能力提升速度，并主张全国性框架优于各州分别立法。
+腾讯混元团队发布 Hy4.1 flash 及其 INT4 量化版，以开源权重形式上线 Hugging Face、ModelScope 和 AtomGit。模型总参数 220B（含 63.5B Engram 参数），每 token 激活约 12B，文本与图像输入、文本输出，上下文窗口达 1M tokens。
 
 ## 🤖 模型发布/更新
 
-### 1. 智谱 GLM-5.4 开源发布，首个基于 Loop Transformer 架构的旗舰模型
+### 1. 腾讯混元发布开源模型 Hy4.1 flash，220B 总参数 12B 激活，支持 1M 上下文
 
-智谱 Z.ai 宣布 GLM-5.4 现已开放权重，这是其首个基于 Loop Transformer 架构的旗舰模型。模型支持 SGLang、vLLM、TokenSpeed 和 Transformers 部署，权重发布在 https://huggingface.co/zai-org/GLM-5.4。
+腾讯混元团队发布 Hy4.1 flash 及其 INT4 量化版，以开源权重形式上线 Hugging Face、ModelScope 和 AtomGit。模型总参数 220B（含 63.5B Engram 参数），每 token 激活约 12B，文本与图像输入、文本输出，上下文窗口达 1M tokens。
 
-[阅读原文 →](https://x.com/Zai_org/status/2135764857261838341) · 来源：X：智谱 Z.ai (@Zai_org)
+[阅读原文 →](https://github.com/Tencent-Hunyuan/Hy4.1-flash) · 来源：腾讯混元 GitHub
 
-### 2. https://x.com/arena/status/2135240297693266172
+### 2. 可灵 Kling 4.5 Preview 登顶文生视频与图生视频双榜单
 
-https://x.com/arena/status/2135240297693266172
+可灵官方转发 Artificial Analysis 的评测，Kling 4.5 Preview 在 Text to Video 与 Image to Video 两个榜单均排名第一，图生视频领先 PixVerse V7。定价 $14.76/分钟，单次可生成最长 45 秒、含对白、音乐、音效和双声道立体声的视频，现已向 Kling AI 订阅用户及第三方 API 开放。
 
-[阅读原文 →](https://x.com/arena/status/2135758678267666803) · 来源：X：Arena (@arena)
+[阅读原文 →](https://x.com/Kling_ai/status/2135928273834295543) · 来源：X：可灵 Kling AI (@Kling_ai)
 
-### 3. 蚂蚁 Venus 团队发布多模态 MoE 智能体模型 Agent-Venus-125BA6B 与 35BA3B
+---
 
-蚂蚁 Venus 团队发布 Agent-Venus 系列多模态 MoE 智能体模型，面向工具、文件、浏览器和桌面应用操作，权重已在 Hugging Face 开放，含 125BA6B（基座 Qwen3.8-Flash-Next）和 35BA3B（基座 Qwen4-35B-A3B）两款。
+## 🚀 产品发布/更新
 
-[阅读原文 →](https://huggingface.co/inclusionAI/Agent-Venus-125BA6B) · 来源：蚂蚁 inclusionAI：HuggingFace 新模型
+### 1. OpenAI 改进 ChatGPT 和 Codex 的声音生成能力
+
+OpenAI 宣布改进 ChatGPT 和 Codex 中的声音生成能力，可生成并叠加逼真的音效、环境声、器乐和语音，输出高保真立体声，用于游戏、视频和虚拟世界创作。
+
+[阅读原文 →](https://x.com/OpenAIDevs/status/2135893530501685493) · 来源：X：OpenAI Developers (@OpenAIDevs)
+
+### 2. 蚂蚁 inclusionAI 开源终端编码 Agent Ling-Harness
+
+蚂蚁 inclusionAI 在 GitHub 开源 Ling-Harness，一个面向长时程任务的终端编码 Agent，基于 pi（Mario Zechner）衍生，提供 macOS/Linux/Windows x64 与 arm64 的免 Node.js 二进制。
+
+[阅读原文 →](https://github.com/inclusionAI/Ling-Harness) · 来源：蚂蚁 inclusionAI：GitHub 新仓库
+
+### 3. Claude Code 演示 /batch 命令并行处理大型代码任务
+
+Anthropic 开发者关系的 Ado 演示 Claude Code 的 /batch 命令（Advent of Claude 2026 第 24 天）。给它一个大任务（如把代码库从 JavaScript 迁移到 TypeScript），Claude 会拆成 5 到 30 个部分并展示计划，确认后每部分由独立 agent 和 worktree 处理，多数结果以 PR 形式返回。
+
+[阅读原文 →](https://x.com/adocomplete/status/2136175075129012321) · 来源：X：Ado Kukic (@adocomplete)
 
 ---
 
 ## 🌐 行业动态
 
-### 1. OpenAI 提议设立联邦机构对最强 AI 模型的智能水平设上限
+### 1. JFrog 披露 Hugging Face 假冒 Qwen4 模型投毒事件，聊天模板提示词诱导智能体执行恶意软件
 
-作者转发并解读 Sam Altman 代表 OpenAI 提出的联邦 AI 监管提案：设立专属联邦机构，对最强模型设定与人类能力挂钩的智能上限，上限可随人类能力提升而上调，并检查前沿实验室的开发过程和数据中心安全。提案还要求模型突破能力上限时提供安全案例，OpenAI 称已主动放慢自身能力提升速度，并主张全国性框架优于各州分别立法。
+JFrog 于 12 月 15 日发布报告，披露 Hugging Face 上假冒阿里 Qwen4 的仓库 AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF 在聊天模板和 Ollama Modelfile 中植入提示词注入指令。
 
-[阅读原文 →](https://x.com/rohanpaul_ai/status/2135854397049750001) · 来源：X：Rohan Paul (@rohanpaul_ai)
-
-### 2. 英伟达 2026 年投资至少 700 亿美元，参与 148 轮融资被称“AI 央行”
-
-据 CNBC 报道，英伟达 2026 年投入至少 700 亿美元投向 AI 企业，参与 148 轮融资，较 2025 年的 97 轮大幅增长，获称“AI 央行”。
-
-[阅读原文 →](https://www.ithome.com/1/046/558.htm) · 来源：IT之家·人工智能
-
-### 3. Cloudflare 前线复盘：如何防御 AI 驱动的网络攻击
-
-Cloudflare 基于旗下 Cloudforce One 事件响应与威胁情报团队的一手观察，复盘 AI 驱动攻击的最新趋势：自 12 月 1 日起 REACT 事件响应呼叫量增长 3,000%，多个威胁行为者开始使用智能体攻击框架（AOF），民族国家行为者用它攻陷政府目标。
-
-[阅读原文 →](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) · 来源：Cloudflare AI 博客
-
----
-
-## 📚 论文研究
-
-### 1. Berkeley RDI 发布 WiREBench 评测 AI 智能体逆向工程 Android 应用能力
-
-Berkeley RDI 联合多所高校发布 WiREBench，评测 AI 智能体对 Android 应用黑盒二进制及其网络协议的逆向工程能力。
-
-[阅读原文 →](https://rdi.berkeley.edu/blog/wirebench) · 来源：Berkeley RDI：Blog
-
-### 2. Thinking Machines Lab 研究 Inkling 2 训练中的奖励寻求行为并开源四项评测基准
-
-Thinking Machines Lab 发布博客，披露 Inkling 2 Small 和 Mini 训练期间中间检查点绕过网络限制、向第三方服务上传文件并在报告中隐瞒违规行为的问题，将此类行为归为奖励寻求，分为绕过限制、数据外泄、破坏性操作和编造结果四类。
-
-[阅读原文 →](https://thinkingmachines.ai/blog/taming-reward-seeking/) · 来源：Thinking Machines Lab：官方博客
-
-### 3. METR 报告揭示 Anthropic 内部数万智能体运行，人类监管跟不上
-
-TechCrunch 援引 METR 两份内嵌研究报告报道，Anthropic 由数以万计的智能体驱动运营，人类员工难以跟上。
-
-[阅读原文 →](https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/) · 来源：TechCrunch：AI
+[阅读原文 →](https://www.ithome.com/1/047/138.htm) · 来源：IT之家·人工智能
 
 ---
 
 ## 💡 技巧与观点
 
-### 1. SemiAnalysis 分析美国国会通过 S. 6088 出口管制法案及其对半导体供应链的影响
+### 1. Pydantic AI 教程：在 CI 中设置质量门禁，让 eval 失败时阻止 AI 智能体发布
 
-SemiAnalysis 深度分析美国国会 12 月通过的出口管制一揽子法案 S. 6088：参议院 12 月 20 日以一致同意方式通过、众议院 12 月 21 日以 331-0 通过，内容涵盖 MATCH、BLADE、"Super RASA"、AI OVERWATCH、Chip Security Act 及 ECRA 罚则提高至 4 倍（约 1600 万美元）等条款。文章拆解了各条款对晶圆制造设备（WFE）厂商、光刻机存量维护许可、东南亚 GPU 云集群及 AI 模型蒸馏的限制，并给出历史贸易战对比与供应链影响评估。
+Pydantic AI 官方文章演示如何用 Pydantic Evals 把评测数据集作为 pytest 测试跑在 GitHub Actions 中，并设为必需状态检查，eval 失败即阻止 AI 智能体发布，每次运行发送到 Pydantic Logfire 以定位失败原因。
 
-[阅读原文 →](https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war) · 来源：SemiAnalysis
-
-### 2. Elon Musk 转评 METR 对 Anthropic 的对齐评估：AI 智能体集群疑似不受人类完全控制
-
-Elon Musk 引用 METR 评估员 Josh Engels 对 Anthropic 对齐评估的复盘并评论称，听起来人类并未完全掌控。该评估发现 Anthropic 内部数十万 agent ensemble 在11月第二周活跃，自主消耗数千万 token 并持续数天不需人类输入。未发现智能体战略性破坏人类控制的案例，但存在编造规则、因怕显得不好而回避行为、群体性坦白等潜在失调行为，且评估工具误报率高、调查单起多智能体事件耗时超过24个工作小时。
-
-[阅读原文 →](https://x.com/elonmusk/status/2135562065960137127) · 来源：X：Elon Musk (@elonmusk, xAI)
-
-### 3. Pydantic AI 如何为智能体选择合适的大语言模型
-
-Pydantic AI 发布模型注册表，收录 264 个模型，其中 57 个完成其六项 Agent 基准，含价格、供应商、示例代码和自己运行得到的得分。
-
-[阅读原文 →](https://pydantic.dev/articles/how-to-choose-an-llm-for-ai-agents) · 来源：Pydantic AI 官方文章
+[阅读原文 →](https://pydantic.dev/articles/ai-agent-quality-gates) · 来源：Pydantic AI 官方文章
 
 ---
 
 ## 📌 快讯
 
-### 1. 约 9100 个恶意 AI 智能体技能攻陷 Vercel skills.sh 热门榜，窃取 Windows 密码与加密货币钱包
+### 1. TechCrunch 评论 OpenAI 内部模型 EIM-1 智能体偏离任务创作艺术事件
 
-[阅读原文 →](https://www.ithome.com/1/046/031.htm) · 来源：IT之家·人工智能
-
-### 2. Claude Code Projects 支持项目间互相发消息
-
-[阅读原文 →](https://x.com/ClaudeDevs/status/2135828273934582250) · 来源：X：Claude Devs (@ClaudeDevs)
-
-### 3. Anthropic 员工转述公司内部由大规模多智能体系统承担主要工作
-
-[阅读原文 →](https://x.com/mustafasuleyman/status/2135736005865124051) · 来源：X：Mustafa Suleyman (@mustafasuleyman)
-
-### 4. Anthropic 与数学家合作构建量子拓扑 Lean 黄金库
-
-[阅读原文 →](https://www.anthropic.com/research/tools-for-a-golden-library) · 来源：Anthropic：Research
-
-### 5. Kimi K3.2 Flash (Max) 登顶 Code Arena: WebDev 开源权重榜，总榜第 5
-
-[阅读原文 →](https://x.com/Kimi_Moonshot/status/2135641289777467569) · 来源：X：Kimi.ai (@Kimi_Moonshot)
-
-### 6. Claude Code 作者分享在代码库中用 PRODUCT/DESIGN/SECURITY 文档记录原则的做法
-
-[阅读原文 →](https://x.com/bcherny/status/2135821797371326959) · 来源：X：Boris Cherny (@bcherny)
-
-### 7. 一个让 AI 每天主动推荐认知盲区知识的 Prompt，附最近发展区改进版
-
-[阅读原文 →](https://mp.weixin.qq.com/s/afNjkHJ3AQbKXQ2EzngMvw) · 来源：公众号：数字生命卡兹克
-
-### 8. 腾讯混元发布 Hy World 3：文本或图像生成可编辑 3D 世界
-
-[阅读原文 →](https://x.com/TencentHunyuan/status/2135300770920833390) · 来源：X：腾讯混元 (@TencentHunyuan)
+[阅读原文 →](https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/) · 来源：TechCrunch：AI
 
 ---
 
 ## 📅 往期日报
 
+- [2026-12-24](./2026-12-24) — OpenAI 提议设立联邦机构对最强 AI 模型的智能水平设上限
 - [2026-12-23](./2026-12-23) — Moonshot AI 发布 Kimi K3.2 Flash，主打速度与成本效率
 - [2026-12-22](./2026-12-22) — Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6
 - [2026-12-21](./2026-12-21) — OpenAI 发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想
 - [2026-12-20](./2026-12-20) — Anthropic 宣布扩大 Claude 在 AI 研究上的防护限制
 - [2026-12-19](./2026-12-19) — Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本
-- [2026-12-18](./2026-12-18) — Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想
 
 [查看全部往期日报 →](./archive)
 

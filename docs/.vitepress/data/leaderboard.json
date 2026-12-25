@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 42,
-  "sourceUpdatedAt": "12/25 02:05",
-  "syncedAt": "2026-12-24T23:12:57.002Z",
+  "sourceUpdatedAt": "12/25 08:05",
+  "syncedAt": "2026-12-25T01:42:54.268Z",
   "models": [
     {
       "rank": 1,
@@ -239,7 +239,7 @@
       "cachePrice": "¥0.04",
       "inputPrice": "¥2",
       "outputPrice": "¥8",
-      "score": 69.3
+      "score": 69.4
     },
     {
       "rank": 19,
@@ -360,6 +360,19 @@
     },
     {
       "rank": 28,
+      "slug": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "provider": "Mistral AI",
+      "releaseDate": "2026-12-17",
+      "evidenceCount": 22,
+      "evidenceStatus": "覆盖74%",
+      "cachePrice": "¥0.17",
+      "inputPrice": "¥1.4",
+      "outputPrice": "¥4.01",
+      "score": 66.6
+    },
+    {
+      "rank": 29,
       "slug": "gpt-6-sol",
       "name": "GPT-6 Sol",
       "provider": "OpenAI",
@@ -370,19 +383,6 @@
       "inputPrice": "¥13.36",
       "outputPrice": "¥66.79",
       "score": 66.5
-    },
-    {
-      "rank": 29,
-      "slug": "mistral-5-flash",
-      "name": "Mistral 5 Flash",
-      "provider": "Mistral AI",
-      "releaseDate": "2026-12-17",
-      "evidenceCount": 21,
-      "evidenceStatus": "覆盖70%",
-      "cachePrice": "¥0.17",
-      "inputPrice": "¥1.4",
-      "outputPrice": "¥4.01",
-      "score": 66.4
     },
     {
       "rank": 30,
