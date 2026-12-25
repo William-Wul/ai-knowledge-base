@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 42,
-  "sourceUpdatedAt": "12/25 20:05",
-  "syncedAt": "2026-12-25T17:46:51.132Z",
+  "sourceUpdatedAt": "12/26 02:05",
+  "syncedAt": "2026-12-25T23:10:31.973Z",
   "models": [
     {
       "rank": 1,
@@ -499,7 +499,7 @@
       "cachePrice": "¥2",
       "inputPrice": "¥8",
       "outputPrice": "¥28",
-      "score": 64.5
+      "score": 64.4
     },
     {
       "rank": 39,
@@ -551,7 +551,7 @@
       "cachePrice": "¥2",
       "inputPrice": "¥20",
       "outputPrice": "¥100",
-      "score": 63.8
+      "score": 63.7
     },
     {
       "rank": 43,
