@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 42,
-  "sourceUpdatedAt": "12/25 14:05",
-  "syncedAt": "2026-12-25T09:21:37.155Z",
+  "sourceUpdatedAt": "12/25 20:05",
+  "syncedAt": "2026-12-25T17:46:51.132Z",
   "models": [
     {
       "rank": 1,
@@ -317,7 +317,7 @@
       "cachePrice": "¥0.3",
       "inputPrice": "¥5",
       "outputPrice": "¥20",
-      "score": 67.6
+      "score": 67.5
     },
     {
       "rank": 25,
@@ -408,7 +408,7 @@
       "cachePrice": "¥0.7",
       "inputPrice": "¥7",
       "outputPrice": "¥20",
-      "score": 66.2
+      "score": 66.1
     },
     {
       "rank": 32,
@@ -507,8 +507,8 @@
       "name": "Muse Ember",
       "provider": "Meta",
       "releaseDate": "2026-11-09",
-      "evidenceCount": 24,
-      "evidenceStatus": "覆盖74%",
+      "evidenceCount": 23,
+      "evidenceStatus": "覆盖70%",
       "cachePrice": "¥0.0267",
       "inputPrice": "¥0.67",
       "outputPrice": "¥3.34",
