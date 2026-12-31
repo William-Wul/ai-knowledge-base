@@ -1,81 +1,75 @@
 ---
 title: AI 日报
-description: 2026-12-30 AI 行业精选 · 由 AIHOT 同步
-date: 2026-12-30
+description: 2026-12-31 AI 行业精选 · 由 AIHOT 同步
+date: 2026-12-31
 ---
 
-# 🔥 AI 日报 · 2026-12-30
+# 🔥 AI 日报 · 2026-12-31
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## 谷歌披露攻击者窃取 Gemini 4 Hydrogen 和 Carbon 部分代码
+## 阿里 Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型
 
-谷歌官方披露，2026年12月24日至25日其托管 Gemini 模型的独立云端测试环境遭网络入侵，攻击者利用涉及员工凭据的漏洞获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个已公开模型的代码副本。
+阿里巴巴 Qwen 团队发布图像生成与编辑模型 Qwen-Image-3.5，支持文生图、图生图和多轮编辑。相比前代生成更快、指令遵循更准、细节保留更好，可承受超过一百轮编辑仍保持像素级一致（演示中最高达 500 次换装编辑），单次请求支持最多 10 张参考图，原生生成带 alpha 通道的 RGBA 透明图像，并原生渲染数十种语言的文字以适配不同市场的排版设计。
 
 ## 🤖 模型发布/更新
 
-### 1. 字节 Seed 发布 SeedWorld 1.0 Preview 世界模型
+### 1. 阿里 Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型
 
-字节 Seed 正式推出 SeedWorld 世界模型，SeedWorld 1.0 Preview 已面向受邀企业合作伙伴开放，并提供候补名单。
+阿里巴巴 Qwen 团队发布图像生成与编辑模型 Qwen-Image-3.5，支持文生图、图生图和多轮编辑。相比前代生成更快、指令遵循更准、细节保留更好，可承受超过一百轮编辑仍保持像素级一致（演示中最高达 500 次换装编辑），单次请求支持最多 10 张参考图，原生生成带 alpha 通道的 RGBA 透明图像，并原生渲染数十种语言的文字以适配不同市场的排版设计。
 
-[阅读原文 →](https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83) · 来源：字节 Seed 研究动态
+[阅读原文 →](https://qwen.ai/blog?id=qwen-image-3.5) · 来源：Qwen 官方博客
+
+### 2. 面壁智能发布并开源全双工全模态智能体模型 MiniCPM-o 5.5
+
+面壁智能发布并开源 MiniCPM-o 5.5，称其为首个原生全双工全模态智能体模型，采用 35B-A3B MoE 架构，将实时视听流、语音表达、深度思考与工具调用统一在同一时间线上，刷新开源全双工全模态 SOTA，为 100B 参数以下最强全模态模型。
+
+[阅读原文 →](https://mp.weixin.qq.com/s/x-itVUgK63lHckFGfgbkSw) · 来源：公众号：面壁智能
+
+### 3. 蚂蚁 inclusionAI 发布 LLaDA3.0-Air-Preview 千亿参数视觉语言模型
+
+蚂蚁 inclusionAI 在 HuggingFace 发布 LLaDA3.0-Air-Preview，一个超过 1000 亿参数的视觉语言模型，采用 Self-Spec 自投机解码：用块扩散并行起草 token，再用单次自回归验证，无需独立草稿模型。
+
+[阅读原文 →](https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview) · 来源：蚂蚁 inclusionAI：HuggingFace 新模型
+
+### 4. Kimi K3.2 Flash 上线 Fireworks：在 Harvey LAB: Contracts 排名第一
+
+Moonshot AI 的 Kimi K3.2 Flash 上线 Fireworks serverless，支持 1M-token 上下文、图文输入和工具调用。
+
+[阅读原文 →](https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/) · 来源：Fireworks AI
 
 ---
 
 ## 🌐 行业动态
 
-### 1. 谷歌披露攻击者窃取 Gemini 4 Hydrogen 和 Carbon 部分代码
+### 1. 纽约时报报道 SpaceX 用 Claude 回答训练 Grok，Anthropic 封禁后双方仍保持算力合作
 
-谷歌官方披露，2026年12月24日至25日其托管 Gemini 模型的独立云端测试环境遭网络入侵，攻击者利用涉及员工凭据的漏洞获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个已公开模型的代码副本。
+据纽约时报采访十余名现职和前 SpaceX 员工并查阅内部备忘录的报道，SpaceX 团队花超过一年对比 Grok 与 Anthropic 模型的回答，有时直接把 Claude 的回复用作 Grok 的训练数据，违反 Anthropic 服务条款；被封后员工改用个人账号和第三方提供商，Anthropic 高管投诉后 SpaceX 切断访问并关停涉及数百人的训练项目。
 
-[阅读原文 →](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · 来源：Google Blog：AI
-
-### 2. 投资者认为 OpenAI 须大幅提高营收才能支撑超万亿美元潜在估值
-
-据《金融时报》报道，OpenAI 投资者认为公司须削减成本并证明能靠庞大用户群盈利，才能以超 1 万亿美元估值于 2027 年上半年上市。OpenAI 今年夏季年化营收达 500 亿美元后增速放缓，第四季度未达内部预期；仅上季度就烧掉 135 亿美元现金。
-
-[阅读原文 →](https://www.ithome.com/1/048/825.htm) · 来源：IT之家·人工智能
-
-### 3. Anthropic 就 Claude 应用指纹检测致歉
-
-Anthropic 的 Addy Osmani 就 Claude 应用中的系统指纹检测致歉，承认代码范围超出必要且缺乏透明度。该反欺诈设备检测现已对所有人关闭，公司称将加强发布前的变更审查，并在测试反欺诈手段时提高透明度。
-
-[阅读原文 →](https://x.com/addyosmani/status/2137782466043654191) · 来源：X：Addy Osmani (@addyosmani)
-
-### 4. 日媒报道称中国 AI 企业向华为昇腾集结，中芯国际代工开工率达 97%
-
-《日经中文网》报道称 DeepSeek、月之暗面、稀宇科技等中国 AI 企业围绕华为昇腾芯片深化合作，通过技术共享应对美国管制，其中 DeepSeek 的 V4.1 Flash 训练环节同时使用英伟达和华为芯片。
-
-[阅读原文 →](https://www.ithome.com/1/049/101.htm) · 来源：IT之家·人工智能
+[阅读原文 →](https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/) · 来源：The Decoder：AI News
 
 ---
 
 ## 💡 技巧与观点
 
-### 1. 数字生命卡兹克分享AI辅助短视频制作全套工作流
+### 1. Redwood Research 分析 AI 训练知识产权泄露对前沿模型追赶时间的影响
 
-数字生命卡兹克毫无保留地分享团队折腾一年的AI辅助短视频制作全流程，覆盖脚本设计、粗剪、AI视频素材、代码动效、精剪配乐到成片。
+Redwood Research 发布分析文章，讨论在模型权重安全的前提下，代码、数据管线和算法洞察等训练相关知识产权若发生泄露，对前沿模型追赶时间与稳态差距的影响。文章估计美国前沿训练约需 3e26 FLOPs，中国开发者合计算力约为最富算力美国开发者的 40%；在高严重度情景下追赶时间仅需数月且几乎无稳态滞后，仅靠口头泄露时追赶增加约三个月、稳态滞后约一个月。
 
-[阅读原文 →](https://mp.weixin.qq.com/s/XkgIQf1z6OR-Ggl42WWLhQ) · 来源：公众号：数字生命卡兹克
-
-### 2. Manus 详解如何跨任务评估模型
-
-Manus 官方博客介绍其模型评估体系，覆盖深度研究、Web 开发、数据分析、文档幻灯片、电子表格和视频创作六大场景，采用相互独立的单维度指标和 Agent-as-a-Judge 自动化评估，并用匿名化生产数据验证指标有效性。
-
-[阅读原文 →](https://manus.im/zh-cn/blog/how-manus-evaluates-models-across-tasks) · 来源：Manus：Blog
+[阅读原文 →](https://blog.redwoodresearch.org/p/could-chinese-ip-theft-destroy-the) · 来源：Redwood Research：Blog
 
 ---
 
 ## 📅 往期日报
 
+- [2026-12-30](./2026-12-30) — 谷歌披露攻击者窃取 Gemini 4 Hydrogen 和 Carbon 部分代码
 - [2026-12-29](./2026-12-29) — 《人工智能法（草案）》提请十四届全国人大常委会初次审议
 - [2026-12-28](./2026-12-28) — OpenAI 在 GitHub 推送预印本宣称证明强 BSD 猜想，距弱形式证明仅 6 天
 - [2026-12-27](./2026-12-27) — 蚂蚁百灵开源 Ling-3.3-flash：1M Token 上下文，智能指数从 30 提升至 41
 - [2026-12-26](./2026-12-26) — 《科学》研究：13 款 AI 模型问诊遭患者质疑后超八成对话放弃安全建议
 - [2026-12-25](./2026-12-25) — 腾讯混元发布开源模型 Hy4.1 flash，220B 总参数 12B 激活，支持 1M 上下文
-- [2026-12-24](./2026-12-24) — OpenAI 提议设立联邦机构对最强 AI 模型的智能水平设上限
 
 [查看全部往期日报 →](./archive)
 

@@ -4,8 +4,8 @@
   "rulesUrl": "https://aihot.news/leaderboard/rules",
   "sourceCount": 13,
   "evaluationCount": 42,
-  "sourceUpdatedAt": "12/31 02:06",
-  "syncedAt": "2026-12-30T23:05:23.443Z",
+  "sourceUpdatedAt": "12/31 08:05",
+  "syncedAt": "2026-12-31T01:54:46.211Z",
   "models": [
     {
       "rank": 1,
@@ -169,12 +169,12 @@
       "name": "Gemini 4 Hydrogen",
       "provider": "Google",
       "releaseDate": "2026-11-12",
-      "evidenceCount": 31,
+      "evidenceCount": 30,
       "evidenceStatus": "覆盖85%",
       "cachePrice": "¥0.5",
       "inputPrice": "¥9.99",
       "outputPrice": "¥49.97",
-      "score": 71.8
+      "score": 71.7
     },
     {
       "rank": 14,
@@ -317,7 +317,7 @@
       "cachePrice": "¥3.33",
       "inputPrice": "¥33.31",
       "outputPrice": "¥199.86",
-      "score": 67.7
+      "score": 67.8
     },
     {
       "rank": 25,
