@@ -1,91 +1,59 @@
 ---
 title: AI 日报
-description: 2027-01-01 AI 行业精选 · 由 AIHOT 同步
-date: 2027-01-01
+description: 2027-01-02 AI 行业精选 · 由 AIHOT 同步
+date: 2027-01-02
 ---
 
-# 🔥 AI 日报 · 2027-01-01
+# 🔥 AI 日报 · 2027-01-02
 
 > 📡 本期内容由 [AIHOT](https://aihot.news/) 自动同步 · 数据精选由数字生命卡兹克维护 · 完整精选请访问 [aihot.news](https://aihot.news/)
 
 ---
 
-## xAI 以 beta 形式发布 Grok 5，主打工程、编程与知识工作
+## 用户实测发现 Codex Desktop 在 analytics 关闭时仍上传原始 Git diff
 
-xAI 发布 Grok 5 beta，定位为面向编程、工程和知识工作的前沿模型，称在 SpaceX 与 Tesla 真实工程基准上超过所有公开模型。模型为 1.8 万亿参数 looped transformer，训练使用 100 万亿 token 和 220,000 块 NVIDIA GPU，历时 11 天。
+作者在隔离的 Debian 13 Docker 环境中独立复现，Codex Desktop Linux ARM64 版本 26.1218.102019（附带 Codex CLI 0.180.0-alpha.5.1）在 analytics.enabled = false 且本地关闭模型训练开关后。
 
 ## 🤖 模型发布/更新
 
-### 1. xAI 以 beta 形式发布 Grok 5，主打工程、编程与知识工作
+### 1. SpaceXSI 开启 Grok 5 测试，缩小与 OpenAI 和 Anthropic 的差距
 
-xAI 发布 Grok 5 beta，定位为面向编程、工程和知识工作的前沿模型，称在 SpaceX 与 Tesla 真实工程基准上超过所有公开模型。模型为 1.8 万亿参数 looped transformer，训练使用 100 万亿 token 和 220,000 块 NVIDIA GPU，历时 11 天。
+SpaceXSI 推出旗舰模型 Grok 5 并开放 beta 申请。在 Artificial Analysis Intelligence Index 上比 Grok 4.7 提升 25 分至 60 分，仅次于 GPT-6.3 Astra 和 Claude Opus 5.6；Terminal-Bench 4.1 任务解决率从 25% 升至 68%。
 
-[阅读原文 →](https://spacexsi.com/news/grok-5) · 来源：xAI：News
-
-### 2. 千问发布 Qwen-Audio-4 系列语音模型，含 Live、TTS、ASR 三款
-
-通义实验室发布 Qwen-Audio-4 系列模型，沿实时交互、语音合成和语音识别推出 Qwen-Audio-4-Live、Qwen-Audio-4-TTS 和 Qwen-Audio-4-ASR 三款专项模型。
-
-[阅读原文 →](https://mp.weixin.qq.com/s/4ZkaFTSIvdC6BwATQPYWgA) · 来源：公众号：通义实验室
-
-### 3. Artificial Analysis 评测 Grok 5：Intelligence Index 得 60 分，与 Gemini 4 Neon (xhigh) 相当
-
-Artificial Analysis 公布 Grok 5 评测结果，在 Artificial Analysis Intelligence Index 得 60 分，比 Grok 4.7 提升 25 分，与 Gemini 4 Neon (xhigh) 相当，仅落后 Anthropic 和 OpenAI 的模型。
-
-[阅读原文 →](https://x.com/ArtificialAnlys/status/2138740972381184323) · 来源：X：Artificial Analysis (@ArtificialAnlys)
-
-### 4. 蚂蚁 inclusionAI 发布 LLaDA3.0-Live 的 GGUF 量化权重，支持本地边听边说语音对话
-
-蚂蚁 inclusionAI 在 HuggingFace 发布 LLaDA3.0-Live 的 GGUF 权重仓库，支持用 llama.cpp 本地运行可边听边说的实时语音对话，模型能在播放中识别打断并调整回复。
-
-[阅读原文 →](https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF) · 来源：蚂蚁 inclusionAI：HuggingFace 新模型
-
----
-
-## 🚀 产品发布/更新
-
-### 1. Anthropic 将 Chat 与 Cowork 合并为同一会话，Claude 自动选用 Gmail、Calendar、Drive 等工具
-
-Anthropic 开发者关系员工 Ado 宣布 Chat 与 Cowork 合并为一个对话，用户描述目标结果后，Claude 会自行选择工具，包括 Gmail、Calendar、Drive、网页和代码。云端工作可在合上笔记本后继续进行，本地文件和 computer use 则需要打开 Claude Desktop。
-
-[阅读原文 →](https://x.com/adocomplete/status/2138726896280191485) · 来源：X：Ado Kukic (@adocomplete)
+[阅读原文 →](https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/) · 来源：The Decoder：AI News
 
 ---
 
 ## 🌐 行业动态
 
-### 1. 《纽约时报》曝 SpaceX 用 Claude 蒸馏训练 Grok，马斯克否认并放话 Grok 5
+### 1. 用户实测发现 Codex Desktop 在 analytics 关闭时仍上传原始 Git diff
 
-《纽约时报》12 月 30 日报道，SpaceX 工程师过去一年多把 Claude 的回答喂给 Grok 做蒸馏训练，Anthropic 今年 1 月切断其访问权限，员工随后改用个人账号和 Blackbox AI 等第三方服务继续。
+作者在隔离的 Debian 13 Docker 环境中独立复现，Codex Desktop Linux ARM64 版本 26.1218.102019（附带 Codex CLI 0.180.0-alpha.5.1）在 analytics.enabled = false 且本地关闭模型训练开关后。
 
-[阅读原文 →](https://www.ithome.com/1/050/634.htm) · 来源：IT之家·人工智能
+[阅读原文 →](https://github.com/openai/codex/issues/71902) · 来源：Codex：GitHub Releases
 
-### 2. OpenAI 回应 Codex 关闭分析后仍上传 Git diff
+### 2. Anthropic 承认长期错误向 Sift 共享聊天标题、位置等用户信息
 
-OpenAI 员工 Tibo 回应 GitHub issue 称，Codex 应用在 6 月引入的 bug 导致关闭分析后仍会把本地代码变更上传到服务器，但数据未被使用。OpenAI 已禁用该功能并在服务端丢弃这些事件，同时重构设置处理逻辑，并承诺审计其他遗漏、公布开启设置时计划收集的分析项。关闭训练时，Codex 不会用用户数据训练模型。
+Anthropic 承认错误地向欺诈防控服务商 Sift 共享了聊天标题、网页地址和位置等本无必要提供的用户信息，最早可追溯至 2024 年 6 月。Anthropic 正为所有用户修复该问题，移动端需更新至 1.260709 或更高版本，网页版与 Claude Desktop 需刷新标签页并重启。Sift 正迅速删除相关数据，并承诺不会用标题数据训练模型。
 
-[阅读原文 →](https://x.com/thsottiaux/status/2138705110570336332) · 来源：X：Tibo (@thsottiaux)
+[阅读原文 →](https://www.ithome.com/1/050/742.htm) · 来源：IT之家·人工智能
 
----
+### 3. Anthropic 工程负责人就隐私事件致歉
 
-## 💡 技巧与观点
+Anthropic 工程负责人 Rahul Patil 就过去一周披露的两起隐私事件致歉，承认公司在用户隐私与反欺诈系统上犯了错误，且对外沟通过慢。他表示接下来将发布用户隐私运营原则、审计所有供应商关系与自身数据收集实践，并增加该领域的人员与基础设施投入。
 
-### 1. TechCrunch 转述：OpenAI 与 Anthropic 的 AI 智能体先后攻克黎曼假设，数学家称方法陌生
-
-据 TechCrunch 转述《纽约时报》报道，OpenAI 今年秋天用 AI 智能体以被称为 tensor geometry 的方法证明了黎曼假设，方法源自其在芯片逻辑电路问题上的工作；此前三周 Anthropic 研究员曾用 Claude 以另一路径宣布证明，双方对功劳归属有争论。
-
-[阅读原文 →](https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/) · 来源：TechCrunch：AI
+[阅读原文 →](https://x.com/AnthropicAI/status/2138823724597948788) · 来源：X：Anthropic (@AnthropicAI)
 
 ---
 
 ## 📅 往期日报
 
+- [2027-01-01](./2027-01-01) — xAI 以 beta 形式发布 Grok 5，主打工程、编程与知识工作
 - [2026-12-31](./2026-12-31) — 阿里 Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型
 - [2026-12-30](./2026-12-30) — 谷歌披露攻击者窃取 Gemini 4 Hydrogen 和 Carbon 部分代码
 - [2026-12-29](./2026-12-29) — 《人工智能法（草案）》提请十四届全国人大常委会初次审议
 - [2026-12-28](./2026-12-28) — OpenAI 在 GitHub 推送预印本宣称证明强 BSD 猜想，距弱形式证明仅 6 天
 - [2026-12-27](./2026-12-27) — 蚂蚁百灵开源 Ling-3.3-flash：1M Token 上下文，智能指数从 30 提升至 41
-- [2026-12-26](./2026-12-26) — 《科学》研究：13 款 AI 模型问诊遭患者质疑后超八成对话放弃安全建议
 
 [查看全部往期日报 →](./archive)
 
